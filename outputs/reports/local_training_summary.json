@@ -1,0 +1,528 @@
+{
+  "generated_at_utc": "2026-11-26T11:04:22.323758+00:00",
+  "profile": "low_ram_cpu",
+  "cpu_env": {
+    "device": "cpu",
+    "torch_num_threads": 2,
+    "torch_num_interop_threads": 1,
+    "interop_applied": true,
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "resource_monitor": {
+    "warn_ram_percent": 80.0,
+    "stop_ram_percent": 85.0,
+    "min_available_ram_mb": 350.0,
+    "peak_ram_percent": 80.0,
+    "peak_rss_mb": 583.12,
+    "warnings_emitted": 1,
+    "final_snapshot": {
+      "ram_total_gb": 7.886,
+      "ram_available_gb": 1.547,
+      "ram_used_percent": 80.4,
+      "process_rss_mb": 573.98
+    }
+  },
+  "metadata_encoder_11d": {
+    "mode": "clinical_11d",
+    "age_mean": 35.42137404580153,
+    "age_std": 20.85893005399604,
+    "output_dim": 11,
+    "feature_names": [
+      "age_norm",
+      "age_missing",
+      "gender_F",
+      "gender_M",
+      "gender_unknown",
+      "region_upper limb",
+      "region_lower limb",
+      "region_pelvis",
+      "view_frontal",
+      "view_lateral",
+      "view_oblique"
+    ]
+  },
+  "best_real_inference_model": {
+    "experiment_id": "E6",
+    "description": "Best real full-image model (E4_meta) + val Temperature Scaling (T=1.100)",
+    "status": "completed",
+    "stopped_reason": null,
+    "backbone": "efficientnet_b0",
+    "pretrained_loaded": true,
+    "input_mode": "REAL_FULL_IMAGE",
+    "roi_mode": "none",
+    "use_metadata_fusion": true,
+    "metadata_mode": "clinical_11d",
+    "loss_type": "weighted_ce",
+    "class_weight_mode": "effective_num",
+    "training_mode": "calibrated_from_E4_meta",
+    "image_size": [
+      160,
+      160
+    ],
+    "seed": 42,
+    "epochs_completed": 13,
+    "best_epoch": 3,
+    "selection_score": 0.694441,
+    "train_time_sec": 0.1,
+    "temperature": 1.0999618768692017,
+    "calibration_summary": {
+      "temperature": 1.099962,
+      "pre_nll": 0.77598,
+      "post_nll": 0.774068,
+      "pre_brier": 0.439638,
+      "post_brier": 0.440509,
+      "pre_ece": 0.044535,
+      "post_ece": 0.048585
+    },
+    "checkpoint_path": "outputs\\checkpoints\\E6\\best_classifier.pth",
+    "config_path": "outputs\\checkpoints\\E6\\classifier_config.json",
+    "class_mapping_path": "outputs\\checkpoints\\E6\\class_mapping.json",
+    "val_logits_path": "outputs\\checkpoints\\E4_meta\\val_logits.npz",
+    "val_metrics": {
+      "num_samples": 561,
+      "num_classes": 3,
+      "class_names": [
+        "Normal",
+        "Benign",
+        "Malignant"
+      ],
+      "accuracy": 0.6880570409982175,
+      "balanced_accuracy": 0.6924612587994167,
+      "macro_precision": 0.6248816633488167,
+      "macro_recall": 0.6924612587994167,
+      "macro_f1": 0.6371599821930948,
+      "weighted_precision": 0.719887808172675,
+      "weighted_recall": 0.6880570409982175,
+      "weighted_f1": 0.6959191322650613,
+      "auroc_macro_ovr": 0.8397562944093934,
+      "auroc_weighted_ovr": 0.8229230978949577,
+      "pr_auc_macro": 0.6918239586757499,
+      "brier_score": 0.44050918872456934,
+      "log_loss": 0.774068087468623,
+      "expected_calibration_error": 0.04858470735840516,
+      "confusion_matrix": [
+        [
+          213,
+          40,
+          28
+        ],
+        [
+          58,
+          136,
+          35
+        ],
+        [
+          3,
+          11,
+          37
+        ]
+      ],
+      "per_class": {
+        "Normal": {
+          "class_index": 0,
+          "support": 281,
+          "tp": 213,
+          "fp": 61,
+          "tn": 219,
+          "fn": 68,
+          "true_positives": 213,
+          "false_positives": 61,
+          "true_negatives": 219,
+          "false_negatives": 68,
+          "precision": 0.7773722627737226,
+          "recall": 0.7580071174377224,
+          "sensitivity": 0.7580071174377224,
+          "specificity": 0.7821428571428571,
+          "false_negative_rate": 0.24199288256227758,
+          "f1": 0.7675675675675676,
+          "auroc": 0.8396288764616167,
+          "pr_auc": 0.8346196039840853
+        },
+        "Benign": {
+          "class_index": 1,
+          "support": 229,
+          "tp": 136,
+          "fp": 51,
+          "tn": 281,
+          "fn": 93,
+          "true_positives": 136,
+          "false_positives": 51,
+          "true_negatives": 281,
+          "false_negatives": 93,
+          "precision": 0.7272727272727273,
+          "recall": 0.5938864628820961,
+          "sensitivity": 0.5938864628820961,
+          "specificity": 0.8463855421686747,
+          "false_negative_rate": 0.40611353711790393,
+          "f1": 0.6538461538461539,
+          "auroc": 0.7868679960014733,
+          "pr_auc": 0.7446042400498822
+        },
+        "Malignant": {
+          "class_index": 2,
+          "support": 51,
+          "tp": 37,
+          "fp": 63,
+          "tn": 447,
+          "fn": 14,
+          "true_positives": 37,
+          "false_positives": 63,
+          "true_negatives": 447,
+          "false_negatives": 14,
+          "precision": 0.37,
+          "recall": 0.7254901960784313,
+          "sensitivity": 0.7254901960784313,
+          "specificity": 0.8764705882352941,
+          "false_negative_rate": 0.27450980392156865,
+          "f1": 0.4900662251655629,
+          "auroc": 0.8927720107650904,
+          "pr_auc": 0.49624803199328243
+        }
+      },
+      "malignant_metrics": {
+        "class_name": "Malignant",
+        "class_index": 2,
+        "support": 51,
+        "true_positives": 37,
+        "false_negatives": 14,
+        "false_positives": 63,
+        "true_negatives": 447,
+        "sensitivity": 0.7254901960784313,
+        "specificity": 0.8764705882352941,
+        "false_negative_rate": 0.27450980392156865,
+        "malignant_to_normal_errors": 3,
+        "precision": 0.37,
+        "f1": 0.4900662251655629,
+        "auroc": 0.8927720107650904,
+        "pr_auc": 0.49624803199328243
+      },
+      "malignant_sensitivity": 0.7254901960784313,
+      "malignant_false_positives": 63,
+      "malignant_false_negatives": 14,
+      "malignant_false_negative_rate": 0.27450980392156865,
+      "malignant_to_normal_errors": 3
+    },
+    "timestamp_utc": "2026-11-26T11:04:22.216223+00:00"
+  },
+  "best_oracle_roi_model": {
+    "experiment_id": "E3b",
+    "description": "MobileNetV3-Small frozen + Oracle ROI + clinical_11d metadata",
+    "status": "completed",
+    "stopped_reason": null,
+    "backbone": "mobilenet_v3_small",
+    "pretrained_loaded": true,
+    "input_mode": "ORACLE_ROI \u2014 GROUND_TRUTH_ANNOTATIONS_AVAILABLE",
+    "roi_mode": "oracle_roi",
+    "use_metadata_fusion": true,
+    "metadata_mode": "clinical_11d",
+    "loss_type": "weighted_ce",
+    "class_weight_mode": "effective_num",
+    "training_mode": "frozen_backbone_cached_features",
+    "image_size": [
+      160,
+      160
+    ],
+    "seed": 42,
+    "epochs_completed": 39,
+    "best_epoch": 29,
+    "selection_score": 0.876667,
+    "train_time_sec": 31.871,
+    "checkpoint_path": "outputs\\checkpoints\\E3b\\best_classifier.pth",
+    "config_path": "outputs\\checkpoints\\E3b\\classifier_config.json",
+    "class_mapping_path": "outputs\\checkpoints\\E3b\\class_mapping.json",
+    "val_logits_path": "outputs\\checkpoints\\E3b\\val_logits.npz",
+    "val_metrics": {
+      "num_samples": 561,
+      "num_classes": 3,
+      "class_names": [
+        "Normal",
+        "Benign",
+        "Malignant"
+      ],
+      "accuracy": 0.9429590017825312,
+      "balanced_accuracy": 0.8940727326688807,
+      "macro_precision": 0.8901485637109761,
+      "macro_recall": 0.8940727326688807,
+      "macro_f1": 0.8920811942180684,
+      "weighted_precision": 0.9434697746099446,
+      "weighted_recall": 0.9429590017825312,
+      "weighted_f1": 0.9431998083678916,
+      "auroc_macro_ovr": 0.9857170426228872,
+      "auroc_weighted_ovr": 0.9913007848587537,
+      "pr_auc_macro": 0.9363248350269465,
+      "brier_score": 0.10023506263519712,
+      "log_loss": 0.20264220992635315,
+      "expected_calibration_error": 0.05932520515116834,
+      "confusion_matrix": [
+        [
+          275,
+          4,
+          2
+        ],
+        [
+          3,
+          215,
+          11
+        ],
+        [
+          1,
+          11,
+          39
+        ]
+      ],
+      "per_class": {
+        "Normal": {
+          "class_index": 0,
+          "support": 281,
+          "tp": 275,
+          "fp": 4,
+          "tn": 276,
+          "fn": 6,
+          "true_positives": 275,
+          "false_positives": 4,
+          "true_negatives": 276,
+          "false_negatives": 6,
+          "precision": 0.985663082437276,
+          "recall": 0.9786476868327402,
+          "sensitivity": 0.9786476868327402,
+          "specificity": 0.9857142857142858,
+          "false_negative_rate": 0.021352313167259787,
+          "f1": 0.9821428571428571,
+          "auroc": 0.998512963904423,
+          "pr_auc": 0.9985627796936494
+        },
+        "Benign": {
+          "class_index": 1,
+          "support": 229,
+          "tp": 215,
+          "fp": 15,
+          "tn": 317,
+          "fn": 14,
+          "true_positives": 215,
+          "false_positives": 15,
+          "true_negatives": 317,
+          "false_negatives": 14,
+          "precision": 0.9347826086956522,
+          "recall": 0.9388646288209607,
+          "sensitivity": 0.9388646288209607,
+          "specificity": 0.9548192771084337,
+          "false_negative_rate": 0.0611353711790393,
+          "f1": 0.9368191721132898,
+          "auroc": 0.9867811858788866,
+          "pr_auc": 0.9800367984164534
+        },
+        "Malignant": {
+          "class_index": 2,
+          "support": 51,
+          "tp": 39,
+          "fp": 13,
+          "tn": 497,
+          "fn": 12,
+          "true_positives": 39,
+          "false_positives": 13,
+          "true_negatives": 497,
+          "false_negatives": 12,
+          "precision": 0.75,
+          "recall": 0.7647058823529411,
+          "sensitivity": 0.7647058823529411,
+          "specificity": 0.9745098039215686,
+          "false_negative_rate": 0.23529411764705882,
+          "f1": 0.7572815533980582,
+          "auroc": 0.9718569780853518,
+          "pr_auc": 0.8303749269707363
+        }
+      },
+      "malignant_metrics": {
+        "class_name": "Malignant",
+        "class_index": 2,
+        "support": 51,
+        "true_positives": 39,
+        "false_negatives": 12,
+        "false_positives": 13,
+        "true_negatives": 497,
+        "sensitivity": 0.7647058823529411,
+        "specificity": 0.9745098039215686,
+        "false_negative_rate": 0.23529411764705882,
+        "malignant_to_normal_errors": 1,
+        "precision": 0.75,
+        "f1": 0.7572815533980582,
+        "auroc": 0.9718569780853518,
+        "pr_auc": 0.8303749269707363
+      },
+      "malignant_sensitivity": 0.7647058823529411,
+      "malignant_false_positives": 13,
+      "malignant_false_negatives": 12,
+      "malignant_false_negative_rate": 0.23529411764705882,
+      "malignant_to_normal_errors": 1
+    },
+    "timestamp_utc": "2026-11-26T10:59:47.784590+00:00"
+  },
+  "experiments_count": 13,
+  "comparison_csv": "outputs\\reports\\classification_comparison.csv",
+  "registry_json": "outputs\\experiments\\experiment_registry.json",
+  "segmentation": {
+    "status": "completed",
+    "checkpoint_path": "models\\best_segmenter.pth",
+    "model_version": "unet-pure_pytorch_unet-128x128-20261126110555",
+    "image_size": [
+      128,
+      128
+    ],
+    "epochs_ran": 3,
+    "total_train_time_sec": 824.82,
+    "val_metrics": {
+      "loss": 0.5212959340655655,
+      "all_samples": {
+        "count": 561,
+        "dice": 0.15702010922630805,
+        "iou": 0.13976681263224142,
+        "precision": 0.15570844027934852,
+        "recall": 0.206691608121072,
+        "hd95": 33.232219027806046,
+        "hd95_undefined_count": 302
+      },
+      "tumor_only": {
+        "count": 280,
+        "dice": 0.09317243312842435,
+        "iou": 0.05860422102388372,
+        "precision": 0.09054441070255184,
+        "recall": 0.1926928291282907,
+        "hd95": 43.6910899908719,
+        "hd95_undefined_count": 83
+      },
+      "normal_only": {
+        "count": 281,
+        "dice": 0.2206405693950178,
+        "iou": 0.2206405693950178,
+        "precision": 0.2206405693950178,
+        "recall": 0.2206405693950178,
+        "hd95": 0.0,
+        "hd95_undefined_count": 219
+      },
+      "primary_dice": 0.09317243312842435
+    },
+    "resource_monitor": {
+      "warn_ram_percent": 80.0,
+      "stop_ram_percent": 85.0,
+      "min_available_ram_mb": 350.0,
+      "peak_ram_percent": 81.5,
+      "peak_rss_mb": 513.61,
+      "warnings_emitted": 6,
+      "final_snapshot": {
+        "ram_total_gb": 7.886,
+        "ram_available_gb": 1.408,
+        "ram_used_percent": 82.1,
+        "process_rss_mb": 542.92
+      }
+    }
+  },
+  "detection": {
+    "status": "NOT_TRAINED",
+    "reason": "ultralytics not installed in .venv and YOLOv8 CPU training is impractical on 2-core Intel i5-6300U; 3,742 detection annotations preserved in data/processed/detection/."
+  },
+  "final_test_evaluation": {
+    "classification_real_full_image": {
+      "model_version": "efficientnet_b0-cpu-E6-calibrated",
+      "evaluation_mode_label": "REAL_FULL_IMAGE",
+      "accuracy": 0.6702317290552585,
+      "balanced_accuracy": 0.6452682405798366,
+      "macro_f1": 0.607141470449566,
+      "auroc_macro_ovr": 0.8419859679876659,
+      "pr_auc_macro": 0.6971572664136244,
+      "malignant_sensitivity": 0.6078431372549019,
+      "malignant_false_negatives": 20,
+      "malignant_to_normal_errors": 6,
+      "brier_score": 0.42643778428414536,
+      "log_loss": 0.739633028771565,
+      "expected_calibration_error": 0.056550361466050074,
+      "confusion_matrix": [
+        [
+          221,
+          37,
+          23
+        ],
+        [
+          70,
+          124,
+          35
+        ],
+        [
+          6,
+          14,
+          31
+        ]
+      ]
+    },
+    "classification_oracle_roi": {
+      "model_version": "mobilenet_v3_small-cpu-E3b",
+      "evaluation_mode_label": "ORACLE_ROI \u2014 GROUND_TRUTH_ANNOTATIONS_AVAILABLE",
+      "accuracy": 0.9233511586452763,
+      "balanced_accuracy": 0.8526593696526407,
+      "macro_f1": 0.8540448986020387,
+      "auroc_macro_ovr": 0.969138403509712,
+      "pr_auc_macro": 0.8959392513097254,
+      "malignant_sensitivity": 0.6666666666666666,
+      "malignant_false_negatives": 17,
+      "malignant_to_normal_errors": 0,
+      "brier_score": 0.12141739804552935,
+      "log_loss": 0.24001964132299713,
+      "expected_calibration_error": 0.05174119251145847,
+      "confusion_matrix": [
+        [
+          275,
+          6,
+          0
+        ],
+        [
+          4,
+          209,
+          16
+        ],
+        [
+          0,
+          17,
+          34
+        ]
+      ]
+    },
+    "segmentation": {
+      "status": "measured",
+      "split": "test",
+      "checkpoint_path": "models\\best_segmenter.pth",
+      "image_size": [
+        128,
+        128
+      ],
+      "num_samples": 561,
+      "dice_mean": 0.16228808828401076,
+      "iou_mean": 0.144698995413556,
+      "pixel_precision_mean": 0.16341801562547814,
+      "pixel_recall_mean": 0.21040422321975957,
+      "hd95_mean": 31.58412539299376,
+      "positive_gt_count": 277,
+      "positive_gt_metrics": {
+        "num_samples": 277,
+        "dice_mean": 0.10485060479180515,
+        "iou_mean": 0.06922792933936786,
+        "pixel_precision_mean": 0.10713901359528247,
+        "pixel_recall_mean": 0.2022988058710654,
+        "hd95_mean": 41.730321115095386
+      },
+      "normal_empty_metrics": {
+        "count": 284,
+        "dice": 0.21830985915492956,
+        "iou": 0.21830985915492956,
+        "precision": 0.21830985915492956,
+        "recall": 0.21830985915492956,
+        "hd95": 0.0,
+        "hd95_undefined_count": 222
+      }
+    },
+    "detection": {
+      "status": "NOT_TRAINED",
+      "reason": "ultralytics not installed / no trained detector checkpoint in models/best_detector.pt."
+    }
+  }
+}

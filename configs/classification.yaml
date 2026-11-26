@@ -1,0 +1,96 @@
+# BoneGuard AI — Radiograph Classification Configuration
+# Supports 3-class bone tumor classification: Normal (0), Benign (1), Malignant (2)
+
+experiment:
+  name: "btxrd_classification"
+  model_version: "1.0.0"
+  seed: 42
+  deterministic: true
+
+data:
+  raw_dir: "data/raw"
+  splits_dir: "data/splits"
+  task: "3class"                # "3class" (Normal, Benign, Malignant) | "binary" | "subtype"
+  image_size: [224, 224]        # [height, width]; native EfficientNet-B0 resolution (override via --image-size)
+  keep_aspect_ratio: false
+  cache_resized_dir: null       # Optional directory to cache pre-resized PNGs (avoids re-decoding large JPEGs)
+  roi_mode: "none"              # "none" | "box_crop" (uses valid BTXRD bounding boxes with context padding; falls back to full image for normal)
+  roi_padding: 0.15             # Fractional context padding around union lesion box when roi_mode=="box_crop"
+  num_workers: 0                # 0 is safe on Windows CPU; overridden/capped by recommend_num_workers if needed
+
+model:
+  backbone: "efficientnet_b0"   # Active architecture: efficientnet_b0 | efficientnet_v2_s | resnet50 | convnext_tiny | densenet121
+  candidate_architectures:
+    - "efficientnet_b0"
+    - "efficientnet_v2_s"
+    - "resnet50"
+    - "convnext_tiny"
+    - "densenet121"
+  backend: "torchvision"        # "torchvision" (primary) | "timm"
+  pretrained: true              # Falls back gracefully to pretrained=False if offline weights unavailable
+  mura_backbone_path: null      # Optional path to MURA-pretrained backbone exported by src.mura.pretrain
+  use_metadata_fusion: false    # Fuse clinical metadata (age, gender, center, view, anatomical site) with image features
+  dropout: 0.3
+  freeze_backbone_epochs: 2     # Two-stage transfer learning: train head first, then fine-tune full network
+
+training:
+  epochs: 25
+  batch_size: 16
+  auto_adjust_batch_size: true  # Respects src.utils.device.recommend_batch_size on constrained CPU/GPU
+  learning_rate: 0.0003
+  backbone_lr_scale: 0.25       # Differential LR multiplier for backbone parameters after unfreezing
+  head_warmup_lr: 0.001         # Learning rate used during frozen-backbone head warmup stage
+  weight_decay: 0.0001
+  optimizer: "adamw"            # "adamw" | "adam" | "sgd"
+  grad_accum_steps: 1
+  grad_clip_norm: 1.0
+  use_amp: true                 # Automatically disabled on CPU / unsupported hardware via is_amp_supported()
+  oom_recovery: true            # Halves batch size on CUDA/host OOM and retries safely
+  resume_from: null             # Optional path to last_classifier.pth to resume interrupted training
+
+imbalance:
+  loss_type: "weighted_ce"      # "ce" | "weighted_ce" | "focal"
+  class_weight_mode: "sqrt"     # "sqrt" | "effective_num" | "inverse" | "none"
+  effective_num_beta: 0.999     # Beta parameter for Class-Balanced effective_num weights
+  use_class_weights: true       # Kept for backward compatibility; overridden when class_weight_mode=="none"
+  use_weighted_sampler: false   # Uses src.data.dataset.create_weighted_sampler (mutually exclusive with loss weights by default)
+  allow_double_weighting: false
+  focal_gamma: 2.0
+  label_smoothing: 0.05
+
+scheduler:
+  name: "cosine"                # "cosine" | "plateau" | "none"
+  t_max: 25                     # CosineAnnealingLR T_max (defaults to epochs if omitted)
+  min_lr: 0.000001
+  plateau_factor: 0.5
+  plateau_patience: 3
+
+early_stopping:
+  patience: 7
+  min_delta: 0.001
+  # Composite clinical selection score prioritizing balanced accuracy, malignant sensitivity, and ROC AUC
+  monitor: "composite"          # "composite" | "val_macro_f1" | "val_malignant_recall" | "val_auroc"
+  weights:
+    macro_f1: 0.45
+    malignant_recall: 0.35
+    macro_auroc: 0.20
+
+evaluation:
+  split: "test"                 # Default split for evaluate.py ("val" | "test")
+  batch_size: 16
+  tta: true                     # Horizontal-flip Test-Time Augmentation for higher Accuracy & ROC AUC
+  calibrate_thresholds: false   # Optionally compute malignant probability threshold calibration on validation probs
+  min_malignant_recall: 0.80
+
+inference:
+  tta: true                     # Horizontal-flip Test-Time Augmentation in ClassificationPredictor
+
+outputs:
+  best_model_path: "models/best_classifier.pth"
+  last_model_path: "models/last_classifier.pth"
+  classifier_config_path: "models/classifier_config.json"
+  class_mapping_path: "models/class_mapping.json"
+  training_history_path: "outputs/logs/training_history.csv"
+  evaluation_report_path: "outputs/reports/evaluation_report.json"
+  figures_dir: "outputs/figures"
+  log_file: "outputs/logs/classification_train.log"

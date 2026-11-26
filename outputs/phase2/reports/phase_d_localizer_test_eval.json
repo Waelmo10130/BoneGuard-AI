@@ -1,0 +1,13 @@
+{
+  "detector_model": "SpatialTumorLocalizer(MobileNetV3-Small, 160x160)",
+  "test_samples": 561,
+  "presence_auroc": 0.6541,
+  "tumor_only_mean_iou": 0.0943,
+  "tumor_only_median_iou": 0.0007,
+  "tumor_recall_iou_03": 0.1179,
+  "tumor_recall_iou_05": 0.0214,
+  "malignant_mean_iou": 0.2095,
+  "malignant_recall_iou_03": 0.3333,
+  "normal_fp_rate_at_035": 1.0,
+  "normal_fp_rate_at_050": 0.8007
+}

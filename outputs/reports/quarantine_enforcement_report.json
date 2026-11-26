@@ -1,0 +1,73 @@
+{
+  "generated_at_utc": "2026-11-26T16:43:12.239715+00:00",
+  "status": "PASS",
+  "raw_total_images": 3746,
+  "active_total_images": 3742,
+  "quarantined_count": 4,
+  "quarantined_image_ids": [
+    "IMG000591.jpeg",
+    "IMG000707.jpeg",
+    "IMG003346.jpeg",
+    "IMG003456.jpeg"
+  ],
+  "expected_quarantined_image_ids": [
+    "IMG000591.jpeg",
+    "IMG000707.jpeg",
+    "IMG003346.jpeg",
+    "IMG003456.jpeg"
+  ],
+  "quarantine_manifest_match": true,
+  "classification_splits": {
+    "train": {
+      "rows": 2620,
+      "unique_groups": 1260,
+      "class_3_counts": {
+        "Normal": 1315,
+        "Benign": 1065,
+        "Malignant": 240
+      },
+      "quarantined_hits": [],
+      "clean": true
+    },
+    "val": {
+      "rows": 561,
+      "unique_groups": 271,
+      "class_3_counts": {
+        "Normal": 281,
+        "Benign": 229,
+        "Malignant": 51
+      },
+      "quarantined_hits": [],
+      "clean": true
+    },
+    "test": {
+      "rows": 561,
+      "unique_groups": 270,
+      "class_3_counts": {
+        "Normal": 281,
+        "Benign": 229,
+        "Malignant": 51
+      },
+      "quarantined_hits": [],
+      "clean": true
+    }
+  },
+  "detection_manifest": {
+    "processed_dir": "data\\processed\\detection",
+    "exported_images_on_disk": 3742,
+    "exported_labels_on_disk": 3742,
+    "detection_data_summary_exported_images": 3742,
+    "quarantined_image_hits": [],
+    "quarantined_label_hits": [],
+    "clean": true,
+    "historical_3746_vs_3742_note": "An earlier evaluation_report.json and btxrd_dataset_audit.json snapshot recorded 3,746 prior to quarantine exclusion; current data/splits/ (2620+561+561=3742) and data/processed/detection/ (3742) consistently exclude all 4 quarantined images."
+  },
+  "leakage_control": {
+    "group_overlap_count": 0,
+    "sha256_cross_split_count": 0,
+    "near_dhash_cross_split_count": 0,
+    "verified_zero_leakage": true,
+    "exact_dhash_string_cross_split": 0,
+    "patient_id_disclaimer": "BTXRD dataset.xlsx contains NO verified patient_id column. Separation is verified at the duplicate/perceptual-hash/contiguous-series group level (duplicate_and_series), NOT verified patient-level separation."
+  }
+}

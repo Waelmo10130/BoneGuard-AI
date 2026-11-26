@@ -1,0 +1,55 @@
+# BoneGuard AI - Tumor Segmentation Configuration (U-Net)
+
+model:
+  architecture: unet
+  encoder_name: resnet18          # Options: resnet18, resnet34, efficientnet-b0, pure_pytorch_unet
+  encoder_weights: imagenet       # Set to null/None for offline training from scratch
+  in_channels: 3
+  classes: 1                      # 1 = binary tumor mask; >1 = multi-class
+  class_mode: binary              # Options: binary, superclass (Normal/Benign/Malignant), subtype
+
+data:
+  splits_dir: data/splits
+  raw_dir: data/raw
+  image_size: [256, 256]          # [height, width]
+  keep_aspect_ratio: false
+  include_normals: true           # Include normal radiographs with all-zero masks
+  skip_tumor_without_polygons: true
+  fallback_to_rectangle: false    # Never fabricate polygon masks from boxes by default
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+augmentation:
+  horizontal_flip_prob: 0.5
+  rotation_limit: 10
+  scale_limit: 0.05
+  translate_limit: 0.03
+  brightness_contrast_prob: 0.3
+
+training:
+  epochs: 25
+  batch_size: 8
+  grad_accum_steps: 2
+  num_workers: 0
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  optimizer: adamw                # Options: adamw, adam
+  scheduler: cosine               # Options: cosine, plateau
+  min_lr: 1.0e-6
+  dice_weight: 0.5
+  bce_weight: 0.5
+  early_stopping_patience: 6
+  amp: true                       # Automatically enabled only on CUDA via src.utils.device.is_amp_supported
+  oom_recovery: true              # Halve batch size and rebuild DataLoaders on OOM
+  seed: 42
+  threshold: 0.5
+  device: auto
+
+paths:
+  checkpoint_path: models/best_segmenter.pth
+  last_checkpoint_path: models/last_segmenter.pth
+  config_save_path: models/segmentation_config.json
+  metrics_path: outputs/reports/segmentation_metrics.json
+  history_path: outputs/logs/segmentation_history.csv
+  comparison_figure_path: outputs/figures/segmentation_comparison.png
+  log_dir: outputs/logs

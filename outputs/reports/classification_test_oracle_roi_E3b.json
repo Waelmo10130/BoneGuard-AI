@@ -1,0 +1,383 @@
+{
+  "task": "3class",
+  "split": "test",
+  "checkpoint_path": "outputs\\checkpoints\\E3b\\best_classifier.pth",
+  "backbone": "mobilenet_v3_small",
+  "model_version": "mobilenet_v3_small-cpu-E3b",
+  "image_size": [
+    160,
+    160
+  ],
+  "keep_aspect_ratio": false,
+  "roi_mode": "oracle_roi",
+  "evaluation_mode_label": "ORACLE_ROI \u2014 GROUND_TRUTH_ANNOTATIONS_AVAILABLE",
+  "use_metadata_fusion": true,
+  "temperature": 1.0,
+  "tta": false,
+  "device": "cpu",
+  "num_samples": 561,
+  "evaluation_time_sec": 37.505,
+  "avg_ms_per_image": 66.854,
+  "num_classes": 3,
+  "class_names": [
+    "Normal",
+    "Benign",
+    "Malignant"
+  ],
+  "accuracy": 0.9233511586452763,
+  "balanced_accuracy": 0.8526593696526407,
+  "macro_precision": 0.8555083838009311,
+  "macro_recall": 0.8526593696526407,
+  "macro_f1": 0.8540448986020387,
+  "weighted_precision": 0.9232597860213512,
+  "weighted_recall": 0.9233511586452763,
+  "weighted_f1": 0.9232775218406654,
+  "auroc_macro_ovr": 0.969138403509712,
+  "auroc_weighted_ovr": 0.9834348689113771,
+  "pr_auc_macro": 0.8959392513097254,
+  "brier_score": 0.12141739804552935,
+  "log_loss": 0.24001964132299713,
+  "expected_calibration_error": 0.05174119251145847,
+  "confusion_matrix": [
+    [
+      275,
+      6,
+      0
+    ],
+    [
+      4,
+      209,
+      16
+    ],
+    [
+      0,
+      17,
+      34
+    ]
+  ],
+  "per_class": {
+    "Normal": {
+      "class_index": 0,
+      "support": 281,
+      "tp": 275,
+      "fp": 4,
+      "tn": 276,
+      "fn": 6,
+      "true_positives": 275,
+      "false_positives": 4,
+      "true_negatives": 276,
+      "false_negatives": 6,
+      "precision": 0.985663082437276,
+      "recall": 0.9786476868327402,
+      "sensitivity": 0.9786476868327402,
+      "specificity": 0.9857142857142858,
+      "false_negative_rate": 0.021352313167259787,
+      "f1": 0.9821428571428571,
+      "auroc": 0.9975216065073716,
+      "pr_auc": 0.9969070697176253
+    },
+    "Benign": {
+      "class_index": 1,
+      "support": 229,
+      "tp": 209,
+      "fp": 23,
+      "tn": 309,
+      "fn": 20,
+      "true_positives": 209,
+      "false_positives": 23,
+      "true_negatives": 309,
+      "false_negatives": 20,
+      "precision": 0.9008620689655172,
+      "recall": 0.9126637554585153,
+      "sensitivity": 0.9126637554585153,
+      "specificity": 0.9307228915662651,
+      "false_negative_rate": 0.08733624454148471,
+      "f1": 0.9067245119305857,
+      "auroc": 0.9775214394696692,
+      "pr_auc": 0.9655676243194914
+    },
+    "Malignant": {
+      "class_index": 2,
+      "support": 51,
+      "tp": 34,
+      "fp": 16,
+      "tn": 494,
+      "fn": 17,
+      "true_positives": 34,
+      "false_positives": 16,
+      "true_negatives": 494,
+      "false_negatives": 17,
+      "precision": 0.68,
+      "recall": 0.6666666666666666,
+      "sensitivity": 0.6666666666666666,
+      "specificity": 0.9686274509803922,
+      "false_negative_rate": 0.3333333333333333,
+      "f1": 0.6732673267326733,
+      "auroc": 0.9323721645520954,
+      "pr_auc": 0.7253430598920595
+    }
+  },
+  "malignant_metrics": {
+    "class_name": "Malignant",
+    "class_index": 2,
+    "support": 51,
+    "true_positives": 34,
+    "false_negatives": 17,
+    "false_positives": 16,
+    "true_negatives": 494,
+    "sensitivity": 0.6666666666666666,
+    "specificity": 0.9686274509803922,
+    "false_negative_rate": 0.3333333333333333,
+    "malignant_to_normal_errors": 0,
+    "precision": 0.68,
+    "f1": 0.6732673267326733,
+    "auroc": 0.9323721645520954,
+    "pr_auc": 0.7253430598920595
+  },
+  "malignant_sensitivity": 0.6666666666666666,
+  "malignant_false_positives": 16,
+  "malignant_false_negatives": 17,
+  "malignant_false_negative_rate": 0.3333333333333333,
+  "malignant_to_normal_errors": 0,
+  "per_class_fp_fn": {
+    "Normal": {
+      "false_positives": 4,
+      "false_negatives": 6
+    },
+    "Benign": {
+      "false_positives": 23,
+      "false_negatives": 20
+    },
+    "Malignant": {
+      "false_positives": 16,
+      "false_negatives": 17
+    }
+  },
+  "threshold_calibration": null,
+  "metrics": {
+    "num_samples": 561,
+    "num_classes": 3,
+    "class_names": [
+      "Normal",
+      "Benign",
+      "Malignant"
+    ],
+    "accuracy": 0.9233511586452763,
+    "balanced_accuracy": 0.8526593696526407,
+    "macro_precision": 0.8555083838009311,
+    "macro_recall": 0.8526593696526407,
+    "macro_f1": 0.8540448986020387,
+    "weighted_precision": 0.9232597860213512,
+    "weighted_recall": 0.9233511586452763,
+    "weighted_f1": 0.9232775218406654,
+    "auroc_macro_ovr": 0.969138403509712,
+    "auroc_weighted_ovr": 0.9834348689113771,
+    "pr_auc_macro": 0.8959392513097254,
+    "brier_score": 0.12141739804552935,
+    "log_loss": 0.24001964132299713,
+    "expected_calibration_error": 0.05174119251145847,
+    "confusion_matrix": [
+      [
+        275,
+        6,
+        0
+      ],
+      [
+        4,
+        209,
+        16
+      ],
+      [
+        0,
+        17,
+        34
+      ]
+    ],
+    "per_class": {
+      "Normal": {
+        "class_index": 0,
+        "support": 281,
+        "tp": 275,
+        "fp": 4,
+        "tn": 276,
+        "fn": 6,
+        "true_positives": 275,
+        "false_positives": 4,
+        "true_negatives": 276,
+        "false_negatives": 6,
+        "precision": 0.985663082437276,
+        "recall": 0.9786476868327402,
+        "sensitivity": 0.9786476868327402,
+        "specificity": 0.9857142857142858,
+        "false_negative_rate": 0.021352313167259787,
+        "f1": 0.9821428571428571,
+        "auroc": 0.9975216065073716,
+        "pr_auc": 0.9969070697176253
+      },
+      "Benign": {
+        "class_index": 1,
+        "support": 229,
+        "tp": 209,
+        "fp": 23,
+        "tn": 309,
+        "fn": 20,
+        "true_positives": 209,
+        "false_positives": 23,
+        "true_negatives": 309,
+        "false_negatives": 20,
+        "precision": 0.9008620689655172,
+        "recall": 0.9126637554585153,
+        "sensitivity": 0.9126637554585153,
+        "specificity": 0.9307228915662651,
+        "false_negative_rate": 0.08733624454148471,
+        "f1": 0.9067245119305857,
+        "auroc": 0.9775214394696692,
+        "pr_auc": 0.9655676243194914
+      },
+      "Malignant": {
+        "class_index": 2,
+        "support": 51,
+        "tp": 34,
+        "fp": 16,
+        "tn": 494,
+        "fn": 17,
+        "true_positives": 34,
+        "false_positives": 16,
+        "true_negatives": 494,
+        "false_negatives": 17,
+        "precision": 0.68,
+        "recall": 0.6666666666666666,
+        "sensitivity": 0.6666666666666666,
+        "specificity": 0.9686274509803922,
+        "false_negative_rate": 0.3333333333333333,
+        "f1": 0.6732673267326733,
+        "auroc": 0.9323721645520954,
+        "pr_auc": 0.7253430598920595
+      }
+    },
+    "malignant_metrics": {
+      "class_name": "Malignant",
+      "class_index": 2,
+      "support": 51,
+      "true_positives": 34,
+      "false_negatives": 17,
+      "false_positives": 16,
+      "true_negatives": 494,
+      "sensitivity": 0.6666666666666666,
+      "specificity": 0.9686274509803922,
+      "false_negative_rate": 0.3333333333333333,
+      "malignant_to_normal_errors": 0,
+      "precision": 0.68,
+      "f1": 0.6732673267326733,
+      "auroc": 0.9323721645520954,
+      "pr_auc": 0.7253430598920595
+    },
+    "malignant_sensitivity": 0.6666666666666666,
+    "malignant_false_positives": 16,
+    "malignant_false_negatives": 17,
+    "malignant_false_negative_rate": 0.3333333333333333,
+    "malignant_to_normal_errors": 0
+  },
+  "logits_stats": {
+    "overall_per_channel": {
+      "Normal": {
+        "mean": 0.035481,
+        "std": 2.227467,
+        "min": -5.658257,
+        "max": 3.515265
+      },
+      "Benign": {
+        "mean": 0.079384,
+        "std": 2.072447,
+        "min": -5.049418,
+        "max": 3.984476
+      },
+      "Malignant": {
+        "mean": -0.271133,
+        "std": 1.034169,
+        "min": -2.788899,
+        "max": 5.238876
+      }
+    },
+    "by_true_class": {
+      "Normal": {
+        "count": 281,
+        "channel_means": {
+          "Normal": 2.099166,
+          "Benign": -1.704885,
+          "Malignant": -0.653557
+        },
+        "channel_stds": {
+          "Normal": 0.637062,
+          "Benign": 0.804694,
+          "Malignant": 0.543375
+        }
+      },
+      "Benign": {
+        "count": 229,
+        "channel_means": {
+          "Normal": -1.94714,
+          "Benign": 2.185305,
+          "Malignant": -0.244696
+        },
+        "channel_stds": {
+          "Normal": 0.924533,
+          "Benign": 0.972544,
+          "Malignant": 0.849564
+        }
+      },
+      "Malignant": {
+        "count": 51,
+        "channel_means": {
+          "Normal": -2.432666,
+          "Benign": 0.454361,
+          "Malignant": 1.717237
+        },
+        "channel_stds": {
+          "Normal": 1.138687,
+          "Benign": 1.354742,
+          "Malignant": 1.460951
+        }
+      }
+    },
+    "collapsed_logits_warning": false
+  },
+  "true_class_distribution": {
+    "Normal": {
+      "count": 281,
+      "proportion": 0.500891
+    },
+    "Benign": {
+      "count": 229,
+      "proportion": 0.4082
+    },
+    "Malignant": {
+      "count": 51,
+      "proportion": 0.090909
+    }
+  },
+  "prediction_distribution": {
+    "Normal": {
+      "count": 279,
+      "proportion": 0.497326
+    },
+    "Benign": {
+      "count": 232,
+      "proportion": 0.413547
+    },
+    "Malignant": {
+      "count": 50,
+      "proportion": 0.089127
+    }
+  },
+  "collapsed_to_single_class": false,
+  "figures": {
+    "confusion_matrix": "outputs\\figures\\test_oracle_roi_E3b\\classification_test_confusion_matrix.png",
+    "confusion_matrix_normalized": "outputs\\figures\\test_oracle_roi_E3b\\classification_test_confusion_matrix_normalized.png",
+    "roc_curves": "outputs\\figures\\test_oracle_roi_E3b\\classification_test_roc_curves.png",
+    "pr_curves": "outputs\\figures\\test_oracle_roi_E3b\\classification_test_pr_curves.png",
+    "sample_predictions_grid": "outputs\\reports\\diagnostics_test_oracle_E3b\\sample_predictions_grid.png",
+    "diagnostics_json": "outputs\\reports\\diagnostics_test_oracle_E3b\\diagnostics.json"
+  },
+  "meta_sample_count": 561
+}

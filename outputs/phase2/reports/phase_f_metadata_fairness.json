@@ -1,0 +1,1353 @@
+{
+  "shortcut_protection_policy": "anatomical_site and center remain excluded from all predictive models due to Phase 1 shortcut-leakage audit.",
+  "missing_value_behavior": {
+    "age": "Imputed to train mean (35.42 yrs, age_norm=0.0) and age_missing=1.0; scaled by train std (20.86).",
+    "gender": "One-hot [F, M, unknown]; missing/unrecognized maps to gender_unknown=1.0.",
+    "anatomical_region": "One-hot [upper limb, lower limb, pelvis]; missing maps to all zeros [0,0,0].",
+    "view_type": "One-hot [frontal, lateral, oblique]; missing maps to all zeros [0,0,0].",
+    "none_metadata_vector": [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "data_availability": {
+    "train": {
+      "n": 2620,
+      "age_missing_count": 0,
+      "gender_missing_or_unknown": 0,
+      "anatomical_region_counts": {
+        "lower limb": 1665,
+        "upper limb": 807,
+        "pelvis": 148
+      },
+      "view_type_counts": {
+        "frontal": 1540,
+        "lateral": 863,
+        "oblique": 217
+      }
+    },
+    "val": {
+      "n": 561,
+      "age_missing_count": 0,
+      "gender_missing_or_unknown": 0,
+      "anatomical_region_counts": {
+        "lower limb": 348,
+        "upper limb": 170,
+        "pelvis": 43
+      },
+      "view_type_counts": {
+        "frontal": 328,
+        "lateral": 191,
+        "oblique": 42
+      }
+    }
+  },
+  "phase_f_ablation_summary": [
+    {
+      "experiment_id": "F1_img_only",
+      "meta_dim": 0,
+      "feature_names": [],
+      "accuracy": 0.7041,
+      "balanced_accuracy": 0.6684,
+      "macro_f1": 0.6497,
+      "auroc_macro_ovr": 0.8311,
+      "pr_auc_macro": 0.6749,
+      "malignant_recall": 0.5882,
+      "malignant_precision": 0.4478,
+      "malignant_fn": 21,
+      "malignant_fp": 37,
+      "malignant_to_normal": 6,
+      "ece": 0.0835,
+      "brier_score": 0.4295,
+      "log_loss": 0.8046,
+      "selection_score": 0.662096
+    },
+    {
+      "experiment_id": "F2_img_age",
+      "meta_dim": 2,
+      "feature_names": [
+        "age_norm",
+        "age_missing"
+      ],
+      "accuracy": 0.6934,
+      "balanced_accuracy": 0.7016,
+      "macro_f1": 0.6415,
+      "auroc_macro_ovr": 0.8467,
+      "pr_auc_macro": 0.6863,
+      "malignant_recall": 0.7451,
+      "malignant_precision": 0.3619,
+      "malignant_fn": 13,
+      "malignant_fp": 67,
+      "malignant_to_normal": 3,
+      "ece": 0.0637,
+      "brier_score": 0.4322,
+      "log_loss": 0.7784,
+      "selection_score": 0.689291
+    },
+    {
+      "experiment_id": "F3_img_demographics",
+      "meta_dim": 5,
+      "feature_names": [
+        "age_norm",
+        "age_missing",
+        "gender_F",
+        "gender_M",
+        "gender_unknown"
+      ],
+      "accuracy": 0.6934,
+      "balanced_accuracy": 0.7014,
+      "macro_f1": 0.6418,
+      "auroc_macro_ovr": 0.8394,
+      "pr_auc_macro": 0.695,
+      "malignant_recall": 0.7451,
+      "malignant_precision": 0.3654,
+      "malignant_fn": 13,
+      "malignant_fp": 66,
+      "malignant_to_normal": 4,
+      "ece": 0.0567,
+      "brier_score": 0.4486,
+      "log_loss": 0.7939,
+      "selection_score": 0.689253
+    },
+    {
+      "experiment_id": "F4_img_view",
+      "meta_dim": 3,
+      "feature_names": [
+        "view_frontal",
+        "view_lateral",
+        "view_oblique"
+      ],
+      "accuracy": 0.6096,
+      "balanced_accuracy": 0.6442,
+      "macro_f1": 0.5575,
+      "auroc_macro_ovr": 0.81,
+      "pr_auc_macro": 0.6454,
+      "malignant_recall": 0.7843,
+      "malignant_precision": 0.3008,
+      "malignant_fn": 11,
+      "malignant_fp": 93,
+      "malignant_to_normal": 8,
+      "ece": 0.0431,
+      "brier_score": 0.5048,
+      "log_loss": 0.8617,
+      "selection_score": 0.641872
+    },
+    {
+      "experiment_id": "F5_img_region",
+      "meta_dim": 3,
+      "feature_names": [
+        "region_upper limb",
+        "region_lower limb",
+        "region_pelvis"
+      ],
+      "accuracy": 0.6168,
+      "balanced_accuracy": 0.6452,
+      "macro_f1": 0.5672,
+      "auroc_macro_ovr": 0.8131,
+      "pr_auc_macro": 0.6531,
+      "malignant_recall": 0.7647,
+      "malignant_precision": 0.3171,
+      "malignant_fn": 12,
+      "malignant_fp": 84,
+      "malignant_to_normal": 9,
+      "ece": 0.052,
+      "brier_score": 0.4951,
+      "log_loss": 0.8482,
+      "selection_score": 0.641786
+    },
+    {
+      "experiment_id": "F6_img_clinical11d",
+      "meta_dim": 11,
+      "feature_names": [
+        "age_norm",
+        "age_missing",
+        "gender_F",
+        "gender_M",
+        "gender_unknown",
+        "region_upper limb",
+        "region_lower limb",
+        "region_pelvis",
+        "view_frontal",
+        "view_lateral",
+        "view_oblique"
+      ],
+      "accuracy": 0.6898,
+      "balanced_accuracy": 0.6795,
+      "macro_f1": 0.636,
+      "auroc_macro_ovr": 0.8432,
+      "pr_auc_macro": 0.6907,
+      "malignant_recall": 0.6667,
+      "malignant_precision": 0.3736,
+      "malignant_fn": 17,
+      "malignant_fp": 57,
+      "malignant_to_normal": 6,
+      "ece": 0.0538,
+      "brier_score": 0.4364,
+      "log_loss": 0.7867,
+      "selection_score": 0.661697
+    }
+  ],
+  "subgroup_performance": {
+    "F1_img_only": {
+      "anatomical_region": {
+        "lower limb": {
+          "n": 348,
+          "n_normal": 142,
+          "n_benign": 168,
+          "n_malignant": 38,
+          "accuracy": 0.7299,
+          "balanced_accuracy": 0.7114,
+          "macro_f1": 0.6988,
+          "malignant_recall": 0.6579,
+          "malignant_fp": 20,
+          "malignant_fn": 13
+        },
+        "pelvis": {
+          "n": 43,
+          "n_normal": 26,
+          "n_benign": 15,
+          "n_malignant": 2,
+          "accuracy": 0.6047,
+          "balanced_accuracy": 0.5342,
+          "macro_f1": 0.4651,
+          "malignant_recall": 0.5,
+          "malignant_fp": 7,
+          "malignant_fn": 1
+        },
+        "upper limb": {
+          "n": 170,
+          "n_normal": 113,
+          "n_benign": 46,
+          "n_malignant": 11,
+          "accuracy": 0.6765,
+          "balanced_accuracy": 0.5174,
+          "macro_f1": 0.509,
+          "malignant_recall": 0.3636,
+          "malignant_fp": 10,
+          "malignant_fn": 7
+        }
+      },
+      "view_type": {
+        "frontal": {
+          "n": 328,
+          "n_normal": 156,
+          "n_benign": 141,
+          "n_malignant": 31,
+          "accuracy": 0.6799,
+          "balanced_accuracy": 0.6514,
+          "macro_f1": 0.6371,
+          "malignant_recall": 0.5806,
+          "malignant_fp": 20,
+          "malignant_fn": 13
+        },
+        "lateral": {
+          "n": 191,
+          "n_normal": 95,
+          "n_benign": 78,
+          "n_malignant": 18,
+          "accuracy": 0.7435,
+          "balanced_accuracy": 0.7054,
+          "macro_f1": 0.6878,
+          "malignant_recall": 0.6111,
+          "malignant_fp": 12,
+          "malignant_fn": 7
+        },
+        "oblique": {
+          "n": 42,
+          "n_normal": 30,
+          "n_benign": 10,
+          "n_malignant": 2,
+          "accuracy": 0.7143,
+          "balanced_accuracy": 0.5778,
+          "macro_f1": 0.5227,
+          "malignant_recall": 0.5,
+          "malignant_fp": 5,
+          "malignant_fn": 1
+        }
+      },
+      "age_bin": {
+        "0-18": {
+          "n": 176,
+          "n_normal": 54,
+          "n_benign": 103,
+          "n_malignant": 19,
+          "accuracy": 0.6193,
+          "balanced_accuracy": 0.5616,
+          "macro_f1": 0.5424,
+          "malignant_recall": 0.3684,
+          "malignant_fp": 17,
+          "malignant_fn": 12
+        },
+        "19-40": {
+          "n": 153,
+          "n_normal": 77,
+          "n_benign": 59,
+          "n_malignant": 17,
+          "accuracy": 0.7843,
+          "balanced_accuracy": 0.7736,
+          "macro_f1": 0.7591,
+          "malignant_recall": 0.7647,
+          "malignant_fp": 7,
+          "malignant_fn": 4
+        },
+        "41-60": {
+          "n": 165,
+          "n_normal": 109,
+          "n_benign": 50,
+          "n_malignant": 6,
+          "accuracy": 0.7636,
+          "balanced_accuracy": 0.7036,
+          "macro_f1": 0.6358,
+          "malignant_recall": 0.6667,
+          "malignant_fp": 9,
+          "malignant_fn": 2
+        },
+        "61+": {
+          "n": 67,
+          "n_normal": 41,
+          "n_benign": 17,
+          "n_malignant": 9,
+          "accuracy": 0.597,
+          "balanced_accuracy": 0.6019,
+          "macro_f1": 0.5821,
+          "malignant_recall": 0.6667,
+          "malignant_fp": 4,
+          "malignant_fn": 3
+        }
+      },
+      "gender": {
+        "F": {
+          "n": 214,
+          "n_normal": 110,
+          "n_benign": 80,
+          "n_malignant": 24,
+          "accuracy": 0.757,
+          "balanced_accuracy": 0.7192,
+          "macro_f1": 0.7279,
+          "malignant_recall": 0.6667,
+          "malignant_fp": 6,
+          "malignant_fn": 8
+        },
+        "M": {
+          "n": 347,
+          "n_normal": 171,
+          "n_benign": 149,
+          "n_malignant": 27,
+          "accuracy": 0.6715,
+          "balanced_accuracy": 0.6279,
+          "macro_f1": 0.5978,
+          "malignant_recall": 0.5185,
+          "malignant_fp": 31,
+          "malignant_fn": 13
+        }
+      },
+      "center_audit_only": {
+        "1": {
+          "n": 440,
+          "n_normal": 237,
+          "n_benign": 170,
+          "n_malignant": 33,
+          "accuracy": 0.7545,
+          "balanced_accuracy": 0.7377,
+          "macro_f1": 0.7154,
+          "malignant_recall": 0.7273,
+          "malignant_fp": 18,
+          "malignant_fn": 9
+        },
+        "2": {
+          "n": 82,
+          "n_normal": 39,
+          "n_benign": 31,
+          "n_malignant": 12,
+          "accuracy": 0.5122,
+          "balanced_accuracy": 0.4948,
+          "macro_f1": 0.4786,
+          "malignant_recall": 0.4167,
+          "malignant_fp": 14,
+          "malignant_fn": 7
+        },
+        "3": {
+          "n": 39,
+          "n_normal": 5,
+          "n_benign": 28,
+          "n_malignant": 6,
+          "accuracy": 0.5385,
+          "balanced_accuracy": 0.5127,
+          "macro_f1": 0.4301,
+          "malignant_recall": 0.1667,
+          "malignant_fp": 5,
+          "malignant_fn": 5
+        }
+      }
+    },
+    "F2_img_age": {
+      "anatomical_region": {
+        "lower limb": {
+          "n": 348,
+          "n_normal": 142,
+          "n_benign": 168,
+          "n_malignant": 38,
+          "accuracy": 0.7126,
+          "balanced_accuracy": 0.7403,
+          "macro_f1": 0.6825,
+          "malignant_recall": 0.8158,
+          "malignant_fp": 40,
+          "malignant_fn": 7
+        },
+        "pelvis": {
+          "n": 43,
+          "n_normal": 26,
+          "n_benign": 15,
+          "n_malignant": 2,
+          "accuracy": 0.6279,
+          "balanced_accuracy": 0.547,
+          "macro_f1": 0.4763,
+          "malignant_recall": 0.5,
+          "malignant_fp": 9,
+          "malignant_fn": 1
+        },
+        "upper limb": {
+          "n": 170,
+          "n_normal": 113,
+          "n_benign": 46,
+          "n_malignant": 11,
+          "accuracy": 0.6706,
+          "balanced_accuracy": 0.582,
+          "macro_f1": 0.5325,
+          "malignant_recall": 0.5455,
+          "malignant_fp": 18,
+          "malignant_fn": 5
+        }
+      },
+      "view_type": {
+        "frontal": {
+          "n": 328,
+          "n_normal": 156,
+          "n_benign": 141,
+          "n_malignant": 31,
+          "accuracy": 0.6738,
+          "balanced_accuracy": 0.6802,
+          "macro_f1": 0.63,
+          "malignant_recall": 0.7097,
+          "malignant_fp": 35,
+          "malignant_fn": 9
+        },
+        "lateral": {
+          "n": 191,
+          "n_normal": 95,
+          "n_benign": 78,
+          "n_malignant": 18,
+          "accuracy": 0.7487,
+          "balanced_accuracy": 0.7674,
+          "macro_f1": 0.6973,
+          "malignant_recall": 0.8333,
+          "malignant_fp": 24,
+          "malignant_fn": 3
+        },
+        "oblique": {
+          "n": 42,
+          "n_normal": 30,
+          "n_benign": 10,
+          "n_malignant": 2,
+          "accuracy": 0.5952,
+          "balanced_accuracy": 0.5,
+          "macro_f1": 0.4251,
+          "malignant_recall": 0.5,
+          "malignant_fp": 8,
+          "malignant_fn": 1
+        }
+      },
+      "age_bin": {
+        "0-18": {
+          "n": 176,
+          "n_normal": 54,
+          "n_benign": 103,
+          "n_malignant": 19,
+          "accuracy": 0.5966,
+          "balanced_accuracy": 0.5882,
+          "macro_f1": 0.5429,
+          "malignant_recall": 0.5789,
+          "malignant_fp": 31,
+          "malignant_fn": 8
+        },
+        "19-40": {
+          "n": 153,
+          "n_normal": 77,
+          "n_benign": 59,
+          "n_malignant": 17,
+          "accuracy": 0.7516,
+          "balanced_accuracy": 0.748,
+          "macro_f1": 0.7074,
+          "malignant_recall": 0.7647,
+          "malignant_fp": 15,
+          "malignant_fn": 4
+        },
+        "41-60": {
+          "n": 165,
+          "n_normal": 109,
+          "n_benign": 50,
+          "n_malignant": 6,
+          "accuracy": 0.7636,
+          "balanced_accuracy": 0.7977,
+          "macro_f1": 0.6536,
+          "malignant_recall": 1.0,
+          "malignant_fp": 13,
+          "malignant_fn": 0
+        },
+        "61+": {
+          "n": 67,
+          "n_normal": 41,
+          "n_benign": 17,
+          "n_malignant": 9,
+          "accuracy": 0.6418,
+          "balanced_accuracy": 0.6727,
+          "macro_f1": 0.6118,
+          "malignant_recall": 0.8889,
+          "malignant_fp": 8,
+          "malignant_fn": 1
+        }
+      },
+      "gender": {
+        "F": {
+          "n": 214,
+          "n_normal": 110,
+          "n_benign": 80,
+          "n_malignant": 24,
+          "accuracy": 0.757,
+          "balanced_accuracy": 0.742,
+          "macro_f1": 0.7216,
+          "malignant_recall": 0.75,
+          "malignant_fp": 13,
+          "malignant_fn": 6
+        },
+        "M": {
+          "n": 347,
+          "n_normal": 171,
+          "n_benign": 149,
+          "n_malignant": 27,
+          "accuracy": 0.6542,
+          "balanced_accuracy": 0.6758,
+          "macro_f1": 0.595,
+          "malignant_recall": 0.7407,
+          "malignant_fp": 54,
+          "malignant_fn": 7
+        }
+      },
+      "center_audit_only": {
+        "1": {
+          "n": 440,
+          "n_normal": 237,
+          "n_benign": 170,
+          "n_malignant": 33,
+          "accuracy": 0.7477,
+          "balanced_accuracy": 0.7818,
+          "macro_f1": 0.7016,
+          "malignant_recall": 0.9091,
+          "malignant_fp": 37,
+          "malignant_fn": 3
+        },
+        "2": {
+          "n": 82,
+          "n_normal": 39,
+          "n_benign": 31,
+          "n_malignant": 12,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5225,
+          "macro_f1": 0.4826,
+          "malignant_recall": 0.5833,
+          "malignant_fp": 21,
+          "malignant_fn": 5
+        },
+        "3": {
+          "n": 39,
+          "n_normal": 5,
+          "n_benign": 28,
+          "n_malignant": 6,
+          "accuracy": 0.4872,
+          "balanced_accuracy": 0.4341,
+          "macro_f1": 0.3878,
+          "malignant_recall": 0.1667,
+          "malignant_fp": 9,
+          "malignant_fn": 5
+        }
+      }
+    },
+    "F3_img_demographics": {
+      "anatomical_region": {
+        "lower limb": {
+          "n": 348,
+          "n_normal": 142,
+          "n_benign": 168,
+          "n_malignant": 38,
+          "accuracy": 0.7126,
+          "balanced_accuracy": 0.7335,
+          "macro_f1": 0.6823,
+          "malignant_recall": 0.7895,
+          "malignant_fp": 37,
+          "malignant_fn": 8
+        },
+        "pelvis": {
+          "n": 43,
+          "n_normal": 26,
+          "n_benign": 15,
+          "n_malignant": 2,
+          "accuracy": 0.6047,
+          "balanced_accuracy": 0.5248,
+          "macro_f1": 0.4488,
+          "malignant_recall": 0.5,
+          "malignant_fp": 10,
+          "malignant_fn": 1
+        },
+        "upper limb": {
+          "n": 170,
+          "n_normal": 113,
+          "n_benign": 46,
+          "n_malignant": 11,
+          "accuracy": 0.6765,
+          "balanced_accuracy": 0.608,
+          "macro_f1": 0.5434,
+          "malignant_recall": 0.6364,
+          "malignant_fp": 19,
+          "malignant_fn": 4
+        }
+      },
+      "view_type": {
+        "frontal": {
+          "n": 328,
+          "n_normal": 156,
+          "n_benign": 141,
+          "n_malignant": 31,
+          "accuracy": 0.6829,
+          "balanced_accuracy": 0.6871,
+          "macro_f1": 0.6407,
+          "malignant_recall": 0.7097,
+          "malignant_fp": 32,
+          "malignant_fn": 9
+        },
+        "lateral": {
+          "n": 191,
+          "n_normal": 95,
+          "n_benign": 78,
+          "n_malignant": 18,
+          "accuracy": 0.7277,
+          "balanced_accuracy": 0.7369,
+          "macro_f1": 0.6714,
+          "malignant_recall": 0.7778,
+          "malignant_fp": 26,
+          "malignant_fn": 4
+        },
+        "oblique": {
+          "n": 42,
+          "n_normal": 30,
+          "n_benign": 10,
+          "n_malignant": 2,
+          "accuracy": 0.619,
+          "balanced_accuracy": 0.6444,
+          "macro_f1": 0.4562,
+          "malignant_recall": 1.0,
+          "malignant_fp": 8,
+          "malignant_fn": 0
+        }
+      },
+      "age_bin": {
+        "0-18": {
+          "n": 176,
+          "n_normal": 54,
+          "n_benign": 103,
+          "n_malignant": 19,
+          "accuracy": 0.6023,
+          "balanced_accuracy": 0.5944,
+          "macro_f1": 0.5472,
+          "malignant_recall": 0.5789,
+          "malignant_fp": 33,
+          "malignant_fn": 8
+        },
+        "19-40": {
+          "n": 153,
+          "n_normal": 77,
+          "n_benign": 59,
+          "n_malignant": 17,
+          "accuracy": 0.7451,
+          "balanced_accuracy": 0.7423,
+          "macro_f1": 0.7017,
+          "malignant_recall": 0.7647,
+          "malignant_fp": 15,
+          "malignant_fn": 4
+        },
+        "41-60": {
+          "n": 165,
+          "n_normal": 109,
+          "n_benign": 50,
+          "n_malignant": 6,
+          "accuracy": 0.7636,
+          "balanced_accuracy": 0.7977,
+          "macro_f1": 0.6578,
+          "malignant_recall": 1.0,
+          "malignant_fp": 12,
+          "malignant_fn": 0
+        },
+        "61+": {
+          "n": 67,
+          "n_normal": 41,
+          "n_benign": 17,
+          "n_malignant": 9,
+          "accuracy": 0.6418,
+          "balanced_accuracy": 0.6727,
+          "macro_f1": 0.6211,
+          "malignant_recall": 0.8889,
+          "malignant_fp": 6,
+          "malignant_fn": 1
+        }
+      },
+      "gender": {
+        "F": {
+          "n": 214,
+          "n_normal": 110,
+          "n_benign": 80,
+          "n_malignant": 24,
+          "accuracy": 0.7664,
+          "balanced_accuracy": 0.7544,
+          "macro_f1": 0.7261,
+          "malignant_recall": 0.7917,
+          "malignant_fp": 14,
+          "malignant_fn": 5
+        },
+        "M": {
+          "n": 347,
+          "n_normal": 171,
+          "n_benign": 149,
+          "n_malignant": 27,
+          "accuracy": 0.6484,
+          "balanced_accuracy": 0.6623,
+          "macro_f1": 0.5887,
+          "malignant_recall": 0.7037,
+          "malignant_fp": 52,
+          "malignant_fn": 8
+        }
+      },
+      "center_audit_only": {
+        "1": {
+          "n": 440,
+          "n_normal": 237,
+          "n_benign": 170,
+          "n_malignant": 33,
+          "accuracy": 0.7523,
+          "balanced_accuracy": 0.784,
+          "macro_f1": 0.7075,
+          "malignant_recall": 0.9091,
+          "malignant_fp": 35,
+          "malignant_fn": 3
+        },
+        "2": {
+          "n": 82,
+          "n_normal": 39,
+          "n_benign": 31,
+          "n_malignant": 12,
+          "accuracy": 0.439,
+          "balanced_accuracy": 0.4732,
+          "macro_f1": 0.428,
+          "malignant_recall": 0.5833,
+          "malignant_fp": 24,
+          "malignant_fn": 5
+        },
+        "3": {
+          "n": 39,
+          "n_normal": 5,
+          "n_benign": 28,
+          "n_malignant": 6,
+          "accuracy": 0.5641,
+          "balanced_accuracy": 0.4698,
+          "macro_f1": 0.4451,
+          "malignant_recall": 0.1667,
+          "malignant_fp": 7,
+          "malignant_fn": 5
+        }
+      }
+    },
+    "F4_img_view": {
+      "anatomical_region": {
+        "lower limb": {
+          "n": 348,
+          "n_normal": 142,
+          "n_benign": 168,
+          "n_malignant": 38,
+          "accuracy": 0.6207,
+          "balanced_accuracy": 0.6643,
+          "macro_f1": 0.5952,
+          "malignant_recall": 0.7632,
+          "malignant_fp": 48,
+          "malignant_fn": 9
+        },
+        "pelvis": {
+          "n": 43,
+          "n_normal": 26,
+          "n_benign": 15,
+          "n_malignant": 2,
+          "accuracy": 0.3488,
+          "balanced_accuracy": 0.3556,
+          "macro_f1": 0.2703,
+          "malignant_recall": 0.5,
+          "malignant_fp": 24,
+          "malignant_fn": 1
+        },
+        "upper limb": {
+          "n": 170,
+          "n_normal": 113,
+          "n_benign": 46,
+          "n_malignant": 11,
+          "accuracy": 0.6529,
+          "balanced_accuracy": 0.6439,
+          "macro_f1": 0.5201,
+          "malignant_recall": 0.9091,
+          "malignant_fp": 21,
+          "malignant_fn": 1
+        }
+      },
+      "view_type": {
+        "frontal": {
+          "n": 328,
+          "n_normal": 156,
+          "n_benign": 141,
+          "n_malignant": 31,
+          "accuracy": 0.5915,
+          "balanced_accuracy": 0.627,
+          "macro_f1": 0.5477,
+          "malignant_recall": 0.7419,
+          "malignant_fp": 61,
+          "malignant_fn": 8
+        },
+        "lateral": {
+          "n": 191,
+          "n_normal": 95,
+          "n_benign": 78,
+          "n_malignant": 18,
+          "accuracy": 0.644,
+          "balanced_accuracy": 0.6774,
+          "macro_f1": 0.5926,
+          "malignant_recall": 0.8333,
+          "malignant_fp": 23,
+          "malignant_fn": 3
+        },
+        "oblique": {
+          "n": 42,
+          "n_normal": 30,
+          "n_benign": 10,
+          "n_malignant": 2,
+          "accuracy": 0.5952,
+          "balanced_accuracy": 0.6111,
+          "macro_f1": 0.4089,
+          "malignant_recall": 1.0,
+          "malignant_fp": 9,
+          "malignant_fn": 0
+        }
+      },
+      "age_bin": {
+        "0-18": {
+          "n": 176,
+          "n_normal": 54,
+          "n_benign": 103,
+          "n_malignant": 19,
+          "accuracy": 0.5227,
+          "balanced_accuracy": 0.6012,
+          "macro_f1": 0.5034,
+          "malignant_recall": 0.6842,
+          "malignant_fp": 30,
+          "malignant_fn": 6
+        },
+        "19-40": {
+          "n": 153,
+          "n_normal": 77,
+          "n_benign": 59,
+          "n_malignant": 17,
+          "accuracy": 0.6471,
+          "balanced_accuracy": 0.6602,
+          "macro_f1": 0.5977,
+          "malignant_recall": 0.7647,
+          "malignant_fp": 23,
+          "malignant_fn": 4
+        },
+        "41-60": {
+          "n": 165,
+          "n_normal": 109,
+          "n_benign": 50,
+          "n_malignant": 6,
+          "accuracy": 0.6848,
+          "balanced_accuracy": 0.7363,
+          "macro_f1": 0.5531,
+          "malignant_recall": 1.0,
+          "malignant_fp": 24,
+          "malignant_fn": 0
+        },
+        "61+": {
+          "n": 67,
+          "n_normal": 41,
+          "n_benign": 17,
+          "n_malignant": 9,
+          "accuracy": 0.5672,
+          "balanced_accuracy": 0.6091,
+          "macro_f1": 0.5218,
+          "malignant_recall": 0.8889,
+          "malignant_fp": 16,
+          "malignant_fn": 1
+        }
+      },
+      "gender": {
+        "F": {
+          "n": 214,
+          "n_normal": 110,
+          "n_benign": 80,
+          "n_malignant": 24,
+          "accuracy": 0.6682,
+          "balanced_accuracy": 0.676,
+          "macro_f1": 0.6295,
+          "malignant_recall": 0.7917,
+          "malignant_fp": 19,
+          "malignant_fn": 5
+        },
+        "M": {
+          "n": 347,
+          "n_normal": 171,
+          "n_benign": 149,
+          "n_malignant": 27,
+          "accuracy": 0.5735,
+          "balanced_accuracy": 0.6232,
+          "macro_f1": 0.5182,
+          "malignant_recall": 0.7778,
+          "malignant_fp": 74,
+          "malignant_fn": 6
+        }
+      },
+      "center_audit_only": {
+        "1": {
+          "n": 440,
+          "n_normal": 237,
+          "n_benign": 170,
+          "n_malignant": 33,
+          "accuracy": 0.6727,
+          "balanced_accuracy": 0.7095,
+          "macro_f1": 0.608,
+          "malignant_recall": 0.8788,
+          "malignant_fp": 57,
+          "malignant_fn": 4
+        },
+        "2": {
+          "n": 82,
+          "n_normal": 39,
+          "n_benign": 31,
+          "n_malignant": 12,
+          "accuracy": 0.4146,
+          "balanced_accuracy": 0.4517,
+          "macro_f1": 0.4068,
+          "malignant_recall": 0.5833,
+          "malignant_fp": 26,
+          "malignant_fn": 5
+        },
+        "3": {
+          "n": 39,
+          "n_normal": 5,
+          "n_benign": 28,
+          "n_malignant": 6,
+          "accuracy": 0.3077,
+          "balanced_accuracy": 0.4817,
+          "macro_f1": 0.3143,
+          "malignant_recall": 0.6667,
+          "malignant_fp": 10,
+          "malignant_fn": 2
+        }
+      }
+    },
+    "F5_img_region": {
+      "anatomical_region": {
+        "lower limb": {
+          "n": 348,
+          "n_normal": 142,
+          "n_benign": 168,
+          "n_malignant": 38,
+          "accuracy": 0.6264,
+          "balanced_accuracy": 0.6668,
+          "macro_f1": 0.6051,
+          "malignant_recall": 0.7632,
+          "malignant_fp": 43,
+          "malignant_fn": 9
+        },
+        "pelvis": {
+          "n": 43,
+          "n_normal": 26,
+          "n_benign": 15,
+          "n_malignant": 2,
+          "accuracy": 0.3721,
+          "balanced_accuracy": 0.3684,
+          "macro_f1": 0.278,
+          "malignant_recall": 0.5,
+          "malignant_fp": 22,
+          "malignant_fn": 1
+        },
+        "upper limb": {
+          "n": 170,
+          "n_normal": 113,
+          "n_benign": 46,
+          "n_malignant": 11,
+          "accuracy": 0.6588,
+          "balanced_accuracy": 0.6195,
+          "macro_f1": 0.5177,
+          "malignant_recall": 0.8182,
+          "malignant_fp": 19,
+          "malignant_fn": 2
+        }
+      },
+      "view_type": {
+        "frontal": {
+          "n": 328,
+          "n_normal": 156,
+          "n_benign": 141,
+          "n_malignant": 31,
+          "accuracy": 0.6098,
+          "balanced_accuracy": 0.6407,
+          "macro_f1": 0.569,
+          "malignant_recall": 0.7419,
+          "malignant_fp": 50,
+          "malignant_fn": 8
+        },
+        "lateral": {
+          "n": 191,
+          "n_normal": 95,
+          "n_benign": 78,
+          "n_malignant": 18,
+          "accuracy": 0.644,
+          "balanced_accuracy": 0.6789,
+          "macro_f1": 0.5938,
+          "malignant_recall": 0.8333,
+          "malignant_fp": 25,
+          "malignant_fn": 3
+        },
+        "oblique": {
+          "n": 42,
+          "n_normal": 30,
+          "n_benign": 10,
+          "n_malignant": 2,
+          "accuracy": 0.5476,
+          "balanced_accuracy": 0.4333,
+          "macro_f1": 0.3472,
+          "malignant_recall": 0.5,
+          "malignant_fp": 9,
+          "malignant_fn": 1
+        }
+      },
+      "age_bin": {
+        "0-18": {
+          "n": 176,
+          "n_normal": 54,
+          "n_benign": 103,
+          "n_malignant": 19,
+          "accuracy": 0.517,
+          "balanced_accuracy": 0.5807,
+          "macro_f1": 0.4963,
+          "malignant_recall": 0.6316,
+          "malignant_fp": 27,
+          "malignant_fn": 7
+        },
+        "19-40": {
+          "n": 153,
+          "n_normal": 77,
+          "n_benign": 59,
+          "n_malignant": 17,
+          "accuracy": 0.6601,
+          "balanced_accuracy": 0.6715,
+          "macro_f1": 0.614,
+          "malignant_recall": 0.7647,
+          "malignant_fp": 21,
+          "malignant_fn": 4
+        },
+        "41-60": {
+          "n": 165,
+          "n_normal": 109,
+          "n_benign": 50,
+          "n_malignant": 6,
+          "accuracy": 0.7152,
+          "balanced_accuracy": 0.7624,
+          "macro_f1": 0.5871,
+          "malignant_recall": 1.0,
+          "malignant_fp": 21,
+          "malignant_fn": 0
+        },
+        "61+": {
+          "n": 67,
+          "n_normal": 41,
+          "n_benign": 17,
+          "n_malignant": 9,
+          "accuracy": 0.5373,
+          "balanced_accuracy": 0.5928,
+          "macro_f1": 0.5023,
+          "malignant_recall": 0.8889,
+          "malignant_fp": 15,
+          "malignant_fn": 1
+        }
+      },
+      "gender": {
+        "F": {
+          "n": 214,
+          "n_normal": 110,
+          "n_benign": 80,
+          "n_malignant": 24,
+          "accuracy": 0.6869,
+          "balanced_accuracy": 0.6818,
+          "macro_f1": 0.6478,
+          "malignant_recall": 0.75,
+          "malignant_fp": 17,
+          "malignant_fn": 6
+        },
+        "M": {
+          "n": 347,
+          "n_normal": 171,
+          "n_benign": 149,
+          "n_malignant": 27,
+          "accuracy": 0.5735,
+          "balanced_accuracy": 0.6238,
+          "macro_f1": 0.5219,
+          "malignant_recall": 0.7778,
+          "malignant_fp": 67,
+          "malignant_fn": 6
+        }
+      },
+      "center_audit_only": {
+        "1": {
+          "n": 440,
+          "n_normal": 237,
+          "n_benign": 170,
+          "n_malignant": 33,
+          "accuracy": 0.6795,
+          "balanced_accuracy": 0.7154,
+          "macro_f1": 0.6191,
+          "malignant_recall": 0.8788,
+          "malignant_fp": 52,
+          "malignant_fn": 4
+        },
+        "2": {
+          "n": 82,
+          "n_normal": 39,
+          "n_benign": 31,
+          "n_malignant": 12,
+          "accuracy": 0.3902,
+          "balanced_accuracy": 0.4154,
+          "macro_f1": 0.3812,
+          "malignant_recall": 0.5,
+          "malignant_fp": 25,
+          "malignant_fn": 6
+        },
+        "3": {
+          "n": 39,
+          "n_normal": 5,
+          "n_benign": 28,
+          "n_malignant": 6,
+          "accuracy": 0.3846,
+          "balanced_accuracy": 0.5175,
+          "macro_f1": 0.3843,
+          "malignant_recall": 0.6667,
+          "malignant_fp": 7,
+          "malignant_fn": 2
+        }
+      }
+    },
+    "F6_img_clinical11d": {
+      "anatomical_region": {
+        "lower limb": {
+          "n": 348,
+          "n_normal": 142,
+          "n_benign": 168,
+          "n_malignant": 38,
+          "accuracy": 0.704,
+          "balanced_accuracy": 0.7064,
+          "macro_f1": 0.6707,
+          "malignant_recall": 0.7105,
+          "malignant_fp": 32,
+          "malignant_fn": 11
+        },
+        "pelvis": {
+          "n": 43,
+          "n_normal": 26,
+          "n_benign": 15,
+          "n_malignant": 2,
+          "accuracy": 0.5581,
+          "balanced_accuracy": 0.4991,
+          "macro_f1": 0.4283,
+          "malignant_recall": 0.5,
+          "malignant_fp": 13,
+          "malignant_fn": 1
+        },
+        "upper limb": {
+          "n": 170,
+          "n_normal": 113,
+          "n_benign": 46,
+          "n_malignant": 11,
+          "accuracy": 0.6941,
+          "balanced_accuracy": 0.611,
+          "macro_f1": 0.5761,
+          "malignant_recall": 0.5455,
+          "malignant_fp": 12,
+          "malignant_fn": 5
+        }
+      },
+      "view_type": {
+        "frontal": {
+          "n": 328,
+          "n_normal": 156,
+          "n_benign": 141,
+          "n_malignant": 31,
+          "accuracy": 0.6585,
+          "balanced_accuracy": 0.6622,
+          "macro_f1": 0.6166,
+          "malignant_recall": 0.6774,
+          "malignant_fp": 35,
+          "malignant_fn": 10
+        },
+        "lateral": {
+          "n": 191,
+          "n_normal": 95,
+          "n_benign": 78,
+          "n_malignant": 18,
+          "accuracy": 0.7592,
+          "balanced_accuracy": 0.7294,
+          "macro_f1": 0.6948,
+          "malignant_recall": 0.6667,
+          "malignant_fp": 17,
+          "malignant_fn": 6
+        },
+        "oblique": {
+          "n": 42,
+          "n_normal": 30,
+          "n_benign": 10,
+          "n_malignant": 2,
+          "accuracy": 0.619,
+          "balanced_accuracy": 0.5111,
+          "macro_f1": 0.4459,
+          "malignant_recall": 0.5,
+          "malignant_fp": 5,
+          "malignant_fn": 1
+        }
+      },
+      "age_bin": {
+        "0-18": {
+          "n": 176,
+          "n_normal": 54,
+          "n_benign": 103,
+          "n_malignant": 19,
+          "accuracy": 0.6136,
+          "balanced_accuracy": 0.5466,
+          "macro_f1": 0.529,
+          "malignant_recall": 0.3684,
+          "malignant_fp": 23,
+          "malignant_fn": 12
+        },
+        "19-40": {
+          "n": 153,
+          "n_normal": 77,
+          "n_benign": 59,
+          "n_malignant": 17,
+          "accuracy": 0.7386,
+          "balanced_accuracy": 0.7393,
+          "macro_f1": 0.703,
+          "malignant_recall": 0.7647,
+          "malignant_fp": 13,
+          "malignant_fn": 4
+        },
+        "41-60": {
+          "n": 165,
+          "n_normal": 109,
+          "n_benign": 50,
+          "n_malignant": 6,
+          "accuracy": 0.7576,
+          "balanced_accuracy": 0.8019,
+          "macro_f1": 0.648,
+          "malignant_recall": 1.0,
+          "malignant_fp": 14,
+          "malignant_fn": 0
+        },
+        "61+": {
+          "n": 67,
+          "n_normal": 41,
+          "n_benign": 17,
+          "n_malignant": 9,
+          "accuracy": 0.6119,
+          "balanced_accuracy": 0.6449,
+          "macro_f1": 0.5875,
+          "malignant_recall": 0.8889,
+          "malignant_fp": 7,
+          "malignant_fn": 1
+        }
+      },
+      "gender": {
+        "F": {
+          "n": 214,
+          "n_normal": 110,
+          "n_benign": 80,
+          "n_malignant": 24,
+          "accuracy": 0.7477,
+          "balanced_accuracy": 0.7251,
+          "macro_f1": 0.7056,
+          "malignant_recall": 0.7083,
+          "malignant_fp": 14,
+          "malignant_fn": 7
+        },
+        "M": {
+          "n": 347,
+          "n_normal": 171,
+          "n_benign": 149,
+          "n_malignant": 27,
+          "accuracy": 0.6542,
+          "balanced_accuracy": 0.6463,
+          "macro_f1": 0.5905,
+          "malignant_recall": 0.6296,
+          "malignant_fp": 43,
+          "malignant_fn": 10
+        }
+      },
+      "center_audit_only": {
+        "1": {
+          "n": 440,
+          "n_normal": 237,
+          "n_benign": 170,
+          "n_malignant": 33,
+          "accuracy": 0.7477,
+          "balanced_accuracy": 0.7753,
+          "macro_f1": 0.707,
+          "malignant_recall": 0.8788,
+          "malignant_fp": 32,
+          "malignant_fn": 4
+        },
+        "2": {
+          "n": 82,
+          "n_normal": 39,
+          "n_benign": 31,
+          "n_malignant": 12,
+          "accuracy": 0.4634,
+          "balanced_accuracy": 0.4414,
+          "macro_f1": 0.4275,
+          "malignant_recall": 0.3333,
+          "malignant_fp": 19,
+          "malignant_fn": 8
+        },
+        "3": {
+          "n": 39,
+          "n_normal": 5,
+          "n_benign": 28,
+          "n_malignant": 6,
+          "accuracy": 0.5128,
+          "balanced_accuracy": 0.446,
+          "macro_f1": 0.3979,
+          "malignant_recall": 0.1667,
+          "malignant_fp": 6,
+          "malignant_fn": 5
+        }
+      }
+    }
+  }
+}

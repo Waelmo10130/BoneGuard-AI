@@ -1,0 +1,91 @@
+{
+  "experiment_id": "E6",
+  "description": "EfficientNet-B0 frozen + clinical_11d metadata (full image 160x160)",
+  "backbone": "efficientnet_b0",
+  "backend": "torchvision",
+  "task": "3class",
+  "num_classes": 3,
+  "class_names": [
+    "Normal",
+    "Benign",
+    "Malignant"
+  ],
+  "image_size": [
+    160,
+    160
+  ],
+  "keep_aspect_ratio": false,
+  "roi_mode": "none",
+  "roi_padding": 0.25,
+  "evaluation_mode_label": "REAL_FULL_IMAGE",
+  "use_metadata_fusion": true,
+  "metadata_mode": "clinical_11d",
+  "metadata_dim": 11,
+  "metadata_encoder": {
+    "mode": "clinical_11d",
+    "age_mean": 35.42137404580153,
+    "age_std": 20.85893005399604,
+    "output_dim": 11,
+    "feature_names": [
+      "age_norm",
+      "age_missing",
+      "gender_F",
+      "gender_M",
+      "gender_unknown",
+      "region_upper limb",
+      "region_lower limb",
+      "region_pelvis",
+      "view_frontal",
+      "view_lateral",
+      "view_oblique"
+    ]
+  },
+  "metadata_hidden_dim": 64,
+  "head_hidden_dim": 0,
+  "dropout": 0.3,
+  "pretrained_requested": true,
+  "pretrained_loaded": true,
+  "tta": false,
+  "temperature": 1.0999618768692017,
+  "model_version": "efficientnet_b0-cpu-E6-calibrated",
+  "gradcam_target_layer": {
+    "torchvision_path": "backbone.features[-1]",
+    "timm_path": "backbone.conv_head",
+    "description": "Final MBConv/Conv2dNormActivation projection stage (1280 channels) immediately preceding global average pooling; preserves 2D spatial feature activations for Grad-CAM localization."
+  },
+  "training": {
+    "mode": "frozen_feature_cache",
+    "epochs": 40,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "loss_type": "weighted_ce",
+    "class_weight_mode": "effective_num",
+    "effective_num_beta": 0.999,
+    "focal_gamma": 2.0,
+    "label_smoothing": 0.05,
+    "seed": 42
+  },
+  "hardware": {
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+    "cuda_available": false,
+    "mps_available": false,
+    "device_count": 0,
+    "cuda_version": null,
+    "total_vram_gb": null,
+    "free_vram_gb": null,
+    "system_ram_total_gb": 7.89,
+    "system_ram_available_gb": 1.79,
+    "cpu_count": 4
+  },
+  "temperature_calibration": {
+    "temperature": 1.099962,
+    "pre_nll": 0.77598,
+    "post_nll": 0.774068,
+    "pre_brier": 0.439638,
+    "post_brier": 0.440509,
+    "pre_ece": 0.044535,
+    "post_ece": 0.048585
+  }
+}

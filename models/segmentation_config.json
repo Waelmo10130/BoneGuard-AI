@@ -1,0 +1,29 @@
+{
+  "model_version": "unet-pure_pytorch_unet-128x128-20261126110555",
+  "architecture": "unet",
+  "backend": "pure_pytorch_unet",
+  "encoder_name": "pure_pytorch_unet",
+  "in_channels": 3,
+  "classes": 1,
+  "class_mode": "binary",
+  "image_size": [
+    128,
+    128
+  ],
+  "keep_aspect_ratio": false,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "threshold": 0.5,
+  "checkpoint_path": "models\\best_segmenter.pth",
+  "best_epoch": 3,
+  "best_val_tumor_dice": 0.09317243312842435,
+  "modality": "xray"
+}

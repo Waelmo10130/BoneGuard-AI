@@ -1,0 +1,15 @@
+{
+  "detector_model": "SpatialTumorLocalizer(MobileNetV3-Small, 160x160)",
+  "val_samples": 561,
+  "presence_auroc": 0.7272,
+  "val_ms_per_img": 19.07,
+  "tumor_only_mean_iou": 0.1041,
+  "tumor_only_median_iou": 0.0084,
+  "tumor_recall_iou_03": 0.15,
+  "tumor_recall_iou_05": 0.025,
+  "malignant_mean_iou": 0.1764,
+  "malignant_recall_iou_03": 0.2353,
+  "normal_fp_rate_at_035": 1.0,
+  "normal_fp_rate_at_050": 0.726,
+  "overlay_path": "outputs\\phase2\\detection\\val_localization_overlays.png"
+}

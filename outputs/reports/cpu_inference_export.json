@@ -1,0 +1,22 @@
+{
+  "checkpoint_path": "models\\best_classifier.pth",
+  "checkpoint_size_mb": 16.938,
+  "backbone": "efficientnet_b0",
+  "image_size": [
+    160,
+    160
+  ],
+  "use_metadata_fusion": true,
+  "eager_cpu_bs1_ms": 63.078,
+  "torchscript": {
+    "path": "outputs\\models\\best_classifier_cpu.pt",
+    "size_mb": 17.363,
+    "max_abs_diff": 0.0,
+    "equivalence_passed": true,
+    "bs1_ms": 46.92
+  },
+  "onnx": {
+    "exported": false,
+    "reason": "ONNX/onnxruntime not installed (No module named 'onnx'); PyTorch CPU & TorchScript used instead."
+  }
+}

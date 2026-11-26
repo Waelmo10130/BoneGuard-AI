@@ -1,0 +1,34 @@
+# Stanford MURA-v1.1 Auxiliary Pretraining Configuration
+# IMPORTANT: MURA uses binary Normal (0) / Abnormal (1) labels ONLY.
+# Never map MURA Abnormal to BTXRD Benign/Malignant and never mix MURA into BTXRD val/test.
+
+data:
+  mura_dir: data/raw/mura/MURA-v1.1
+  image_size: [384, 384]
+  keep_aspect_ratio: false
+  num_workers: 0
+
+model:
+  backbone: efficientnet_b0  # efficientnet_b0, resnet50, convnext_tiny, efficientnet_v2_s, densenet121
+  pretrained: true
+  dropout: 0.3
+  projection_dim: 128
+
+training:
+  mode: supervised  # supervised | ssl
+  epochs: 10
+  batch_size: 16
+  lr: 0.0003
+  weight_decay: 0.0001
+  temperature: 0.2  # NT-Xent temperature when mode == ssl
+  amp: true
+  grad_accum_steps: 1
+  early_stopping_patience: 4
+  seed: 42
+
+outputs:
+  checkpoint_path: models/mura_pretrained.pth
+  last_checkpoint_path: models/last_mura_pretrained.pth
+  exported_backbone_path: models/mura_backbone.pth
+  history_path: outputs/logs/mura_training_history.csv
+  metrics_path: outputs/reports/mura_eval_report.json

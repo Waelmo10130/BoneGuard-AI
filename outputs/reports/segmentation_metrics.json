@@ -1,0 +1,140 @@
+{
+  "status": "completed",
+  "stopped_reason": null,
+  "model_version": "unet-pure_pytorch_unet-128x128-20261126110555",
+  "model_meta": {
+    "architecture": "unet",
+    "backend": "pure_pytorch_unet",
+    "encoder_name": "pure_pytorch_unet",
+    "encoder_weights": null,
+    "in_channels": 3,
+    "classes": 1,
+    "base_channels": 8
+  },
+  "hardware": {
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+    "cuda_available": false,
+    "mps_available": false,
+    "device_count": 0,
+    "cuda_version": null,
+    "total_vram_gb": null,
+    "free_vram_gb": null,
+    "system_ram_total_gb": 7.89,
+    "system_ram_available_gb": 1.58,
+    "cpu_count": 4
+  },
+  "resource_monitor": {
+    "warn_ram_percent": 80.0,
+    "stop_ram_percent": 85.0,
+    "min_available_ram_mb": 350.0,
+    "peak_ram_percent": 81.5,
+    "peak_rss_mb": 513.61,
+    "warnings_emitted": 6,
+    "final_snapshot": {
+      "ram_total_gb": 7.886,
+      "ram_available_gb": 1.408,
+      "ram_used_percent": 82.1,
+      "process_rss_mb": 542.92
+    }
+  },
+  "reproducibility": {
+    "seed": 42,
+    "python_version": "3.13.9",
+    "torch_version": "2.15.0+cpu",
+    "cuda_available": false,
+    "cuda_version": null,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "deterministic_algorithms": true
+  },
+  "training_summary": {
+    "epochs_configured": 3,
+    "epochs_ran": 3,
+    "best_epoch": 3,
+    "best_val_tumor_dice": 0.09317243312842435,
+    "total_train_time_sec": 824.82,
+    "final_val_eval_time_sec": 57.92,
+    "batch_size": 1,
+    "grad_accum_steps": 2,
+    "image_size": [
+      128,
+      128
+    ],
+    "threshold": 0.5,
+    "amp_enabled": false,
+    "oom_events": 0,
+    "max_steps_cap": null,
+    "subset_cap": null,
+    "val_subset_cap": null,
+    "resumed_from": null
+  },
+  "dataset_stats": {
+    "train": {
+      "total_rows": 2620,
+      "included_samples": 1305,
+      "normal_samples": 0,
+      "tumor_samples": 1305,
+      "skipped_tumor_missing_json": 0,
+      "skipped_tumor_no_polygons": 0,
+      "total_polygons": 1620
+    },
+    "val": {
+      "total_rows": 561,
+      "included_samples": 561,
+      "normal_samples": 281,
+      "tumor_samples": 280,
+      "skipped_tumor_missing_json": 0,
+      "skipped_tumor_no_polygons": 0,
+      "total_polygons": 340
+    },
+    "test": {
+      "total_rows": 561,
+      "included_samples": 561,
+      "normal_samples": 281,
+      "tumor_samples": 280,
+      "skipped_tumor_missing_json": 0,
+      "skipped_tumor_no_polygons": 0,
+      "total_polygons": 356
+    }
+  },
+  "validation_metrics": {
+    "loss": 0.5212959340655655,
+    "all_samples": {
+      "count": 561,
+      "dice": 0.15702010922630805,
+      "iou": 0.13976681263224142,
+      "precision": 0.15570844027934852,
+      "recall": 0.206691608121072,
+      "hd95": 33.232219027806046,
+      "hd95_undefined_count": 302
+    },
+    "tumor_only": {
+      "count": 280,
+      "dice": 0.09317243312842435,
+      "iou": 0.05860422102388372,
+      "precision": 0.09054441070255184,
+      "recall": 0.1926928291282907,
+      "hd95": 43.6910899908719,
+      "hd95_undefined_count": 83
+    },
+    "normal_only": {
+      "count": 281,
+      "dice": 0.2206405693950178,
+      "iou": 0.2206405693950178,
+      "precision": 0.2206405693950178,
+      "recall": 0.2206405693950178,
+      "hd95": 0.0,
+      "hd95_undefined_count": 219
+    },
+    "primary_dice": 0.09317243312842435
+  },
+  "test_metrics": null,
+  "artifacts": {
+    "checkpoint_path": "models\\best_segmenter.pth",
+    "last_checkpoint_path": "models\\last_segmenter.pth",
+    "config_save_path": "models\\segmentation_config.json",
+    "history_path": "outputs\\logs\\segmentation_history.csv",
+    "comparison_figure_path": "outputs\\figures\\segmentation_comparison.png"
+  }
+}

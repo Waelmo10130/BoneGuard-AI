@@ -1,0 +1,51 @@
+# BoneGuard AI - Tumor Detection Configuration (Ultralytics YOLOv8)
+# BTXRD Radiograph Lesion Detection
+
+seed: 42
+
+data:
+  raw_dir: "data/raw"
+  splits_dir: "data/splits"
+  processed_dir: "data/processed/detection"
+  data_yaml: "data/processed/detection/data.yaml"
+  # Class mapping mode:
+  #   - "superclass_2": 0=Benign, 1=Malignant (recommended triage mapping)
+  #   - "tumor_1": 0=Tumor (class-agnostic lesion localization)
+  #   - "subtype_9": 9 BTXRD tumor subtypes
+  class_mode: "superclass_2"
+  include_normal_negatives: true
+  prefer_rectangles: true
+  fallback_to_polygon_bbox: true
+  copy_mode: "hardlink_or_copy"
+
+model:
+  variant: "yolov8n.pt"
+  version: "yolov8n-btxrd-v1"
+  imgsz: 640
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+
+training:
+  epochs: 30
+  batch: 8
+  patience: 10
+  device: "auto"
+  workers: 0
+  lr0: 0.01
+  lrf: 0.01
+  optimizer: "auto"
+  amp: true
+  cache: false
+  resume: false
+  resume_checkpoint: null
+  max_oom_retries: 3
+  project_dir: "outputs/logs/yolo_runs"
+  run_name: "btxrd_yolov8"
+
+outputs:
+  best_weights_path: "models/best_detector.pt"
+  saved_config_path: "models/detection_config.yaml"
+  metrics_report_path: "outputs/reports/detection_metrics.json"
+  prepare_summary_path: "outputs/reports/detection_data_summary.json"
+  gt_verification_fig: "outputs/figures/detection_gt_verification.png"
+  inference_fig: "outputs/figures/detection_predictions.png"

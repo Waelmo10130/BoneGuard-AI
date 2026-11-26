@@ -1,0 +1,18 @@
+{
+  "task": "3class",
+  "class_names": [
+    "Normal",
+    "Benign",
+    "Malignant"
+  ],
+  "class_to_idx": {
+    "Normal": 0,
+    "Benign": 1,
+    "Malignant": 2
+  },
+  "idx_to_class": {
+    "0": "Normal",
+    "1": "Benign",
+    "2": "Malignant"
+  }
+}

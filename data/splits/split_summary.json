@@ -1,0 +1,118 @@
+{
+  "seed": 42,
+  "ratios_requested": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "dhash_threshold": 4,
+  "group_strategy": "duplicate_and_series",
+  "quarantine_conflicting_duplicates": true,
+  "quarantine_policy": "Raw files in data/raw/ are never modified or relabeled. Exact-SHA-256 duplicate images with conflicting target_3class or primary_subtype labels are quarantined into data/splits/quarantined_samples.csv and excluded from train.csv, val.csv, and test.csv.",
+  "quarantined_count": 4,
+  "quarantined_image_ids": [
+    "IMG000591.jpeg",
+    "IMG000707.jpeg",
+    "IMG003346.jpeg",
+    "IMG003456.jpeg"
+  ],
+  "quarantined_samples_path": "data\\splits\\quarantined_samples.csv",
+  "patient_id_limitation": "BTXRD dataset.xlsx contains no explicit patient_id column. To mitigate multi-view leakage, grouping combines exact SHA-256 hashes, perceptual dHash clusters (Hamming <= 4), and consecutive image_id clinical series sharing (center, age, gender, target_3class, anatomical_region).",
+  "total_images": 3746,
+  "active_images": 3742,
+  "unique_groups": 1801,
+  "exact_sha256_duplicate_pairs": 21,
+  "near_dhash_duplicate_pairs": 16,
+  "leakage_verification": {
+    "group_overlap_count": 0,
+    "sha256_cross_split_count": 0,
+    "near_dhash_cross_split_count": 0,
+    "verified_zero_leakage": true
+  },
+  "splits": {
+    "train": {
+      "count": 2620,
+      "fraction": 0.7002,
+      "unique_groups": 1260,
+      "annotated_count": 1305,
+      "class_3_counts": {
+        "Normal": 1315,
+        "Benign": 1065,
+        "Malignant": 240
+      },
+      "subtype_counts": {
+        "normal": 1315,
+        "osteochondroma": 527,
+        "osteosarcoma": 209,
+        "multiple osteochondromas": 184,
+        "simple bone cyst": 144,
+        "other bt": 80,
+        "giant cell tumor": 65,
+        "synovial osteochondroma": 35,
+        "other mt": 31,
+        "osteofibroma": 30
+      },
+      "center_counts": {
+        "1": 2055,
+        "2": 384,
+        "3": 181
+      }
+    },
+    "val": {
+      "count": 561,
+      "fraction": 0.1499,
+      "unique_groups": 271,
+      "annotated_count": 280,
+      "class_3_counts": {
+        "Normal": 281,
+        "Benign": 229,
+        "Malignant": 51
+      },
+      "subtype_counts": {
+        "normal": 281,
+        "osteochondroma": 112,
+        "osteosarcoma": 44,
+        "multiple osteochondromas": 39,
+        "simple bone cyst": 31,
+        "other bt": 18,
+        "giant cell tumor": 14,
+        "synovial osteochondroma": 8,
+        "other mt": 7,
+        "osteofibroma": 7
+      },
+      "center_counts": {
+        "1": 440,
+        "2": 82,
+        "3": 39
+      }
+    },
+    "test": {
+      "count": 561,
+      "fraction": 0.1499,
+      "unique_groups": 270,
+      "annotated_count": 280,
+      "class_3_counts": {
+        "Normal": 281,
+        "Benign": 229,
+        "Malignant": 51
+      },
+      "subtype_counts": {
+        "normal": 281,
+        "osteochondroma": 113,
+        "osteosarcoma": 44,
+        "multiple osteochondromas": 40,
+        "simple bone cyst": 31,
+        "other bt": 17,
+        "giant cell tumor": 14,
+        "other mt": 7,
+        "osteofibroma": 7,
+        "synovial osteochondroma": 7
+      },
+      "center_counts": {
+        "1": 439,
+        "2": 83,
+        "3": 39
+      }
+    }
+  }
+}

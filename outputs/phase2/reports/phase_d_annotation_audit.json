@@ -1,0 +1,165 @@
+{
+  "total_json_files": 1867,
+  "quarantined_json_ids": [
+    "IMG000591",
+    "IMG000707"
+  ],
+  "orphan_json_ids": [],
+  "active_annotated_images_by_split": {
+    "train": 1305,
+    "val": 280,
+    "test": 280
+  },
+  "active_tumor_images_missing_json": [],
+  "active_normal_images_with_json": [],
+  "shape_counts_all_jsons": {
+    "rectangles": 2324,
+    "polygons": 2318,
+    "other_shapes": 0,
+    "shape_type_counter": {
+      "rectangle": 2324,
+      "polygon": 2318
+    },
+    "extracted_boxes_all_jsons": 2324,
+    "extracted_boxes_active_splits": 2322
+  },
+  "active_boxes_by_split": {
+    "train": 1627,
+    "test": 355,
+    "val": 340
+  },
+  "active_boxes_by_superclass": {
+    "Malignant": 344,
+    "Benign": 1978
+  },
+  "raw_labels_mapped_check": {
+    "osteochondroma": {
+      "count": 1612,
+      "superclass": "Benign"
+    },
+    "multiple osteochondromas": {
+      "count": 1288,
+      "superclass": "Benign"
+    },
+    "osteosarcoma": {
+      "count": 596,
+      "superclass": "Malignant"
+    },
+    "simple bone cyst": {
+      "count": 412,
+      "superclass": "Benign"
+    },
+    "other bt": {
+      "count": 252,
+      "superclass": "Benign"
+    },
+    "giant cell tumor": {
+      "count": 188,
+      "superclass": "Benign"
+    },
+    "synovial osteochondroma": {
+      "count": 110,
+      "superclass": "Benign"
+    },
+    "other mt": {
+      "count": 92,
+      "superclass": "Malignant"
+    },
+    "osteofibroma": {
+      "count": 92,
+      "superclass": "Benign"
+    }
+  },
+  "parity_and_geometry_checks": {
+    "images_rect_ne_poly_count": 8,
+    "images_rect_ne_poly_examples": [
+      {
+        "image_id": "IMG000573",
+        "split": "train",
+        "n_rect": 4,
+        "n_poly": 2
+      },
+      {
+        "image_id": "IMG000574",
+        "split": "train",
+        "n_rect": 5,
+        "n_poly": 3
+      },
+      {
+        "image_id": "IMG000575",
+        "split": "train",
+        "n_rect": 3,
+        "n_poly": 2
+      },
+      {
+        "image_id": "IMG001245",
+        "split": "train",
+        "n_rect": 3,
+        "n_poly": 2
+      },
+      {
+        "image_id": "IMG001416",
+        "split": "test",
+        "n_rect": 8,
+        "n_poly": 9
+      },
+      {
+        "image_id": "IMG001604",
+        "split": "train",
+        "n_rect": 10,
+        "n_poly": 9
+      },
+      {
+        "image_id": "IMG001636",
+        "split": "train",
+        "n_rect": 2,
+        "n_poly": 1
+      },
+      {
+        "image_id": "IMG001692",
+        "split": "train",
+        "n_rect": 6,
+        "n_poly": 7
+      }
+    ],
+    "images_poly_only": 0,
+    "images_rect_only": 0,
+    "images_zero_extracted_boxes": [],
+    "images_zero_polygons": [],
+    "dimension_mismatch_count": 0,
+    "dimension_mismatch_examples": [],
+    "out_of_bounds_shapes_count": 0,
+    "out_of_bounds_examples": [],
+    "validate_annotation_issue_counts": {},
+    "validate_annotation_issue_examples": {}
+  },
+  "active_bbox_area_ratio_stats": {
+    "all_tumors": {
+      "count": 2322,
+      "min": 2.9e-05,
+      "p10": 0.001242,
+      "median": 0.013504,
+      "mean": 0.029374,
+      "p90": 0.079535,
+      "max": 0.295151
+    },
+    "benign": {
+      "count": 1978,
+      "min": 2.9e-05,
+      "p10": 0.001092,
+      "median": 0.009803,
+      "mean": 0.023605,
+      "p90": 0.064479,
+      "max": 0.257907
+    },
+    "malignant": {
+      "count": 344,
+      "min": 0.002914,
+      "p10": 0.014486,
+      "median": 0.045415,
+      "mean": 0.062544,
+      "p90": 0.134195,
+      "max": 0.295151
+    }
+  }
+}

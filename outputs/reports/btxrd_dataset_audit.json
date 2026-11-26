@@ -1,0 +1,112 @@
+{
+  "btxrd_raw_audit": {
+    "metadata_rows": 3746,
+    "images_on_disk": 3746,
+    "annotations_on_disk": 1867,
+    "invalid_images_count": 0,
+    "image_modes": {
+      "L": 2895,
+      "RGB": 851
+    },
+    "class_3_counts": {
+      "Normal": 1879,
+      "Benign": 1525,
+      "Malignant": 342
+    },
+    "subtype_counts": {
+      "osteochondroma": 754,
+      "multiple osteochondromas": 263,
+      "simple bone cyst": 206,
+      "giant cell tumor": 93,
+      "osteofibroma": 44,
+      "synovial osteochondroma": 51,
+      "other bt": 115,
+      "osteosarcoma": 297,
+      "other mt": 45
+    },
+    "tumor_vs_annotation_mismatches": 0,
+    "annotation_warnings_count": 0,
+    "xlsx_vs_json_label_mismatches": 0,
+    "total_rectangles": 2324,
+    "zero_area_rectangles": 0,
+    "total_polygons": 2318,
+    "empty_polygon_masks": 0,
+    "patient_or_case_id_columns_present": [],
+    "center_counts": {
+      "1": 2938,
+      "2": 549,
+      "3": 259
+    },
+    "anatomical_region_counts": {
+      "upper limb": 1124,
+      "lower limb": 2406,
+      "pelvis": 216
+    },
+    "anatomical_site_columns": [
+      "hand",
+      "ulna",
+      "radius",
+      "humerus",
+      "foot",
+      "tibia",
+      "fibula",
+      "femur",
+      "hip bone",
+      "ankle-joint",
+      "knee-joint",
+      "hip-joint",
+      "wrist-joint",
+      "elbow-joint",
+      "shoulder-joint"
+    ],
+    "view_counts": {
+      "frontal": 2181,
+      "lateral": 1269,
+      "oblique": 296
+    }
+  },
+  "duplicates_and_splits_audit": {
+    "exact_sha256_pairs": 21,
+    "near_phash_pairs": 16,
+    "exact_sha256_label_conflicts": [
+      {
+        "image_a": "IMG000591.jpeg",
+        "class_a": "Benign",
+        "subtype_a": "osteochondroma",
+        "image_b": "IMG003456.jpeg",
+        "class_b": "Normal",
+        "subtype_b": "normal"
+      },
+      {
+        "image_a": "IMG000707.jpeg",
+        "class_a": "Benign",
+        "subtype_a": "osteochondroma",
+        "image_b": "IMG003346.jpeg",
+        "class_b": "Normal",
+        "subtype_b": "normal"
+      }
+    ],
+    "splits_integrity_ok": true,
+    "split_counts": {
+      "train": 2622,
+      "val": 562,
+      "test": 562
+    },
+    "leakage_verification": {
+      "group_overlap_count": 0,
+      "sha256_cross_split_count": 0,
+      "near_dhash_cross_split_count": 0,
+      "verified_zero_leakage": true
+    }
+  },
+  "mura_audit": {
+    "data_subdirectories": [
+      "processed",
+      "raw",
+      "splits"
+    ],
+    "mura_files_found": [],
+    "mura_present": false,
+    "access_requirements": "Stanford MURA (Musculoskeletal Radiographs) is not bundled locally in data/. Access requires registering and agreeing to the Stanford AIMI Research Use Agreement at https://aimi.stanford.edu/datasets/mura-msk-xrays before downloading."
+  }
+}

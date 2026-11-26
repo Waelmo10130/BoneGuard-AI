@@ -1,0 +1,806 @@
+{
+  "audit_name": "metadata_fusion_shortcut_learning_audit",
+  "backbone": "efficientnet_b0",
+  "pretrained_weights": "IMAGENET1K_V1",
+  "class_weight_mode": "sqrt",
+  "class_weights": [
+    0.6739,
+    0.7488,
+    1.5774
+  ],
+  "split_counts": {
+    "train": 2620,
+    "val": 561,
+    "train_class_counts": {
+      "Normal": 1315,
+      "Benign": 1065,
+      "Malignant": 240
+    },
+    "val_class_counts": {
+      "Normal": 281,
+      "Benign": 229,
+      "Malignant": 51
+    }
+  },
+  "extraction_time_sec": 36920.05,
+  "total_time_sec": 37277.49,
+  "center_class_skew": {
+    "1": {
+      "train_counts": {
+        "Normal": 1117,
+        "Benign": 770,
+        "Malignant": 168
+      },
+      "val_counts": {
+        "Normal": 237,
+        "Benign": 170,
+        "Malignant": 33
+      }
+    },
+    "2": {
+      "train_counts": {
+        "Normal": 180,
+        "Benign": 153,
+        "Malignant": 51
+      },
+      "val_counts": {
+        "Normal": 39,
+        "Benign": 31,
+        "Malignant": 12
+      }
+    },
+    "3": {
+      "train_counts": {
+        "Normal": 18,
+        "Benign": 142,
+        "Malignant": 21
+      },
+      "val_counts": {
+        "Normal": 5,
+        "Benign": 28,
+        "Malignant": 6
+      }
+    }
+  },
+  "experiments": {
+    "A_image_only": {
+      "accuracy": 0.6988,
+      "macro_f1": 0.6429,
+      "malignant_recall": 0.6667,
+      "malignant_pr_auc": 0.5807,
+      "macro_auroc": 0.8477,
+      "pr_auc_macro": 0.7235,
+      "malignant_false_negatives": 17,
+      "malignant_false_positives": 52,
+      "confusion_matrix": [
+        [
+          225,
+          34,
+          22
+        ],
+        [
+          66,
+          133,
+          30
+        ],
+        [
+          7,
+          10,
+          34
+        ]
+      ]
+    },
+    "B_metadata_only": {
+      "accuracy": 0.8806,
+      "macro_f1": 0.726,
+      "malignant_recall": 0.3137,
+      "malignant_pr_auc": 0.2588,
+      "macro_auroc": 0.9258,
+      "pr_auc_macro": 0.712,
+      "malignant_false_negatives": 35,
+      "malignant_false_positives": 32,
+      "confusion_matrix": [
+        [
+          281,
+          0,
+          0
+        ],
+        [
+          0,
+          197,
+          32
+        ],
+        [
+          0,
+          35,
+          16
+        ]
+      ]
+    },
+    "B_shortcut_ablations": {
+      "all_metadata_33d": {
+        "accuracy": 0.8806,
+        "macro_f1": 0.726,
+        "malignant_recall": 0.3137,
+        "malignant_pr_auc": 0.2588,
+        "macro_auroc": 0.9258,
+        "pr_auc_macro": 0.712,
+        "malignant_false_negatives": 35,
+        "malignant_false_positives": 32,
+        "confusion_matrix": [
+          [
+            281,
+            0,
+            0
+          ],
+          [
+            0,
+            197,
+            32
+          ],
+          [
+            0,
+            35,
+            16
+          ]
+        ]
+      },
+      "center_only_4d": {
+        "accuracy": 0.5419,
+        "macro_f1": 0.2988,
+        "malignant_recall": 0.0,
+        "malignant_pr_auc": 0.1115,
+        "macro_auroc": 0.5649,
+        "pr_auc_macro": 0.3692,
+        "malignant_false_negatives": 51,
+        "malignant_false_positives": 0,
+        "confusion_matrix": [
+          [
+            276,
+            5,
+            0
+          ],
+          [
+            201,
+            28,
+            0
+          ],
+          [
+            45,
+            6,
+            0
+          ]
+        ]
+      },
+      "anatomical_site_only_16d": {
+        "accuracy": 0.836,
+        "macro_f1": 0.7051,
+        "malignant_recall": 0.451,
+        "malignant_pr_auc": 0.2447,
+        "macro_auroc": 0.9273,
+        "pr_auc_macro": 0.7084,
+        "malignant_false_negatives": 28,
+        "malignant_false_positives": 64,
+        "confusion_matrix": [
+          [
+            281,
+            0,
+            0
+          ],
+          [
+            0,
+            165,
+            64
+          ],
+          [
+            0,
+            28,
+            23
+          ]
+        ]
+      },
+      "view_only_4d": {
+        "accuracy": 0.4742,
+        "macro_f1": 0.3309,
+        "malignant_recall": 0.0,
+        "malignant_pr_auc": 0.0943,
+        "macro_auroc": 0.5319,
+        "pr_auc_macro": 0.3521,
+        "malignant_false_negatives": 51,
+        "malignant_false_positives": 0,
+        "confusion_matrix": [
+          [
+            125,
+            156,
+            0
+          ],
+          [
+            88,
+            141,
+            0
+          ],
+          [
+            20,
+            31,
+            0
+          ]
+        ]
+      },
+      "region_only_4d": {
+        "accuracy": 0.5472,
+        "macro_f1": 0.3817,
+        "malignant_recall": 0.0,
+        "malignant_pr_auc": 0.0988,
+        "macro_auroc": 0.5814,
+        "pr_auc_macro": 0.3817,
+        "malignant_false_negatives": 51,
+        "malignant_false_positives": 0,
+        "confusion_matrix": [
+          [
+            139,
+            142,
+            0
+          ],
+          [
+            61,
+            168,
+            0
+          ],
+          [
+            13,
+            38,
+            0
+          ]
+        ]
+      },
+      "age_gender_only_5d": {
+        "accuracy": 0.6096,
+        "macro_f1": 0.419,
+        "malignant_recall": 0.0,
+        "malignant_pr_auc": 0.1188,
+        "macro_auroc": 0.6354,
+        "pr_auc_macro": 0.429,
+        "malignant_false_negatives": 51,
+        "malignant_false_positives": 0,
+        "confusion_matrix": [
+          [
+            215,
+            66,
+            0
+          ],
+          [
+            102,
+            127,
+            0
+          ],
+          [
+            23,
+            28,
+            0
+          ]
+        ]
+      }
+    },
+    "C_image_plus_metadata": {
+      "accuracy": 0.9091,
+      "macro_f1": 0.8288,
+      "malignant_recall": 0.7647,
+      "malignant_pr_auc": 0.7017,
+      "macro_auroc": 0.9764,
+      "pr_auc_macro": 0.8896,
+      "malignant_false_negatives": 12,
+      "malignant_false_positives": 39,
+      "confusion_matrix": [
+        [
+          281,
+          0,
+          0
+        ],
+        [
+          0,
+          190,
+          39
+        ],
+        [
+          0,
+          12,
+          39
+        ]
+      ]
+    }
+  },
+  "subgroups": {
+    "image_only": {
+      "by_center": {
+        "1": {
+          "num_samples": 440,
+          "class_counts": {
+            "Normal": 237,
+            "Benign": 170,
+            "Malignant": 33
+          },
+          "accuracy": 0.7477272727272727,
+          "macro_f1": 0.7045646383316401,
+          "malignant_sensitivity": 0.8484848484848485,
+          "malignant_pr_auc": 0.7416344117534458,
+          "auroc_macro_ovr": 0.8792338828646135
+        },
+        "2": {
+          "num_samples": 82,
+          "class_counts": {
+            "Normal": 39,
+            "Benign": 31,
+            "Malignant": 12
+          },
+          "accuracy": 0.5365853658536586,
+          "macro_f1": 0.4873808507611324,
+          "malignant_sensitivity": 0.3333333333333333,
+          "malignant_pr_auc": 0.3655749442926167,
+          "auroc_macro_ovr": 0.7191343596511066
+        },
+        "3": {
+          "num_samples": 39,
+          "class_counts": {
+            "Normal": 5,
+            "Benign": 28,
+            "Malignant": 6
+          },
+          "accuracy": 0.48717948717948717,
+          "macro_f1": 0.35419501133786846,
+          "malignant_sensitivity": 0.3333333333333333,
+          "malignant_pr_auc": 0.39025198938992045,
+          "auroc_macro_ovr": 0.6062784709843533
+        }
+      },
+      "by_view": {
+        "frontal": {
+          "num_samples": 328,
+          "class_counts": {
+            "Normal": 156,
+            "Benign": 141,
+            "Malignant": 31
+          },
+          "accuracy": 0.6920731707317073,
+          "macro_f1": 0.6323612205832676,
+          "malignant_sensitivity": 0.6129032258064516,
+          "malignant_pr_auc": 0.5553710518053518,
+          "auroc_macro_ovr": 0.8363489327607273
+        },
+        "lateral": {
+          "num_samples": 191,
+          "class_counts": {
+            "Normal": 95,
+            "Benign": 78,
+            "Malignant": 18
+          },
+          "accuracy": 0.7225130890052356,
+          "macro_f1": 0.6829114709349215,
+          "malignant_sensitivity": 0.7777777777777778,
+          "malignant_pr_auc": 0.6592150422459184,
+          "auroc_macro_ovr": 0.8801544881787411
+        },
+        "oblique": {
+          "num_samples": 42,
+          "class_counts": {
+            "Normal": 30,
+            "Benign": 10,
+            "Malignant": 2
+          },
+          "accuracy": 0.6428571428571429,
+          "macro_f1": 0.47626127465556545,
+          "malignant_sensitivity": 0.5,
+          "malignant_pr_auc": 0.41666666666666663,
+          "auroc_macro_ovr": 0.7673611111111112
+        }
+      },
+      "by_top_anatomical_site": {
+        "unspecified": {
+          "num_samples": 281,
+          "class_counts": {
+            "Normal": 281,
+            "Benign": 0,
+            "Malignant": 0
+          },
+          "accuracy": 0.800711743772242,
+          "macro_f1": 0.2964426877470356,
+          "malignant_sensitivity": null,
+          "malignant_pr_auc": null,
+          "auroc_macro_ovr": null
+        },
+        "tibia": {
+          "num_samples": 81,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 69,
+            "Malignant": 12
+          },
+          "accuracy": 0.6790123456790124,
+          "macro_f1": 0.4673613606419931,
+          "malignant_sensitivity": 0.5833333333333334,
+          "malignant_pr_auc": 0.7249570261295643,
+          "auroc_macro_ovr": 0.8719806763285024
+        },
+        "femur": {
+          "num_samples": 75,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 54,
+            "Malignant": 21
+          },
+          "accuracy": 0.52,
+          "macro_f1": 0.41232067510548526,
+          "malignant_sensitivity": 0.8095238095238095,
+          "malignant_pr_auc": 0.8014012883060504,
+          "auroc_macro_ovr": 0.8152557319223985
+        },
+        "humerus": {
+          "num_samples": 32,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 23,
+            "Malignant": 9
+          },
+          "accuracy": 0.4375,
+          "macro_f1": 0.35185185185185186,
+          "malignant_sensitivity": 0.4444444444444444,
+          "malignant_pr_auc": 0.6494107744107744,
+          "auroc_macro_ovr": 0.7101449275362319
+        },
+        "fibula": {
+          "num_samples": 20,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 13,
+            "Malignant": 7
+          },
+          "accuracy": 0.55,
+          "macro_f1": 0.44862155388471175,
+          "malignant_sensitivity": 0.7142857142857143,
+          "malignant_pr_auc": 0.655017006802721,
+          "auroc_macro_ovr": 0.8296703296703296
+        },
+        "foot": {
+          "num_samples": 16,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 16,
+            "Malignant": 0
+          },
+          "accuracy": 0.625,
+          "macro_f1": 0.25641025641025644,
+          "malignant_sensitivity": null,
+          "malignant_pr_auc": null,
+          "auroc_macro_ovr": null
+        }
+      }
+    },
+    "metadata_only": {
+      "by_center": {
+        "1": {
+          "num_samples": 440,
+          "class_counts": {
+            "Normal": 237,
+            "Benign": 170,
+            "Malignant": 33
+          },
+          "accuracy": 0.9090909090909091,
+          "macro_f1": 0.7587641117052882,
+          "malignant_sensitivity": 0.3939393939393939,
+          "malignant_pr_auc": 0.28816328425484816,
+          "auroc_macro_ovr": 0.9388564686871282
+        },
+        "2": {
+          "num_samples": 82,
+          "class_counts": {
+            "Normal": 39,
+            "Benign": 31,
+            "Malignant": 12
+          },
+          "accuracy": 0.7439024390243902,
+          "macro_f1": 0.6220966729441306,
+          "malignant_sensitivity": 0.25,
+          "malignant_pr_auc": 0.3393169841086508,
+          "auroc_macro_ovr": 0.8791433239962653
+        },
+        "3": {
+          "num_samples": 39,
+          "class_counts": {
+            "Normal": 5,
+            "Benign": 28,
+            "Malignant": 6
+          },
+          "accuracy": 0.8461538461538461,
+          "macro_f1": 0.6344086021505376,
+          "malignant_sensitivity": 0.0,
+          "malignant_pr_auc": 0.2637085137085137,
+          "auroc_macro_ovr": 0.8208273208273208
+        }
+      },
+      "by_view": {
+        "frontal": {
+          "num_samples": 328,
+          "class_counts": {
+            "Normal": 156,
+            "Benign": 141,
+            "Malignant": 31
+          },
+          "accuracy": 0.8810975609756098,
+          "macro_f1": 0.740948850141922,
+          "malignant_sensitivity": 0.3548387096774194,
+          "malignant_pr_auc": 0.2673896577467201,
+          "auroc_macro_ovr": 0.9244013109866932
+        },
+        "lateral": {
+          "num_samples": 191,
+          "class_counts": {
+            "Normal": 95,
+            "Benign": 78,
+            "Malignant": 18
+          },
+          "accuracy": 0.8691099476439791,
+          "macro_f1": 0.7088262056414923,
+          "malignant_sensitivity": 0.2777777777777778,
+          "malignant_pr_auc": 0.3209239035222543,
+          "auroc_macro_ovr": 0.9205360800583063
+        },
+        "oblique": {
+          "num_samples": 42,
+          "class_counts": {
+            "Normal": 30,
+            "Benign": 10,
+            "Malignant": 2
+          },
+          "accuracy": 0.9285714285714286,
+          "macro_f1": 0.6190476190476191,
+          "malignant_sensitivity": 0.0,
+          "malignant_pr_auc": 0.29166666666666663,
+          "auroc_macro_ovr": 0.9640624999999999
+        }
+      },
+      "by_top_anatomical_site": {
+        "unspecified": {
+          "num_samples": 281,
+          "class_counts": {
+            "Normal": 281,
+            "Benign": 0,
+            "Malignant": 0
+          },
+          "accuracy": 1.0,
+          "macro_f1": 0.3333333333333333,
+          "malignant_sensitivity": null,
+          "malignant_pr_auc": null,
+          "auroc_macro_ovr": null
+        },
+        "tibia": {
+          "num_samples": 81,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 69,
+            "Malignant": 12
+          },
+          "accuracy": 0.8518518518518519,
+          "macro_f1": 0.3066666666666667,
+          "malignant_sensitivity": 0.0,
+          "malignant_pr_auc": 0.3009442071242183,
+          "auroc_macro_ovr": 0.6020531400966183
+        },
+        "femur": {
+          "num_samples": 75,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 54,
+            "Malignant": 21
+          },
+          "accuracy": 0.5866666666666667,
+          "macro_f1": 0.35347208190206775,
+          "malignant_sensitivity": 0.42857142857142855,
+          "malignant_pr_auc": 0.3187297715298425,
+          "auroc_macro_ovr": 0.4409171075837743
+        },
+        "humerus": {
+          "num_samples": 32,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 23,
+            "Malignant": 9
+          },
+          "accuracy": 0.78125,
+          "macro_f1": 0.4920077972709551,
+          "malignant_sensitivity": 0.6666666666666666,
+          "malignant_pr_auc": 0.46464646464646464,
+          "auroc_macro_ovr": 0.6352657004830918
+        },
+        "fibula": {
+          "num_samples": 20,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 13,
+            "Malignant": 7
+          },
+          "accuracy": 0.65,
+          "macro_f1": 0.2626262626262626,
+          "malignant_sensitivity": 0.0,
+          "malignant_pr_auc": 0.4421259412856051,
+          "auroc_macro_ovr": 0.6043956043956045
+        },
+        "foot": {
+          "num_samples": 16,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 16,
+            "Malignant": 0
+          },
+          "accuracy": 1.0,
+          "macro_f1": 0.3333333333333333,
+          "malignant_sensitivity": null,
+          "malignant_pr_auc": null,
+          "auroc_macro_ovr": null
+        }
+      }
+    },
+    "image_plus_metadata": {
+      "by_center": {
+        "1": {
+          "num_samples": 440,
+          "class_counts": {
+            "Normal": 237,
+            "Benign": 170,
+            "Malignant": 33
+          },
+          "accuracy": 0.9340909090909091,
+          "macro_f1": 0.8608915511761718,
+          "malignant_sensitivity": 0.9090909090909091,
+          "malignant_pr_auc": 0.8073686912929441,
+          "auroc_macro_ovr": 0.9916827230730973
+        },
+        "2": {
+          "num_samples": 82,
+          "class_counts": {
+            "Normal": 39,
+            "Benign": 31,
+            "Malignant": 12
+          },
+          "accuracy": 0.8536585365853658,
+          "macro_f1": 0.7794871794871795,
+          "malignant_sensitivity": 0.5833333333333334,
+          "malignant_pr_auc": 0.6057739890828127,
+          "auroc_macro_ovr": 0.9540533417668143
+        },
+        "3": {
+          "num_samples": 39,
+          "class_counts": {
+            "Normal": 5,
+            "Benign": 28,
+            "Malignant": 6
+          },
+          "accuracy": 0.7435897435897436,
+          "macro_f1": 0.7001763668430335,
+          "malignant_sensitivity": 0.3333333333333333,
+          "malignant_pr_auc": 0.40105920314253646,
+          "auroc_macro_ovr": 0.7659932659932659
+        }
+      },
+      "by_view": {
+        "frontal": {
+          "num_samples": 328,
+          "class_counts": {
+            "Normal": 156,
+            "Benign": 141,
+            "Malignant": 31
+          },
+          "accuracy": 0.8841463414634146,
+          "macro_f1": 0.8004884004884006,
+          "malignant_sensitivity": 0.7419354838709677,
+          "malignant_pr_auc": 0.6641271219250471,
+          "auroc_macro_ovr": 0.9695778895988836
+        },
+        "lateral": {
+          "num_samples": 191,
+          "class_counts": {
+            "Normal": 95,
+            "Benign": 78,
+            "Malignant": 18
+          },
+          "accuracy": 0.93717277486911,
+          "macro_f1": 0.8780952380952382,
+          "malignant_sensitivity": 0.8333333333333334,
+          "malignant_pr_auc": 0.7934747535132087,
+          "auroc_macro_ovr": 0.9831710047322099
+        },
+        "oblique": {
+          "num_samples": 42,
+          "class_counts": {
+            "Normal": 30,
+            "Benign": 10,
+            "Malignant": 2
+          },
+          "accuracy": 0.9761904761904762,
+          "macro_f1": 0.873015873015873,
+          "malignant_sensitivity": 0.5,
+          "malignant_pr_auc": 0.8333333333333333,
+          "auroc_macro_ovr": 0.9958333333333332
+        }
+      },
+      "by_top_anatomical_site": {
+        "unspecified": {
+          "num_samples": 281,
+          "class_counts": {
+            "Normal": 281,
+            "Benign": 0,
+            "Malignant": 0
+          },
+          "accuracy": 1.0,
+          "macro_f1": 0.3333333333333333,
+          "malignant_sensitivity": null,
+          "malignant_pr_auc": null,
+          "auroc_macro_ovr": null
+        },
+        "tibia": {
+          "num_samples": 81,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 69,
+            "Malignant": 12
+          },
+          "accuracy": 0.8888888888888888,
+          "macro_f1": 0.5406619998271541,
+          "malignant_sensitivity": 0.8333333333333334,
+          "malignant_pr_auc": 0.8232738095238096,
+          "auroc_macro_ovr": 0.9124396135265701
+        },
+        "femur": {
+          "num_samples": 75,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 54,
+            "Malignant": 21
+          },
+          "accuracy": 0.7733333333333333,
+          "macro_f1": 0.5013291836867017,
+          "malignant_sensitivity": 0.8571428571428571,
+          "malignant_pr_auc": 0.7817527799205555,
+          "auroc_macro_ovr": 0.8955026455026456
+        },
+        "humerus": {
+          "num_samples": 32,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 23,
+            "Malignant": 9
+          },
+          "accuracy": 0.71875,
+          "macro_f1": 0.42636629119733,
+          "malignant_sensitivity": 0.4444444444444444,
+          "malignant_pr_auc": 0.5964107127722689,
+          "auroc_macro_ovr": 0.7367149758454106
+        },
+        "fibula": {
+          "num_samples": 20,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 13,
+            "Malignant": 7
+          },
+          "accuracy": 0.8,
+          "macro_f1": 0.5201465201465202,
+          "malignant_sensitivity": 0.7142857142857143,
+          "malignant_pr_auc": 0.7766233766233765,
+          "auroc_macro_ovr": 0.8901098901098901
+        },
+        "foot": {
+          "num_samples": 16,
+          "class_counts": {
+            "Normal": 0,
+            "Benign": 16,
+            "Malignant": 0
+          },
+          "accuracy": 1.0,
+          "macro_f1": 0.3333333333333333,
+          "malignant_sensitivity": null,
+          "malignant_pr_auc": null,
+          "auroc_macro_ovr": null
+        }
+      }
+    }
+  }
+}

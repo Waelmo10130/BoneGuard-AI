@@ -1,0 +1,99 @@
+{
+  "generated_at_utc": "2026-11-26T10:38:00.612748+00:00",
+  "hardware": {
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+    "cuda_available": false,
+    "mps_available": false,
+    "device_count": 0,
+    "cuda_version": null,
+    "total_vram_gb": null,
+    "free_vram_gb": null,
+    "system_ram_total_gb": 7.89,
+    "system_ram_available_gb": 2.05,
+    "cpu_count": 4
+  },
+  "cpu_env": {
+    "device": "cpu",
+    "torch_num_threads": 2,
+    "torch_num_interop_threads": 1,
+    "interop_applied": true,
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "memory_start": {
+    "ram_total_gb": 7.886,
+    "ram_available_gb": 2.049,
+    "ram_used_percent": 74.0,
+    "process_rss_mb": 366.98
+  },
+  "memory_end": {
+    "ram_total_gb": 7.886,
+    "ram_available_gb": 2.208,
+    "ram_used_percent": 72.0,
+    "process_rss_mb": 434.95
+  },
+  "resource_monitor": {
+    "warn_ram_percent": 80.0,
+    "stop_ram_percent": 85.0,
+    "min_available_ram_mb": 350.0,
+    "peak_ram_percent": 72.0,
+    "peak_rss_mb": 434.95,
+    "warnings_emitted": 0,
+    "final_snapshot": {
+      "ram_total_gb": 7.886,
+      "ram_available_gb": 2.208,
+      "ram_used_percent": 72.0,
+      "process_rss_mb": 434.95
+    }
+  },
+  "dataset_counts": {
+    "train_active": 2620,
+    "val_active": 561,
+    "train_plus_val": 3181,
+    "seg_train_tumor_only": 1305
+  },
+  "benchmarks": {
+    "decode_and_resize_160x160": {
+      "samples": 32,
+      "elapsed_sec": 2.605,
+      "ms_per_image": 81.4,
+      "est_one_time_cache_min": 4.32
+    },
+    "mobilenet_v3_small_frozen_160x160_bs2": {
+      "samples": 32,
+      "elapsed_sec": 0.692,
+      "ms_per_image": 21.63,
+      "est_feature_extract_min": 1.15,
+      "feasible_locally": true
+    },
+    "mobilenet_v3_small_partial_finetune_160x160_bs2": {
+      "samples": 8,
+      "elapsed_sec": 0.388,
+      "ms_per_image": 48.45,
+      "est_epoch_min_cached": 2.12,
+      "feasible_locally": true
+    },
+    "efficientnet_b0_frozen_160x160_bs2": {
+      "samples": 32,
+      "elapsed_sec": 1.686,
+      "ms_per_image": 52.67,
+      "est_feature_extract_min": 2.79,
+      "feasible_locally": true
+    },
+    "segmentation_pure_unet_bc8_128x128_bs1": {
+      "samples": 16,
+      "elapsed_sec": 3.806,
+      "ms_per_image": 237.88,
+      "est_epoch_min_tumor_only": 5.17,
+      "feasible_locally": true
+    },
+    "detection_yolov8_cpu": {
+      "installed": false,
+      "reason": "No module named 'ultralytics'",
+      "training_feasible": false,
+      "note": "ultralytics is not installed in .venv and CPU YOLOv8 training is prohibitive on 2-core i5-6300U; detection remains NOT TRAINED."
+    }
+  }
+}

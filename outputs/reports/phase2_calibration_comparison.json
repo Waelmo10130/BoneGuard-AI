@@ -1,0 +1,3818 @@
+{
+  "policy_disclaimer": "Standard multiclass predictions remain primary output. High-sensitivity Malignant threshold policies are labeled EXPERIMENTAL_REVIEW_ORIENTED_MODE and are NOT a medical diagnosis; false negatives cannot be guaranteed to be zero.",
+  "selection_split": "val (n=561); test.csv remains locked.",
+  "models": [
+    {
+      "model_id": "P1_E4",
+      "group": "Phase1_Baseline",
+      "checkpoint_dir": "outputs\\checkpoints\\E4",
+      "fitted_temperature": 1.440053,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": true,
+        "ece_improved": true,
+        "selected_probability_source": "temperature_scaled"
+      },
+      "raw_argmax": {
+        "accuracy": 0.7041,
+        "balanced_accuracy": 0.6684,
+        "macro_f1": 0.6497,
+        "auroc_macro_ovr": 0.8311,
+        "pr_auc_macro": 0.6749,
+        "malignant_sensitivity": 0.5882,
+        "malignant_precision": 0.4478,
+        "malignant_f1": 0.5085,
+        "malignant_fn": 21,
+        "malignant_fp": 37,
+        "malignant_to_normal": 6,
+        "normal_to_malignant": 15,
+        "brier_score": 0.4295,
+        "log_loss": 0.8046,
+        "ece": 0.0835,
+        "confusion_matrix": [
+          [
+            219,
+            47,
+            15
+          ],
+          [
+            61,
+            146,
+            22
+          ],
+          [
+            6,
+            15,
+            30
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.7041,
+        "balanced_accuracy": 0.6684,
+        "macro_f1": 0.6497,
+        "auroc_macro_ovr": 0.8309,
+        "pr_auc_macro": 0.6739,
+        "malignant_sensitivity": 0.5882,
+        "malignant_precision": 0.4478,
+        "malignant_f1": 0.5085,
+        "malignant_fn": 21,
+        "malignant_fp": 37,
+        "malignant_to_normal": 6,
+        "normal_to_malignant": 15,
+        "brier_score": 0.4284,
+        "log_loss": 0.7712,
+        "ece": 0.0544,
+        "confusion_matrix": [
+          [
+            219,
+            47,
+            15
+          ],
+          [
+            61,
+            146,
+            22
+          ],
+          [
+            6,
+            15,
+            30
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.5312,
+          "balanced_accuracy": 0.6174,
+          "macro_f1": 0.4982,
+          "malignant_sensitivity": 0.8824,
+          "malignant_precision": 0.1883,
+          "malignant_f1": 0.3103,
+          "malignant_fn": 6,
+          "malignant_fp": 194,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 88
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6114,
+          "balanced_accuracy": 0.6502,
+          "macro_f1": 0.5603,
+          "malignant_sensitivity": 0.7843,
+          "malignant_precision": 0.2381,
+          "malignant_f1": 0.3653,
+          "malignant_fn": 11,
+          "malignant_fp": 128,
+          "malignant_to_normal": 3,
+          "normal_to_malignant": 52
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6542,
+          "balanced_accuracy": 0.6728,
+          "macro_f1": 0.6009,
+          "malignant_sensitivity": 0.7451,
+          "malignant_precision": 0.2969,
+          "malignant_f1": 0.4246,
+          "malignant_fn": 13,
+          "malignant_fp": 90,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 40
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6756,
+          "balanced_accuracy": 0.6785,
+          "macro_f1": 0.6239,
+          "malignant_sensitivity": 0.7059,
+          "malignant_precision": 0.3529,
+          "malignant_f1": 0.4706,
+          "malignant_fn": 15,
+          "malignant_fp": 66,
+          "malignant_to_normal": 5,
+          "normal_to_malignant": 30
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6791,
+          "balanced_accuracy": 0.6649,
+          "macro_f1": 0.6234,
+          "malignant_sensitivity": 0.6471,
+          "malignant_precision": 0.3667,
+          "malignant_f1": 0.4681,
+          "malignant_fn": 18,
+          "malignant_fp": 57,
+          "malignant_to_normal": 5,
+          "normal_to_malignant": 24
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6863,
+          "balanced_accuracy": 0.6651,
+          "macro_f1": 0.6309,
+          "malignant_sensitivity": 0.6275,
+          "malignant_precision": 0.3902,
+          "malignant_f1": 0.4812,
+          "malignant_fn": 19,
+          "malignant_fp": 50,
+          "malignant_to_normal": 5,
+          "normal_to_malignant": 20
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7005,
+          "balanced_accuracy": 0.6655,
+          "macro_f1": 0.6468,
+          "malignant_sensitivity": 0.5882,
+          "malignant_precision": 0.4478,
+          "malignant_f1": 0.5085,
+          "malignant_fn": 21,
+          "malignant_fp": 37,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 15
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7112,
+          "balanced_accuracy": 0.6635,
+          "macro_f1": 0.6567,
+          "malignant_sensitivity": 0.549,
+          "malignant_precision": 0.4912,
+          "malignant_f1": 0.5185,
+          "malignant_fn": 23,
+          "malignant_fp": 29,
+          "malignant_to_normal": 7,
+          "normal_to_malignant": 13
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7094,
+          "balanced_accuracy": 0.6415,
+          "macro_f1": 0.6441,
+          "malignant_sensitivity": 0.4706,
+          "malignant_precision": 0.4898,
+          "malignant_f1": 0.48,
+          "malignant_fn": 27,
+          "malignant_fp": 25,
+          "malignant_to_normal": 8,
+          "normal_to_malignant": 12
+        }
+      ]
+    },
+    {
+      "model_id": "P1_E4_meta",
+      "group": "Phase1_Baseline",
+      "checkpoint_dir": "outputs\\checkpoints\\E4_meta",
+      "fitted_temperature": 1.099962,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": false,
+        "ece_improved": false,
+        "selected_probability_source": "raw"
+      },
+      "raw_argmax": {
+        "accuracy": 0.6881,
+        "balanced_accuracy": 0.6925,
+        "macro_f1": 0.6372,
+        "auroc_macro_ovr": 0.8401,
+        "pr_auc_macro": 0.6914,
+        "malignant_sensitivity": 0.7255,
+        "malignant_precision": 0.37,
+        "malignant_f1": 0.4901,
+        "malignant_fn": 14,
+        "malignant_fp": 63,
+        "malignant_to_normal": 3,
+        "normal_to_malignant": 28,
+        "brier_score": 0.4396,
+        "log_loss": 0.776,
+        "ece": 0.0445,
+        "confusion_matrix": [
+          [
+            213,
+            40,
+            28
+          ],
+          [
+            58,
+            136,
+            35
+          ],
+          [
+            3,
+            11,
+            37
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.6881,
+        "balanced_accuracy": 0.6925,
+        "macro_f1": 0.6372,
+        "auroc_macro_ovr": 0.8398,
+        "pr_auc_macro": 0.6918,
+        "malignant_sensitivity": 0.7255,
+        "malignant_precision": 0.37,
+        "malignant_f1": 0.4901,
+        "malignant_fn": 14,
+        "malignant_fp": 63,
+        "malignant_to_normal": 3,
+        "normal_to_malignant": 28,
+        "brier_score": 0.4405,
+        "log_loss": 0.7741,
+        "ece": 0.0486,
+        "confusion_matrix": [
+          [
+            213,
+            40,
+            28
+          ],
+          [
+            58,
+            136,
+            35
+          ],
+          [
+            3,
+            11,
+            37
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "raw",
+          "accuracy": 0.5419,
+          "balanced_accuracy": 0.6446,
+          "macro_f1": 0.5084,
+          "malignant_sensitivity": 0.9608,
+          "malignant_precision": 0.196,
+          "malignant_f1": 0.3256,
+          "malignant_fn": 2,
+          "malignant_fp": 201,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 88
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "raw",
+          "accuracy": 0.6007,
+          "balanced_accuracy": 0.6829,
+          "macro_f1": 0.5583,
+          "malignant_sensitivity": 0.9412,
+          "malignant_precision": 0.2365,
+          "malignant_f1": 0.378,
+          "malignant_fn": 3,
+          "malignant_fp": 155,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 66
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "raw",
+          "accuracy": 0.6292,
+          "balanced_accuracy": 0.6733,
+          "macro_f1": 0.578,
+          "malignant_sensitivity": 0.8235,
+          "malignant_precision": 0.2545,
+          "malignant_f1": 0.3889,
+          "malignant_fn": 9,
+          "malignant_fp": 123,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 53
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "raw",
+          "accuracy": 0.656,
+          "balanced_accuracy": 0.6831,
+          "macro_f1": 0.6024,
+          "malignant_sensitivity": 0.7843,
+          "malignant_precision": 0.292,
+          "malignant_f1": 0.4255,
+          "malignant_fn": 11,
+          "malignant_fp": 97,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 44
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "raw",
+          "accuracy": 0.6631,
+          "balanced_accuracy": 0.6836,
+          "macro_f1": 0.6089,
+          "malignant_sensitivity": 0.7647,
+          "malignant_precision": 0.3023,
+          "malignant_f1": 0.4333,
+          "malignant_fn": 12,
+          "malignant_fp": 90,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 42
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "raw",
+          "accuracy": 0.6702,
+          "balanced_accuracy": 0.6889,
+          "macro_f1": 0.6171,
+          "malignant_sensitivity": 0.7647,
+          "malignant_precision": 0.3197,
+          "malignant_f1": 0.4509,
+          "malignant_fn": 12,
+          "malignant_fp": 83,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 39
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "raw",
+          "accuracy": 0.6809,
+          "balanced_accuracy": 0.6914,
+          "macro_f1": 0.6293,
+          "malignant_sensitivity": 0.7451,
+          "malignant_precision": 0.3551,
+          "malignant_f1": 0.481,
+          "malignant_fn": 13,
+          "malignant_fp": 69,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 28
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "raw",
+          "accuracy": 0.6881,
+          "balanced_accuracy": 0.6764,
+          "macro_f1": 0.632,
+          "malignant_sensitivity": 0.6667,
+          "malignant_precision": 0.3696,
+          "malignant_f1": 0.4755,
+          "malignant_fn": 17,
+          "malignant_fp": 58,
+          "malignant_to_normal": 3,
+          "normal_to_malignant": 24
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "raw",
+          "accuracy": 0.7005,
+          "balanced_accuracy": 0.6703,
+          "macro_f1": 0.6409,
+          "malignant_sensitivity": 0.6078,
+          "malignant_precision": 0.3974,
+          "malignant_f1": 0.4806,
+          "malignant_fn": 20,
+          "malignant_fp": 47,
+          "malignant_to_normal": 3,
+          "normal_to_malignant": 19
+        }
+      ]
+    },
+    {
+      "model_id": "P1_E3b_oracle_ref",
+      "group": "Oracle_ROI_Reference",
+      "checkpoint_dir": "outputs\\checkpoints\\E3b",
+      "fitted_temperature": 0.649977,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": true,
+        "ece_improved": true,
+        "selected_probability_source": "temperature_scaled"
+      },
+      "raw_argmax": {
+        "accuracy": 0.943,
+        "balanced_accuracy": 0.8941,
+        "macro_f1": 0.8921,
+        "auroc_macro_ovr": 0.9857,
+        "pr_auc_macro": 0.9363,
+        "malignant_sensitivity": 0.7647,
+        "malignant_precision": 0.75,
+        "malignant_f1": 0.7573,
+        "malignant_fn": 12,
+        "malignant_fp": 13,
+        "malignant_to_normal": 1,
+        "normal_to_malignant": 2,
+        "brier_score": 0.1002,
+        "log_loss": 0.2026,
+        "ece": 0.0593,
+        "confusion_matrix": [
+          [
+            275,
+            4,
+            2
+          ],
+          [
+            3,
+            215,
+            11
+          ],
+          [
+            1,
+            11,
+            39
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.943,
+        "balanced_accuracy": 0.8941,
+        "macro_f1": 0.8921,
+        "auroc_macro_ovr": 0.9855,
+        "pr_auc_macro": 0.936,
+        "malignant_sensitivity": 0.7647,
+        "malignant_precision": 0.75,
+        "malignant_f1": 0.7573,
+        "malignant_fn": 12,
+        "malignant_fp": 13,
+        "malignant_to_normal": 1,
+        "normal_to_malignant": 2,
+        "brier_score": 0.0947,
+        "log_loss": 0.17,
+        "ece": 0.0199,
+        "confusion_matrix": [
+          [
+            275,
+            4,
+            2
+          ],
+          [
+            3,
+            215,
+            11
+          ],
+          [
+            1,
+            11,
+            39
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.9109,
+          "balanced_accuracy": 0.8847,
+          "macro_f1": 0.8464,
+          "malignant_sensitivity": 0.8235,
+          "malignant_precision": 0.5526,
+          "malignant_f1": 0.6614,
+          "malignant_fn": 9,
+          "malignant_fp": 34,
+          "malignant_to_normal": 0,
+          "normal_to_malignant": 8
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.9162,
+          "balanced_accuracy": 0.8837,
+          "macro_f1": 0.8524,
+          "malignant_sensitivity": 0.8039,
+          "malignant_precision": 0.5775,
+          "malignant_f1": 0.6721,
+          "malignant_fn": 10,
+          "malignant_fp": 30,
+          "malignant_to_normal": 0,
+          "normal_to_malignant": 7
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.9251,
+          "balanced_accuracy": 0.8908,
+          "macro_f1": 0.8658,
+          "malignant_sensitivity": 0.8039,
+          "malignant_precision": 0.6212,
+          "malignant_f1": 0.7009,
+          "malignant_fn": 10,
+          "malignant_fp": 25,
+          "malignant_to_normal": 0,
+          "normal_to_malignant": 6
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.9323,
+          "balanced_accuracy": 0.891,
+          "macro_f1": 0.8755,
+          "malignant_sensitivity": 0.7843,
+          "malignant_precision": 0.6667,
+          "malignant_f1": 0.7207,
+          "malignant_fn": 11,
+          "malignant_fp": 20,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 4
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.9323,
+          "balanced_accuracy": 0.891,
+          "macro_f1": 0.8755,
+          "malignant_sensitivity": 0.7843,
+          "malignant_precision": 0.6667,
+          "malignant_f1": 0.7207,
+          "malignant_fn": 11,
+          "malignant_fp": 20,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 4
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.9358,
+          "balanced_accuracy": 0.8939,
+          "macro_f1": 0.8814,
+          "malignant_sensitivity": 0.7843,
+          "malignant_precision": 0.6897,
+          "malignant_f1": 0.7339,
+          "malignant_fn": 11,
+          "malignant_fp": 18,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 4
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.9358,
+          "balanced_accuracy": 0.8885,
+          "macro_f1": 0.8797,
+          "malignant_sensitivity": 0.7647,
+          "malignant_precision": 0.6964,
+          "malignant_f1": 0.729,
+          "malignant_fn": 12,
+          "malignant_fp": 17,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 3
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.9412,
+          "balanced_accuracy": 0.8926,
+          "macro_f1": 0.8889,
+          "malignant_sensitivity": 0.7647,
+          "malignant_precision": 0.7358,
+          "malignant_f1": 0.75,
+          "malignant_fn": 12,
+          "malignant_fp": 14,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 2
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.943,
+          "balanced_accuracy": 0.8941,
+          "macro_f1": 0.8921,
+          "malignant_sensitivity": 0.7647,
+          "malignant_precision": 0.75,
+          "malignant_f1": 0.7573,
+          "malignant_fn": 12,
+          "malignant_fp": 13,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 2
+        }
+      ]
+    },
+    {
+      "model_id": "B1_letterbox_160",
+      "group": "Phase2_Candidate",
+      "checkpoint_dir": "outputs\\phase2\\checkpoints\\B1_letterbox_160",
+      "fitted_temperature": 1.507309,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": true,
+        "ece_improved": true,
+        "selected_probability_source": "temperature_scaled"
+      },
+      "raw_argmax": {
+        "accuracy": 0.6881,
+        "balanced_accuracy": 0.6462,
+        "macro_f1": 0.6368,
+        "auroc_macro_ovr": 0.8201,
+        "pr_auc_macro": 0.6684,
+        "malignant_sensitivity": 0.549,
+        "malignant_precision": 0.4746,
+        "malignant_f1": 0.5091,
+        "malignant_fn": 23,
+        "malignant_fp": 31,
+        "malignant_to_normal": 10,
+        "normal_to_malignant": 8,
+        "brier_score": 0.4494,
+        "log_loss": 0.8318,
+        "ece": 0.0808,
+        "confusion_matrix": [
+          [
+            215,
+            58,
+            8
+          ],
+          [
+            63,
+            143,
+            23
+          ],
+          [
+            10,
+            13,
+            28
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.6881,
+        "balanced_accuracy": 0.6462,
+        "macro_f1": 0.6368,
+        "auroc_macro_ovr": 0.8198,
+        "pr_auc_macro": 0.6694,
+        "malignant_sensitivity": 0.549,
+        "malignant_precision": 0.4746,
+        "malignant_f1": 0.5091,
+        "malignant_fn": 23,
+        "malignant_fp": 31,
+        "malignant_to_normal": 10,
+        "normal_to_malignant": 8,
+        "brier_score": 0.4406,
+        "log_loss": 0.7874,
+        "ece": 0.0492,
+        "confusion_matrix": [
+          [
+            215,
+            58,
+            8
+          ],
+          [
+            63,
+            143,
+            23
+          ],
+          [
+            10,
+            13,
+            28
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.5098,
+          "balanced_accuracy": 0.6115,
+          "macro_f1": 0.4903,
+          "malignant_sensitivity": 0.902,
+          "malignant_precision": 0.1742,
+          "malignant_f1": 0.2921,
+          "malignant_fn": 5,
+          "malignant_fp": 218,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 110
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6078,
+          "balanced_accuracy": 0.6495,
+          "macro_f1": 0.5604,
+          "malignant_sensitivity": 0.7843,
+          "malignant_precision": 0.2439,
+          "malignant_f1": 0.3721,
+          "malignant_fn": 11,
+          "malignant_fp": 124,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 51
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6435,
+          "balanced_accuracy": 0.6491,
+          "macro_f1": 0.5877,
+          "malignant_sensitivity": 0.6863,
+          "malignant_precision": 0.2941,
+          "malignant_f1": 0.4118,
+          "malignant_fn": 16,
+          "malignant_fp": 84,
+          "malignant_to_normal": 8,
+          "normal_to_malignant": 32
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.656,
+          "balanced_accuracy": 0.6329,
+          "macro_f1": 0.5936,
+          "malignant_sensitivity": 0.5882,
+          "malignant_precision": 0.3158,
+          "malignant_f1": 0.411,
+          "malignant_fn": 21,
+          "malignant_fp": 65,
+          "malignant_to_normal": 9,
+          "normal_to_malignant": 25
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6684,
+          "balanced_accuracy": 0.6363,
+          "macro_f1": 0.6076,
+          "malignant_sensitivity": 0.5686,
+          "malignant_precision": 0.3625,
+          "malignant_f1": 0.4427,
+          "malignant_fn": 22,
+          "malignant_fp": 51,
+          "malignant_to_normal": 9,
+          "normal_to_malignant": 16
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6774,
+          "balanced_accuracy": 0.6428,
+          "macro_f1": 0.6218,
+          "malignant_sensitivity": 0.5686,
+          "malignant_precision": 0.4143,
+          "malignant_f1": 0.4793,
+          "malignant_fn": 22,
+          "malignant_fp": 41,
+          "malignant_to_normal": 9,
+          "normal_to_malignant": 11
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6863,
+          "balanced_accuracy": 0.6391,
+          "macro_f1": 0.6302,
+          "malignant_sensitivity": 0.5294,
+          "malignant_precision": 0.4576,
+          "malignant_f1": 0.4909,
+          "malignant_fn": 24,
+          "malignant_fp": 32,
+          "malignant_to_normal": 11,
+          "normal_to_malignant": 7
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6863,
+          "balanced_accuracy": 0.6188,
+          "macro_f1": 0.6212,
+          "malignant_sensitivity": 0.451,
+          "malignant_precision": 0.4694,
+          "malignant_f1": 0.46,
+          "malignant_fn": 28,
+          "malignant_fp": 26,
+          "malignant_to_normal": 13,
+          "normal_to_malignant": 6
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6898,
+          "balanced_accuracy": 0.6116,
+          "macro_f1": 0.6222,
+          "malignant_sensitivity": 0.4118,
+          "malignant_precision": 0.5122,
+          "malignant_f1": 0.4565,
+          "malignant_fn": 30,
+          "malignant_fp": 20,
+          "malignant_to_normal": 14,
+          "normal_to_malignant": 5
+        }
+      ]
+    },
+    {
+      "model_id": "B4a_ce_160",
+      "group": "Phase2_Candidate",
+      "checkpoint_dir": "outputs\\phase2\\checkpoints\\B4a_ce_160",
+      "fitted_temperature": 1.063858,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": true,
+        "ece_improved": false,
+        "selected_probability_source": "temperature_scaled"
+      },
+      "raw_argmax": {
+        "accuracy": 0.7148,
+        "balanced_accuracy": 0.6394,
+        "macro_f1": 0.6452,
+        "auroc_macro_ovr": 0.8448,
+        "pr_auc_macro": 0.6957,
+        "malignant_sensitivity": 0.451,
+        "malignant_precision": 0.5,
+        "malignant_f1": 0.4742,
+        "malignant_fn": 28,
+        "malignant_fp": 23,
+        "malignant_to_normal": 8,
+        "normal_to_malignant": 8,
+        "brier_score": 0.4018,
+        "log_loss": 0.6868,
+        "ece": 0.0457,
+        "confusion_matrix": [
+          [
+            227,
+            46,
+            8
+          ],
+          [
+            63,
+            151,
+            15
+          ],
+          [
+            8,
+            20,
+            23
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.7148,
+        "balanced_accuracy": 0.6394,
+        "macro_f1": 0.6452,
+        "auroc_macro_ovr": 0.8446,
+        "pr_auc_macro": 0.6959,
+        "malignant_sensitivity": 0.451,
+        "malignant_precision": 0.5,
+        "malignant_f1": 0.4742,
+        "malignant_fn": 28,
+        "malignant_fp": 23,
+        "malignant_to_normal": 8,
+        "normal_to_malignant": 8,
+        "brier_score": 0.4015,
+        "log_loss": 0.6859,
+        "ece": 0.0652,
+        "confusion_matrix": [
+          [
+            227,
+            46,
+            8
+          ],
+          [
+            63,
+            151,
+            15
+          ],
+          [
+            8,
+            20,
+            23
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6595,
+          "balanced_accuracy": 0.6898,
+          "macro_f1": 0.6069,
+          "malignant_sensitivity": 0.8039,
+          "malignant_precision": 0.3083,
+          "malignant_f1": 0.4457,
+          "malignant_fn": 10,
+          "malignant_fp": 92,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 39
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6827,
+          "balanced_accuracy": 0.6876,
+          "macro_f1": 0.628,
+          "malignant_sensitivity": 0.7255,
+          "malignant_precision": 0.3426,
+          "malignant_f1": 0.4654,
+          "malignant_fn": 14,
+          "malignant_fp": 71,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 33
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6934,
+          "balanced_accuracy": 0.6701,
+          "macro_f1": 0.6349,
+          "malignant_sensitivity": 0.6275,
+          "malignant_precision": 0.381,
+          "malignant_f1": 0.4741,
+          "malignant_fn": 19,
+          "malignant_fp": 52,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 23
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7023,
+          "balanced_accuracy": 0.6605,
+          "macro_f1": 0.6401,
+          "malignant_sensitivity": 0.5686,
+          "malignant_precision": 0.4143,
+          "malignant_f1": 0.4793,
+          "malignant_fn": 22,
+          "malignant_fp": 41,
+          "malignant_to_normal": 7,
+          "normal_to_malignant": 15
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7077,
+          "balanced_accuracy": 0.6598,
+          "macro_f1": 0.6466,
+          "malignant_sensitivity": 0.549,
+          "malignant_precision": 0.4444,
+          "malignant_f1": 0.4912,
+          "malignant_fn": 23,
+          "malignant_fp": 35,
+          "malignant_to_normal": 7,
+          "normal_to_malignant": 13
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7112,
+          "balanced_accuracy": 0.652,
+          "macro_f1": 0.6458,
+          "malignant_sensitivity": 0.5098,
+          "malignant_precision": 0.4561,
+          "malignant_f1": 0.4815,
+          "malignant_fn": 25,
+          "malignant_fp": 31,
+          "malignant_to_normal": 7,
+          "normal_to_malignant": 11
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7112,
+          "balanced_accuracy": 0.6314,
+          "macro_f1": 0.6369,
+          "malignant_sensitivity": 0.4314,
+          "malignant_precision": 0.4783,
+          "malignant_f1": 0.4536,
+          "malignant_fn": 29,
+          "malignant_fp": 24,
+          "malignant_to_normal": 9,
+          "normal_to_malignant": 9
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7059,
+          "balanced_accuracy": 0.6067,
+          "macro_f1": 0.6181,
+          "malignant_sensitivity": 0.3529,
+          "malignant_precision": 0.4737,
+          "malignant_f1": 0.4045,
+          "malignant_fn": 33,
+          "malignant_fp": 20,
+          "malignant_to_normal": 10,
+          "normal_to_malignant": 7
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7041,
+          "balanced_accuracy": 0.5951,
+          "macro_f1": 0.6138,
+          "malignant_sensitivity": 0.3137,
+          "malignant_precision": 0.5517,
+          "malignant_f1": 0.4,
+          "malignant_fn": 35,
+          "malignant_fp": 13,
+          "malignant_to_normal": 10,
+          "normal_to_malignant": 4
+        }
+      ]
+    },
+    {
+      "model_id": "B4b_wce_sqrt_160",
+      "group": "Phase2_Candidate",
+      "checkpoint_dir": "outputs\\phase2\\checkpoints\\B4b_wce_sqrt_160",
+      "fitted_temperature": 1.066801,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": false,
+        "ece_improved": false,
+        "selected_probability_source": "raw"
+      },
+      "raw_argmax": {
+        "accuracy": 0.7005,
+        "balanced_accuracy": 0.6711,
+        "macro_f1": 0.6417,
+        "auroc_macro_ovr": 0.8421,
+        "pr_auc_macro": 0.6918,
+        "malignant_sensitivity": 0.6078,
+        "malignant_precision": 0.3974,
+        "malignant_f1": 0.4806,
+        "malignant_fn": 20,
+        "malignant_fp": 47,
+        "malignant_to_normal": 3,
+        "normal_to_malignant": 20,
+        "brier_score": 0.4203,
+        "log_loss": 0.7323,
+        "ece": 0.0427,
+        "confusion_matrix": [
+          [
+            217,
+            44,
+            20
+          ],
+          [
+            57,
+            145,
+            27
+          ],
+          [
+            3,
+            17,
+            31
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.7005,
+        "balanced_accuracy": 0.6711,
+        "macro_f1": 0.6417,
+        "auroc_macro_ovr": 0.8417,
+        "pr_auc_macro": 0.6917,
+        "malignant_sensitivity": 0.6078,
+        "malignant_precision": 0.3974,
+        "malignant_f1": 0.4806,
+        "malignant_fn": 20,
+        "malignant_fp": 47,
+        "malignant_to_normal": 3,
+        "normal_to_malignant": 20,
+        "brier_score": 0.4204,
+        "log_loss": 0.7313,
+        "ece": 0.0507,
+        "confusion_matrix": [
+          [
+            217,
+            44,
+            20
+          ],
+          [
+            57,
+            145,
+            27
+          ],
+          [
+            3,
+            17,
+            31
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "raw",
+          "accuracy": 0.6025,
+          "balanced_accuracy": 0.6793,
+          "macro_f1": 0.5593,
+          "malignant_sensitivity": 0.9216,
+          "malignant_precision": 0.2398,
+          "malignant_f1": 0.3806,
+          "malignant_fn": 4,
+          "malignant_fp": 149,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 62
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "raw",
+          "accuracy": 0.6524,
+          "balanced_accuracy": 0.7013,
+          "macro_f1": 0.6036,
+          "malignant_sensitivity": 0.8627,
+          "malignant_precision": 0.2895,
+          "malignant_f1": 0.4335,
+          "malignant_fn": 7,
+          "malignant_fp": 108,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 47
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "raw",
+          "accuracy": 0.6649,
+          "balanced_accuracy": 0.685,
+          "macro_f1": 0.6105,
+          "malignant_sensitivity": 0.7647,
+          "malignant_precision": 0.3023,
+          "malignant_f1": 0.4333,
+          "malignant_fn": 12,
+          "malignant_fp": 90,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 41
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "raw",
+          "accuracy": 0.6827,
+          "balanced_accuracy": 0.6932,
+          "macro_f1": 0.6289,
+          "malignant_sensitivity": 0.7451,
+          "malignant_precision": 0.3393,
+          "malignant_f1": 0.4663,
+          "malignant_fn": 13,
+          "malignant_fp": 74,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 33
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "raw",
+          "accuracy": 0.6881,
+          "balanced_accuracy": 0.6975,
+          "macro_f1": 0.637,
+          "malignant_sensitivity": 0.7451,
+          "malignant_precision": 0.3619,
+          "malignant_f1": 0.4872,
+          "malignant_fn": 13,
+          "malignant_fp": 67,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 29
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "raw",
+          "accuracy": 0.6881,
+          "balanced_accuracy": 0.682,
+          "macro_f1": 0.6322,
+          "malignant_sensitivity": 0.6863,
+          "malignant_precision": 0.3571,
+          "malignant_f1": 0.4698,
+          "malignant_fn": 16,
+          "malignant_fp": 63,
+          "malignant_to_normal": 3,
+          "normal_to_malignant": 28
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "raw",
+          "accuracy": 0.6952,
+          "balanced_accuracy": 0.667,
+          "macro_f1": 0.6361,
+          "malignant_sensitivity": 0.6078,
+          "malignant_precision": 0.3875,
+          "malignant_f1": 0.4733,
+          "malignant_fn": 20,
+          "malignant_fp": 49,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 22
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "raw",
+          "accuracy": 0.7041,
+          "balanced_accuracy": 0.663,
+          "macro_f1": 0.6434,
+          "malignant_sensitivity": 0.5686,
+          "malignant_precision": 0.4203,
+          "malignant_f1": 0.4833,
+          "malignant_fn": 22,
+          "malignant_fp": 40,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 16
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "raw",
+          "accuracy": 0.7059,
+          "balanced_accuracy": 0.6538,
+          "macro_f1": 0.642,
+          "malignant_sensitivity": 0.5294,
+          "malignant_precision": 0.4355,
+          "malignant_f1": 0.4779,
+          "malignant_fn": 24,
+          "malignant_fp": 35,
+          "malignant_to_normal": 5,
+          "normal_to_malignant": 12
+        }
+      ]
+    },
+    {
+      "model_id": "B4c_wce_eff_160",
+      "group": "Phase2_Candidate",
+      "checkpoint_dir": "outputs\\phase2\\checkpoints\\B4c_wce_eff_160",
+      "fitted_temperature": 1.099962,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": false,
+        "ece_improved": false,
+        "selected_probability_source": "raw"
+      },
+      "raw_argmax": {
+        "accuracy": 0.6881,
+        "balanced_accuracy": 0.6925,
+        "macro_f1": 0.6372,
+        "auroc_macro_ovr": 0.8401,
+        "pr_auc_macro": 0.6914,
+        "malignant_sensitivity": 0.7255,
+        "malignant_precision": 0.37,
+        "malignant_f1": 0.4901,
+        "malignant_fn": 14,
+        "malignant_fp": 63,
+        "malignant_to_normal": 3,
+        "normal_to_malignant": 28,
+        "brier_score": 0.4396,
+        "log_loss": 0.776,
+        "ece": 0.0445,
+        "confusion_matrix": [
+          [
+            213,
+            40,
+            28
+          ],
+          [
+            58,
+            136,
+            35
+          ],
+          [
+            3,
+            11,
+            37
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.6881,
+        "balanced_accuracy": 0.6925,
+        "macro_f1": 0.6372,
+        "auroc_macro_ovr": 0.8398,
+        "pr_auc_macro": 0.6918,
+        "malignant_sensitivity": 0.7255,
+        "malignant_precision": 0.37,
+        "malignant_f1": 0.4901,
+        "malignant_fn": 14,
+        "malignant_fp": 63,
+        "malignant_to_normal": 3,
+        "normal_to_malignant": 28,
+        "brier_score": 0.4405,
+        "log_loss": 0.7741,
+        "ece": 0.0486,
+        "confusion_matrix": [
+          [
+            213,
+            40,
+            28
+          ],
+          [
+            58,
+            136,
+            35
+          ],
+          [
+            3,
+            11,
+            37
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "raw",
+          "accuracy": 0.5419,
+          "balanced_accuracy": 0.6446,
+          "macro_f1": 0.5084,
+          "malignant_sensitivity": 0.9608,
+          "malignant_precision": 0.196,
+          "malignant_f1": 0.3256,
+          "malignant_fn": 2,
+          "malignant_fp": 201,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 88
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "raw",
+          "accuracy": 0.6007,
+          "balanced_accuracy": 0.6829,
+          "macro_f1": 0.5583,
+          "malignant_sensitivity": 0.9412,
+          "malignant_precision": 0.2365,
+          "malignant_f1": 0.378,
+          "malignant_fn": 3,
+          "malignant_fp": 155,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 66
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "raw",
+          "accuracy": 0.6292,
+          "balanced_accuracy": 0.6733,
+          "macro_f1": 0.578,
+          "malignant_sensitivity": 0.8235,
+          "malignant_precision": 0.2545,
+          "malignant_f1": 0.3889,
+          "malignant_fn": 9,
+          "malignant_fp": 123,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 53
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "raw",
+          "accuracy": 0.656,
+          "balanced_accuracy": 0.6831,
+          "macro_f1": 0.6024,
+          "malignant_sensitivity": 0.7843,
+          "malignant_precision": 0.292,
+          "malignant_f1": 0.4255,
+          "malignant_fn": 11,
+          "malignant_fp": 97,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 44
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "raw",
+          "accuracy": 0.6631,
+          "balanced_accuracy": 0.6836,
+          "macro_f1": 0.6089,
+          "malignant_sensitivity": 0.7647,
+          "malignant_precision": 0.3023,
+          "malignant_f1": 0.4333,
+          "malignant_fn": 12,
+          "malignant_fp": 90,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 42
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "raw",
+          "accuracy": 0.6702,
+          "balanced_accuracy": 0.6889,
+          "macro_f1": 0.6171,
+          "malignant_sensitivity": 0.7647,
+          "malignant_precision": 0.3197,
+          "malignant_f1": 0.4509,
+          "malignant_fn": 12,
+          "malignant_fp": 83,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 39
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "raw",
+          "accuracy": 0.6809,
+          "balanced_accuracy": 0.6914,
+          "macro_f1": 0.6293,
+          "malignant_sensitivity": 0.7451,
+          "malignant_precision": 0.3551,
+          "malignant_f1": 0.481,
+          "malignant_fn": 13,
+          "malignant_fp": 69,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 28
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "raw",
+          "accuracy": 0.6881,
+          "balanced_accuracy": 0.6764,
+          "macro_f1": 0.632,
+          "malignant_sensitivity": 0.6667,
+          "malignant_precision": 0.3696,
+          "malignant_f1": 0.4755,
+          "malignant_fn": 17,
+          "malignant_fp": 58,
+          "malignant_to_normal": 3,
+          "normal_to_malignant": 24
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "raw",
+          "accuracy": 0.7005,
+          "balanced_accuracy": 0.6703,
+          "macro_f1": 0.6409,
+          "malignant_sensitivity": 0.6078,
+          "malignant_precision": 0.3974,
+          "malignant_f1": 0.4806,
+          "malignant_fn": 20,
+          "malignant_fp": 47,
+          "malignant_to_normal": 3,
+          "normal_to_malignant": 19
+        }
+      ]
+    },
+    {
+      "model_id": "B4d_focal_g15_sqrt_160",
+      "group": "Phase2_Candidate",
+      "checkpoint_dir": "outputs\\phase2\\checkpoints\\B4d_focal_g15_sqrt_160",
+      "fitted_temperature": 0.760885,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": true,
+        "ece_improved": true,
+        "selected_probability_source": "temperature_scaled"
+      },
+      "raw_argmax": {
+        "accuracy": 0.7184,
+        "balanced_accuracy": 0.6648,
+        "macro_f1": 0.6624,
+        "auroc_macro_ovr": 0.8407,
+        "pr_auc_macro": 0.6866,
+        "malignant_sensitivity": 0.5294,
+        "malignant_precision": 0.5094,
+        "malignant_f1": 0.5192,
+        "malignant_fn": 24,
+        "malignant_fp": 26,
+        "malignant_to_normal": 7,
+        "normal_to_malignant": 10,
+        "brier_score": 0.4158,
+        "log_loss": 0.7081,
+        "ece": 0.0843,
+        "confusion_matrix": [
+          [
+            219,
+            52,
+            10
+          ],
+          [
+            56,
+            157,
+            16
+          ],
+          [
+            7,
+            17,
+            27
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.7184,
+        "balanced_accuracy": 0.6648,
+        "macro_f1": 0.6624,
+        "auroc_macro_ovr": 0.8421,
+        "pr_auc_macro": 0.6878,
+        "malignant_sensitivity": 0.5294,
+        "malignant_precision": 0.5094,
+        "malignant_f1": 0.5192,
+        "malignant_fn": 24,
+        "malignant_fp": 26,
+        "malignant_to_normal": 7,
+        "normal_to_malignant": 10,
+        "brier_score": 0.4069,
+        "log_loss": 0.6947,
+        "ece": 0.0399,
+        "confusion_matrix": [
+          [
+            219,
+            52,
+            10
+          ],
+          [
+            56,
+            157,
+            16
+          ],
+          [
+            7,
+            17,
+            27
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6453,
+          "balanced_accuracy": 0.68,
+          "macro_f1": 0.5936,
+          "malignant_sensitivity": 0.8039,
+          "malignant_precision": 0.2887,
+          "malignant_f1": 0.4249,
+          "malignant_fn": 10,
+          "malignant_fp": 101,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 39
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.672,
+          "balanced_accuracy": 0.6957,
+          "macro_f1": 0.6223,
+          "malignant_sensitivity": 0.7843,
+          "malignant_precision": 0.3361,
+          "malignant_f1": 0.4706,
+          "malignant_fn": 11,
+          "malignant_fp": 79,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 32
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6952,
+          "balanced_accuracy": 0.6924,
+          "macro_f1": 0.6437,
+          "malignant_sensitivity": 0.7059,
+          "malignant_precision": 0.3871,
+          "malignant_f1": 0.5,
+          "malignant_fn": 15,
+          "malignant_fp": 57,
+          "malignant_to_normal": 5,
+          "normal_to_malignant": 20
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7059,
+          "balanced_accuracy": 0.6904,
+          "macro_f1": 0.6537,
+          "malignant_sensitivity": 0.6667,
+          "malignant_precision": 0.4146,
+          "malignant_f1": 0.5113,
+          "malignant_fn": 17,
+          "malignant_fp": 48,
+          "malignant_to_normal": 5,
+          "normal_to_malignant": 18
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7041,
+          "balanced_accuracy": 0.6737,
+          "macro_f1": 0.6469,
+          "malignant_sensitivity": 0.6078,
+          "malignant_precision": 0.4133,
+          "malignant_f1": 0.4921,
+          "malignant_fn": 20,
+          "malignant_fp": 44,
+          "malignant_to_normal": 7,
+          "normal_to_malignant": 17
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7023,
+          "balanced_accuracy": 0.6618,
+          "macro_f1": 0.6422,
+          "malignant_sensitivity": 0.5686,
+          "malignant_precision": 0.4203,
+          "malignant_f1": 0.4833,
+          "malignant_fn": 22,
+          "malignant_fp": 40,
+          "malignant_to_normal": 7,
+          "normal_to_malignant": 13
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7112,
+          "balanced_accuracy": 0.6437,
+          "macro_f1": 0.6438,
+          "malignant_sensitivity": 0.4706,
+          "malignant_precision": 0.4706,
+          "malignant_f1": 0.4706,
+          "malignant_fn": 27,
+          "malignant_fp": 27,
+          "malignant_to_normal": 9,
+          "normal_to_malignant": 10
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7112,
+          "balanced_accuracy": 0.6437,
+          "macro_f1": 0.6472,
+          "malignant_sensitivity": 0.4706,
+          "malignant_precision": 0.5,
+          "malignant_f1": 0.4848,
+          "malignant_fn": 27,
+          "malignant_fp": 24,
+          "malignant_to_normal": 9,
+          "normal_to_malignant": 9
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7184,
+          "balanced_accuracy": 0.6495,
+          "macro_f1": 0.6632,
+          "malignant_sensitivity": 0.4706,
+          "malignant_precision": 0.6,
+          "malignant_f1": 0.5275,
+          "malignant_fn": 27,
+          "malignant_fp": 16,
+          "malignant_to_normal": 9,
+          "normal_to_malignant": 5
+        }
+      ]
+    },
+    {
+      "model_id": "B4e_focal_g20_eff_160",
+      "group": "Phase2_Candidate",
+      "checkpoint_dir": "outputs\\phase2\\checkpoints\\B4e_focal_g20_eff_160",
+      "fitted_temperature": 0.78291,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": true,
+        "ece_improved": true,
+        "selected_probability_source": "temperature_scaled"
+      },
+      "raw_argmax": {
+        "accuracy": 0.6934,
+        "balanced_accuracy": 0.6853,
+        "macro_f1": 0.6442,
+        "auroc_macro_ovr": 0.8365,
+        "pr_auc_macro": 0.6735,
+        "malignant_sensitivity": 0.6863,
+        "malignant_precision": 0.4118,
+        "malignant_f1": 0.5147,
+        "malignant_fn": 16,
+        "malignant_fp": 50,
+        "malignant_to_normal": 5,
+        "normal_to_malignant": 19,
+        "brier_score": 0.4385,
+        "log_loss": 0.7497,
+        "ece": 0.0867,
+        "confusion_matrix": [
+          [
+            218,
+            44,
+            19
+          ],
+          [
+            62,
+            136,
+            31
+          ],
+          [
+            5,
+            11,
+            35
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.6934,
+        "balanced_accuracy": 0.6853,
+        "macro_f1": 0.6442,
+        "auroc_macro_ovr": 0.8374,
+        "pr_auc_macro": 0.6734,
+        "malignant_sensitivity": 0.6863,
+        "malignant_precision": 0.4118,
+        "malignant_f1": 0.5147,
+        "malignant_fn": 16,
+        "malignant_fp": 50,
+        "malignant_to_normal": 5,
+        "normal_to_malignant": 19,
+        "brier_score": 0.43,
+        "log_loss": 0.7389,
+        "ece": 0.0628,
+        "confusion_matrix": [
+          [
+            218,
+            44,
+            19
+          ],
+          [
+            62,
+            136,
+            31
+          ],
+          [
+            5,
+            11,
+            35
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.5829,
+          "balanced_accuracy": 0.663,
+          "macro_f1": 0.5386,
+          "malignant_sensitivity": 0.9216,
+          "malignant_precision": 0.2474,
+          "malignant_f1": 0.39,
+          "malignant_fn": 4,
+          "malignant_fp": 143,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 55
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6203,
+          "balanced_accuracy": 0.6754,
+          "macro_f1": 0.572,
+          "malignant_sensitivity": 0.8627,
+          "malignant_precision": 0.2821,
+          "malignant_f1": 0.4251,
+          "malignant_fn": 7,
+          "malignant_fp": 112,
+          "malignant_to_normal": 3,
+          "normal_to_malignant": 41
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6506,
+          "balanced_accuracy": 0.6929,
+          "macro_f1": 0.6025,
+          "malignant_sensitivity": 0.8431,
+          "malignant_precision": 0.3233,
+          "malignant_f1": 0.4674,
+          "malignant_fn": 8,
+          "malignant_fp": 90,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 31
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6702,
+          "balanced_accuracy": 0.7081,
+          "macro_f1": 0.6247,
+          "malignant_sensitivity": 0.8431,
+          "malignant_precision": 0.3554,
+          "malignant_f1": 0.5,
+          "malignant_fn": 8,
+          "malignant_fp": 78,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 27
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6774,
+          "balanced_accuracy": 0.6982,
+          "macro_f1": 0.6301,
+          "malignant_sensitivity": 0.7843,
+          "malignant_precision": 0.3704,
+          "malignant_f1": 0.5031,
+          "malignant_fn": 11,
+          "malignant_fp": 68,
+          "malignant_to_normal": 5,
+          "normal_to_malignant": 23
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6845,
+          "balanced_accuracy": 0.6933,
+          "macro_f1": 0.6358,
+          "malignant_sensitivity": 0.7451,
+          "malignant_precision": 0.3838,
+          "malignant_f1": 0.5067,
+          "malignant_fn": 13,
+          "malignant_fp": 61,
+          "malignant_to_normal": 5,
+          "normal_to_malignant": 21
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6898,
+          "balanced_accuracy": 0.6875,
+          "macro_f1": 0.6421,
+          "malignant_sensitivity": 0.7059,
+          "malignant_precision": 0.4091,
+          "malignant_f1": 0.518,
+          "malignant_fn": 15,
+          "malignant_fp": 52,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 18
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6988,
+          "balanced_accuracy": 0.6793,
+          "macro_f1": 0.6489,
+          "malignant_sensitivity": 0.6471,
+          "malignant_precision": 0.4342,
+          "malignant_f1": 0.5197,
+          "malignant_fn": 18,
+          "malignant_fp": 43,
+          "malignant_to_normal": 7,
+          "normal_to_malignant": 16
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7041,
+          "balanced_accuracy": 0.6732,
+          "macro_f1": 0.6592,
+          "malignant_sensitivity": 0.6078,
+          "malignant_precision": 0.5,
+          "malignant_f1": 0.5487,
+          "malignant_fn": 20,
+          "malignant_fp": 31,
+          "malignant_to_normal": 8,
+          "normal_to_malignant": 12
+        }
+      ]
+    },
+    {
+      "model_id": "D1_pred_roi_160",
+      "group": "Phase2_Candidate",
+      "checkpoint_dir": "outputs\\phase2\\checkpoints\\D1_pred_roi_160",
+      "fitted_temperature": 0.971289,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": true,
+        "ece_improved": false,
+        "selected_probability_source": "temperature_scaled"
+      },
+      "raw_argmax": {
+        "accuracy": 0.6346,
+        "balanced_accuracy": 0.629,
+        "macro_f1": 0.581,
+        "auroc_macro_ovr": 0.7888,
+        "pr_auc_macro": 0.6256,
+        "malignant_sensitivity": 0.6275,
+        "malignant_precision": 0.3107,
+        "malignant_f1": 0.4156,
+        "malignant_fn": 19,
+        "malignant_fp": 71,
+        "malignant_to_normal": 7,
+        "normal_to_malignant": 29,
+        "brier_score": 0.4892,
+        "log_loss": 0.8224,
+        "ece": 0.0437,
+        "confusion_matrix": [
+          [
+            192,
+            60,
+            29
+          ],
+          [
+            55,
+            132,
+            42
+          ],
+          [
+            7,
+            12,
+            32
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.6346,
+        "balanced_accuracy": 0.629,
+        "macro_f1": 0.581,
+        "auroc_macro_ovr": 0.7888,
+        "pr_auc_macro": 0.6256,
+        "malignant_sensitivity": 0.6275,
+        "malignant_precision": 0.3107,
+        "malignant_f1": 0.4156,
+        "malignant_fn": 19,
+        "malignant_fp": 71,
+        "malignant_to_normal": 7,
+        "normal_to_malignant": 29,
+        "brier_score": 0.4891,
+        "log_loss": 0.8223,
+        "ece": 0.0473,
+        "confusion_matrix": [
+          [
+            192,
+            60,
+            29
+          ],
+          [
+            55,
+            132,
+            42
+          ],
+          [
+            7,
+            12,
+            32
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.4278,
+          "balanced_accuracy": 0.5494,
+          "macro_f1": 0.4136,
+          "malignant_sensitivity": 0.902,
+          "malignant_precision": 0.1608,
+          "malignant_f1": 0.273,
+          "malignant_fn": 5,
+          "malignant_fp": 240,
+          "malignant_to_normal": 3,
+          "normal_to_malignant": 114
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.4795,
+          "balanced_accuracy": 0.5611,
+          "macro_f1": 0.4532,
+          "malignant_sensitivity": 0.8039,
+          "malignant_precision": 0.1715,
+          "malignant_f1": 0.2828,
+          "malignant_fn": 10,
+          "malignant_fp": 198,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 92
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.533,
+          "balanced_accuracy": 0.5897,
+          "macro_f1": 0.4954,
+          "malignant_sensitivity": 0.7647,
+          "malignant_precision": 0.197,
+          "malignant_f1": 0.3133,
+          "malignant_fn": 12,
+          "malignant_fp": 159,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 71
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.5704,
+          "balanced_accuracy": 0.6018,
+          "macro_f1": 0.5243,
+          "malignant_sensitivity": 0.7059,
+          "malignant_precision": 0.2278,
+          "malignant_f1": 0.3445,
+          "malignant_fn": 15,
+          "malignant_fp": 122,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 53
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.5989,
+          "balanced_accuracy": 0.6232,
+          "macro_f1": 0.5511,
+          "malignant_sensitivity": 0.7059,
+          "malignant_precision": 0.2609,
+          "malignant_f1": 0.381,
+          "malignant_fn": 15,
+          "malignant_fp": 102,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 42
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6114,
+          "balanced_accuracy": 0.6326,
+          "macro_f1": 0.5639,
+          "malignant_sensitivity": 0.7059,
+          "malignant_precision": 0.2812,
+          "malignant_f1": 0.4022,
+          "malignant_fn": 15,
+          "malignant_fp": 92,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 38
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6381,
+          "balanced_accuracy": 0.6413,
+          "macro_f1": 0.5894,
+          "malignant_sensitivity": 0.6667,
+          "malignant_precision": 0.3333,
+          "malignant_f1": 0.4444,
+          "malignant_fn": 17,
+          "malignant_fp": 68,
+          "malignant_to_normal": 7,
+          "normal_to_malignant": 25
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6488,
+          "balanced_accuracy": 0.6332,
+          "macro_f1": 0.5988,
+          "malignant_sensitivity": 0.6078,
+          "malignant_precision": 0.3735,
+          "malignant_f1": 0.4627,
+          "malignant_fn": 20,
+          "malignant_fp": 52,
+          "malignant_to_normal": 7,
+          "normal_to_malignant": 15
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6595,
+          "balanced_accuracy": 0.6259,
+          "macro_f1": 0.6081,
+          "malignant_sensitivity": 0.549,
+          "malignant_precision": 0.4179,
+          "malignant_f1": 0.4746,
+          "malignant_fn": 23,
+          "malignant_fp": 39,
+          "malignant_to_normal": 7,
+          "normal_to_malignant": 9
+        }
+      ]
+    },
+    {
+      "model_id": "D2_dual_full_pred_roi_160",
+      "group": "Phase2_Candidate",
+      "checkpoint_dir": "outputs\\phase2\\checkpoints\\D2_dual_full_pred_roi_160",
+      "fitted_temperature": 1.016244,
+      "calibration_beneficial": {
+        "nll_improved": false,
+        "brier_improved": false,
+        "ece_improved": false,
+        "selected_probability_source": "raw"
+      },
+      "raw_argmax": {
+        "accuracy": 0.6881,
+        "balanced_accuracy": 0.6722,
+        "macro_f1": 0.6413,
+        "auroc_macro_ovr": 0.8375,
+        "pr_auc_macro": 0.6994,
+        "malignant_sensitivity": 0.6275,
+        "malignant_precision": 0.4211,
+        "malignant_f1": 0.5039,
+        "malignant_fn": 19,
+        "malignant_fp": 44,
+        "malignant_to_normal": 4,
+        "normal_to_malignant": 17,
+        "brier_score": 0.434,
+        "log_loss": 0.7479,
+        "ece": 0.0443,
+        "confusion_matrix": [
+          [
+            194,
+            70,
+            17
+          ],
+          [
+            42,
+            160,
+            27
+          ],
+          [
+            4,
+            15,
+            32
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.6881,
+        "balanced_accuracy": 0.6722,
+        "macro_f1": 0.6413,
+        "auroc_macro_ovr": 0.8374,
+        "pr_auc_macro": 0.6988,
+        "malignant_sensitivity": 0.6275,
+        "malignant_precision": 0.4211,
+        "malignant_f1": 0.5039,
+        "malignant_fn": 19,
+        "malignant_fp": 44,
+        "malignant_to_normal": 4,
+        "normal_to_malignant": 17,
+        "brier_score": 0.4341,
+        "log_loss": 0.7479,
+        "ece": 0.0472,
+        "confusion_matrix": [
+          [
+            194,
+            70,
+            17
+          ],
+          [
+            42,
+            160,
+            27
+          ],
+          [
+            4,
+            15,
+            32
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "raw",
+          "accuracy": 0.5419,
+          "balanced_accuracy": 0.6313,
+          "macro_f1": 0.5149,
+          "malignant_sensitivity": 0.8824,
+          "malignant_precision": 0.2009,
+          "malignant_f1": 0.3273,
+          "malignant_fn": 6,
+          "malignant_fp": 179,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 93
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "raw",
+          "accuracy": 0.5936,
+          "balanced_accuracy": 0.6486,
+          "macro_f1": 0.5535,
+          "malignant_sensitivity": 0.8039,
+          "malignant_precision": 0.2291,
+          "malignant_f1": 0.3565,
+          "malignant_fn": 10,
+          "malignant_fp": 138,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 69
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "raw",
+          "accuracy": 0.6257,
+          "balanced_accuracy": 0.6611,
+          "macro_f1": 0.5793,
+          "malignant_sensitivity": 0.7647,
+          "malignant_precision": 0.2653,
+          "malignant_f1": 0.3939,
+          "malignant_fn": 12,
+          "malignant_fp": 108,
+          "malignant_to_normal": 3,
+          "normal_to_malignant": 51
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "raw",
+          "accuracy": 0.6595,
+          "balanced_accuracy": 0.6708,
+          "macro_f1": 0.6094,
+          "malignant_sensitivity": 0.7059,
+          "malignant_precision": 0.3186,
+          "malignant_f1": 0.439,
+          "malignant_fn": 15,
+          "malignant_fp": 77,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 34
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "raw",
+          "accuracy": 0.6684,
+          "balanced_accuracy": 0.6722,
+          "macro_f1": 0.6186,
+          "malignant_sensitivity": 0.6863,
+          "malignant_precision": 0.3431,
+          "malignant_f1": 0.4575,
+          "malignant_fn": 16,
+          "malignant_fp": 67,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 28
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "raw",
+          "accuracy": 0.6791,
+          "balanced_accuracy": 0.6807,
+          "macro_f1": 0.633,
+          "malignant_sensitivity": 0.6863,
+          "malignant_precision": 0.3804,
+          "malignant_f1": 0.4895,
+          "malignant_fn": 16,
+          "malignant_fp": 57,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 24
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "raw",
+          "accuracy": 0.6827,
+          "balanced_accuracy": 0.6732,
+          "macro_f1": 0.636,
+          "malignant_sensitivity": 0.6471,
+          "malignant_precision": 0.4024,
+          "malignant_f1": 0.4962,
+          "malignant_fn": 18,
+          "malignant_fp": 49,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 19
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "raw",
+          "accuracy": 0.6881,
+          "balanced_accuracy": 0.6668,
+          "macro_f1": 0.6398,
+          "malignant_sensitivity": 0.6078,
+          "malignant_precision": 0.4247,
+          "malignant_f1": 0.5,
+          "malignant_fn": 20,
+          "malignant_fp": 42,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 16
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "raw",
+          "accuracy": 0.6934,
+          "balanced_accuracy": 0.661,
+          "macro_f1": 0.645,
+          "malignant_sensitivity": 0.5686,
+          "malignant_precision": 0.4603,
+          "malignant_f1": 0.5088,
+          "malignant_fn": 22,
+          "malignant_fp": 34,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 14
+        }
+      ]
+    },
+    {
+      "model_id": "F1_img_only",
+      "group": "Phase2_Candidate",
+      "checkpoint_dir": "outputs\\phase2\\checkpoints\\F1_img_only",
+      "fitted_temperature": 1.440053,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": true,
+        "ece_improved": true,
+        "selected_probability_source": "temperature_scaled"
+      },
+      "raw_argmax": {
+        "accuracy": 0.7041,
+        "balanced_accuracy": 0.6684,
+        "macro_f1": 0.6497,
+        "auroc_macro_ovr": 0.8311,
+        "pr_auc_macro": 0.6749,
+        "malignant_sensitivity": 0.5882,
+        "malignant_precision": 0.4478,
+        "malignant_f1": 0.5085,
+        "malignant_fn": 21,
+        "malignant_fp": 37,
+        "malignant_to_normal": 6,
+        "normal_to_malignant": 15,
+        "brier_score": 0.4295,
+        "log_loss": 0.8046,
+        "ece": 0.0835,
+        "confusion_matrix": [
+          [
+            219,
+            47,
+            15
+          ],
+          [
+            61,
+            146,
+            22
+          ],
+          [
+            6,
+            15,
+            30
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.7041,
+        "balanced_accuracy": 0.6684,
+        "macro_f1": 0.6497,
+        "auroc_macro_ovr": 0.8309,
+        "pr_auc_macro": 0.6739,
+        "malignant_sensitivity": 0.5882,
+        "malignant_precision": 0.4478,
+        "malignant_f1": 0.5085,
+        "malignant_fn": 21,
+        "malignant_fp": 37,
+        "malignant_to_normal": 6,
+        "normal_to_malignant": 15,
+        "brier_score": 0.4284,
+        "log_loss": 0.7712,
+        "ece": 0.0544,
+        "confusion_matrix": [
+          [
+            219,
+            47,
+            15
+          ],
+          [
+            61,
+            146,
+            22
+          ],
+          [
+            6,
+            15,
+            30
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.5312,
+          "balanced_accuracy": 0.6174,
+          "macro_f1": 0.4982,
+          "malignant_sensitivity": 0.8824,
+          "malignant_precision": 0.1883,
+          "malignant_f1": 0.3103,
+          "malignant_fn": 6,
+          "malignant_fp": 194,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 88
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6114,
+          "balanced_accuracy": 0.6502,
+          "macro_f1": 0.5603,
+          "malignant_sensitivity": 0.7843,
+          "malignant_precision": 0.2381,
+          "malignant_f1": 0.3653,
+          "malignant_fn": 11,
+          "malignant_fp": 128,
+          "malignant_to_normal": 3,
+          "normal_to_malignant": 52
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6542,
+          "balanced_accuracy": 0.6728,
+          "macro_f1": 0.6009,
+          "malignant_sensitivity": 0.7451,
+          "malignant_precision": 0.2969,
+          "malignant_f1": 0.4246,
+          "malignant_fn": 13,
+          "malignant_fp": 90,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 40
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6756,
+          "balanced_accuracy": 0.6785,
+          "macro_f1": 0.6239,
+          "malignant_sensitivity": 0.7059,
+          "malignant_precision": 0.3529,
+          "malignant_f1": 0.4706,
+          "malignant_fn": 15,
+          "malignant_fp": 66,
+          "malignant_to_normal": 5,
+          "normal_to_malignant": 30
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6791,
+          "balanced_accuracy": 0.6649,
+          "macro_f1": 0.6234,
+          "malignant_sensitivity": 0.6471,
+          "malignant_precision": 0.3667,
+          "malignant_f1": 0.4681,
+          "malignant_fn": 18,
+          "malignant_fp": 57,
+          "malignant_to_normal": 5,
+          "normal_to_malignant": 24
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6863,
+          "balanced_accuracy": 0.6651,
+          "macro_f1": 0.6309,
+          "malignant_sensitivity": 0.6275,
+          "malignant_precision": 0.3902,
+          "malignant_f1": 0.4812,
+          "malignant_fn": 19,
+          "malignant_fp": 50,
+          "malignant_to_normal": 5,
+          "normal_to_malignant": 20
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7005,
+          "balanced_accuracy": 0.6655,
+          "macro_f1": 0.6468,
+          "malignant_sensitivity": 0.5882,
+          "malignant_precision": 0.4478,
+          "malignant_f1": 0.5085,
+          "malignant_fn": 21,
+          "malignant_fp": 37,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 15
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7112,
+          "balanced_accuracy": 0.6635,
+          "macro_f1": 0.6567,
+          "malignant_sensitivity": 0.549,
+          "malignant_precision": 0.4912,
+          "malignant_f1": 0.5185,
+          "malignant_fn": 23,
+          "malignant_fp": 29,
+          "malignant_to_normal": 7,
+          "normal_to_malignant": 13
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.7094,
+          "balanced_accuracy": 0.6415,
+          "macro_f1": 0.6441,
+          "malignant_sensitivity": 0.4706,
+          "malignant_precision": 0.4898,
+          "malignant_f1": 0.48,
+          "malignant_fn": 27,
+          "malignant_fp": 25,
+          "malignant_to_normal": 8,
+          "normal_to_malignant": 12
+        }
+      ]
+    },
+    {
+      "model_id": "F2_img_age",
+      "group": "Phase2_Candidate",
+      "checkpoint_dir": "outputs\\phase2\\checkpoints\\F2_img_age",
+      "fitted_temperature": 1.083777,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": false,
+        "ece_improved": false,
+        "selected_probability_source": "raw"
+      },
+      "raw_argmax": {
+        "accuracy": 0.6934,
+        "balanced_accuracy": 0.7016,
+        "macro_f1": 0.6415,
+        "auroc_macro_ovr": 0.8467,
+        "pr_auc_macro": 0.6863,
+        "malignant_sensitivity": 0.7451,
+        "malignant_precision": 0.3619,
+        "malignant_f1": 0.4872,
+        "malignant_fn": 13,
+        "malignant_fp": 67,
+        "malignant_to_normal": 3,
+        "normal_to_malignant": 30,
+        "brier_score": 0.4322,
+        "log_loss": 0.7784,
+        "ece": 0.0637,
+        "confusion_matrix": [
+          [
+            214,
+            37,
+            30
+          ],
+          [
+            55,
+            137,
+            37
+          ],
+          [
+            3,
+            10,
+            38
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.6934,
+        "balanced_accuracy": 0.7016,
+        "macro_f1": 0.6415,
+        "auroc_macro_ovr": 0.8463,
+        "pr_auc_macro": 0.6855,
+        "malignant_sensitivity": 0.7451,
+        "malignant_precision": 0.3619,
+        "malignant_f1": 0.4872,
+        "malignant_fn": 13,
+        "malignant_fp": 67,
+        "malignant_to_normal": 3,
+        "normal_to_malignant": 30,
+        "brier_score": 0.4346,
+        "log_loss": 0.7771,
+        "ece": 0.0749,
+        "confusion_matrix": [
+          [
+            214,
+            37,
+            30
+          ],
+          [
+            55,
+            137,
+            37
+          ],
+          [
+            3,
+            10,
+            38
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "raw",
+          "accuracy": 0.5169,
+          "balanced_accuracy": 0.6298,
+          "macro_f1": 0.4836,
+          "malignant_sensitivity": 0.9804,
+          "malignant_precision": 0.1866,
+          "malignant_f1": 0.3135,
+          "malignant_fn": 1,
+          "malignant_fp": 218,
+          "malignant_to_normal": 0,
+          "normal_to_malignant": 87
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "raw",
+          "accuracy": 0.5829,
+          "balanced_accuracy": 0.663,
+          "macro_f1": 0.5383,
+          "malignant_sensitivity": 0.9216,
+          "malignant_precision": 0.2196,
+          "malignant_f1": 0.3547,
+          "malignant_fn": 4,
+          "malignant_fp": 167,
+          "malignant_to_normal": 0,
+          "normal_to_malignant": 64
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "raw",
+          "accuracy": 0.6346,
+          "balanced_accuracy": 0.6919,
+          "macro_f1": 0.5849,
+          "malignant_sensitivity": 0.8824,
+          "malignant_precision": 0.2679,
+          "malignant_f1": 0.411,
+          "malignant_fn": 6,
+          "malignant_fp": 123,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 47
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "raw",
+          "accuracy": 0.6684,
+          "balanced_accuracy": 0.7123,
+          "macro_f1": 0.6193,
+          "malignant_sensitivity": 0.8627,
+          "malignant_precision": 0.3212,
+          "malignant_f1": 0.4681,
+          "malignant_fn": 7,
+          "malignant_fp": 93,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 34
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "raw",
+          "accuracy": 0.6756,
+          "balanced_accuracy": 0.7128,
+          "macro_f1": 0.6262,
+          "malignant_sensitivity": 0.8431,
+          "malignant_precision": 0.3308,
+          "malignant_f1": 0.4751,
+          "malignant_fn": 8,
+          "malignant_fp": 87,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 33
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "raw",
+          "accuracy": 0.6881,
+          "balanced_accuracy": 0.7229,
+          "macro_f1": 0.6415,
+          "malignant_sensitivity": 0.8431,
+          "malignant_precision": 0.3554,
+          "malignant_f1": 0.5,
+          "malignant_fn": 8,
+          "malignant_fp": 78,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 33
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "raw",
+          "accuracy": 0.6988,
+          "balanced_accuracy": 0.7207,
+          "macro_f1": 0.6513,
+          "malignant_sensitivity": 0.8039,
+          "malignant_precision": 0.3761,
+          "malignant_f1": 0.5125,
+          "malignant_fn": 10,
+          "malignant_fp": 68,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 29
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "raw",
+          "accuracy": 0.7041,
+          "balanced_accuracy": 0.7039,
+          "macro_f1": 0.6531,
+          "malignant_sensitivity": 0.7255,
+          "malignant_precision": 0.3936,
+          "malignant_f1": 0.5103,
+          "malignant_fn": 14,
+          "malignant_fp": 57,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 24
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "raw",
+          "accuracy": 0.713,
+          "balanced_accuracy": 0.6906,
+          "macro_f1": 0.6616,
+          "malignant_sensitivity": 0.6471,
+          "malignant_precision": 0.44,
+          "malignant_f1": 0.5238,
+          "malignant_fn": 18,
+          "malignant_fp": 42,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 19
+        }
+      ]
+    },
+    {
+      "model_id": "F3_img_demographics",
+      "group": "Phase2_Candidate",
+      "checkpoint_dir": "outputs\\phase2\\checkpoints\\F3_img_demographics",
+      "fitted_temperature": 1.026887,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": false,
+        "ece_improved": false,
+        "selected_probability_source": "raw"
+      },
+      "raw_argmax": {
+        "accuracy": 0.6934,
+        "balanced_accuracy": 0.7014,
+        "macro_f1": 0.6418,
+        "auroc_macro_ovr": 0.8394,
+        "pr_auc_macro": 0.695,
+        "malignant_sensitivity": 0.7451,
+        "malignant_precision": 0.3654,
+        "malignant_f1": 0.4903,
+        "malignant_fn": 13,
+        "malignant_fp": 66,
+        "malignant_to_normal": 4,
+        "normal_to_malignant": 28,
+        "brier_score": 0.4486,
+        "log_loss": 0.7939,
+        "ece": 0.0567,
+        "confusion_matrix": [
+          [
+            215,
+            38,
+            28
+          ],
+          [
+            55,
+            136,
+            38
+          ],
+          [
+            4,
+            9,
+            38
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.6934,
+        "balanced_accuracy": 0.7014,
+        "macro_f1": 0.6418,
+        "auroc_macro_ovr": 0.8393,
+        "pr_auc_macro": 0.6951,
+        "malignant_sensitivity": 0.7451,
+        "malignant_precision": 0.3654,
+        "malignant_f1": 0.4903,
+        "malignant_fn": 13,
+        "malignant_fp": 66,
+        "malignant_to_normal": 4,
+        "normal_to_malignant": 28,
+        "brier_score": 0.4493,
+        "log_loss": 0.7938,
+        "ece": 0.0611,
+        "confusion_matrix": [
+          [
+            215,
+            38,
+            28
+          ],
+          [
+            55,
+            136,
+            38
+          ],
+          [
+            4,
+            9,
+            38
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "raw",
+          "accuracy": 0.4831,
+          "balanced_accuracy": 0.5995,
+          "macro_f1": 0.4529,
+          "malignant_sensitivity": 0.9608,
+          "malignant_precision": 0.1696,
+          "malignant_f1": 0.2882,
+          "malignant_fn": 2,
+          "malignant_fp": 240,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 102
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "raw",
+          "accuracy": 0.5579,
+          "balanced_accuracy": 0.655,
+          "macro_f1": 0.5182,
+          "malignant_sensitivity": 0.9608,
+          "malignant_precision": 0.2094,
+          "malignant_f1": 0.3439,
+          "malignant_fn": 2,
+          "malignant_fp": 185,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 78
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "raw",
+          "accuracy": 0.6025,
+          "balanced_accuracy": 0.6889,
+          "macro_f1": 0.5601,
+          "malignant_sensitivity": 0.9608,
+          "malignant_precision": 0.2475,
+          "malignant_f1": 0.3936,
+          "malignant_fn": 2,
+          "malignant_fp": 149,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 64
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "raw",
+          "accuracy": 0.6364,
+          "balanced_accuracy": 0.684,
+          "macro_f1": 0.5869,
+          "malignant_sensitivity": 0.8431,
+          "malignant_precision": 0.2687,
+          "malignant_f1": 0.4076,
+          "malignant_fn": 8,
+          "malignant_fp": 117,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 53
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "raw",
+          "accuracy": 0.6542,
+          "balanced_accuracy": 0.6913,
+          "macro_f1": 0.6018,
+          "malignant_sensitivity": 0.8235,
+          "malignant_precision": 0.2917,
+          "malignant_f1": 0.4308,
+          "malignant_fn": 9,
+          "malignant_fp": 102,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 41
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "raw",
+          "accuracy": 0.6667,
+          "balanced_accuracy": 0.7009,
+          "macro_f1": 0.6155,
+          "malignant_sensitivity": 0.8235,
+          "malignant_precision": 0.3134,
+          "malignant_f1": 0.4541,
+          "malignant_fn": 9,
+          "malignant_fp": 92,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 38
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "raw",
+          "accuracy": 0.6934,
+          "balanced_accuracy": 0.7059,
+          "macro_f1": 0.6421,
+          "malignant_sensitivity": 0.7647,
+          "malignant_precision": 0.3645,
+          "malignant_f1": 0.4937,
+          "malignant_fn": 12,
+          "malignant_fp": 68,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 27
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "raw",
+          "accuracy": 0.7094,
+          "balanced_accuracy": 0.7187,
+          "macro_f1": 0.6615,
+          "malignant_sensitivity": 0.7647,
+          "malignant_precision": 0.398,
+          "malignant_f1": 0.5235,
+          "malignant_fn": 12,
+          "malignant_fp": 59,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 26
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "raw",
+          "accuracy": 0.7112,
+          "balanced_accuracy": 0.7044,
+          "macro_f1": 0.6631,
+          "malignant_sensitivity": 0.7059,
+          "malignant_precision": 0.4286,
+          "malignant_f1": 0.5333,
+          "malignant_fn": 15,
+          "malignant_fp": 48,
+          "malignant_to_normal": 5,
+          "normal_to_malignant": 18
+        }
+      ]
+    },
+    {
+      "model_id": "F4_img_view",
+      "group": "Phase2_Candidate",
+      "checkpoint_dir": "outputs\\phase2\\checkpoints\\F4_img_view",
+      "fitted_temperature": 1.144729,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": true,
+        "ece_improved": false,
+        "selected_probability_source": "temperature_scaled"
+      },
+      "raw_argmax": {
+        "accuracy": 0.6096,
+        "balanced_accuracy": 0.6442,
+        "macro_f1": 0.5575,
+        "auroc_macro_ovr": 0.81,
+        "pr_auc_macro": 0.6454,
+        "malignant_sensitivity": 0.7843,
+        "malignant_precision": 0.3008,
+        "malignant_f1": 0.4348,
+        "malignant_fn": 11,
+        "malignant_fp": 93,
+        "malignant_to_normal": 8,
+        "normal_to_malignant": 43,
+        "brier_score": 0.5048,
+        "log_loss": 0.8617,
+        "ece": 0.0431,
+        "confusion_matrix": [
+          [
+            211,
+            27,
+            43
+          ],
+          [
+            88,
+            91,
+            50
+          ],
+          [
+            8,
+            3,
+            40
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.6096,
+        "balanced_accuracy": 0.6442,
+        "macro_f1": 0.5575,
+        "auroc_macro_ovr": 0.8093,
+        "pr_auc_macro": 0.6444,
+        "malignant_sensitivity": 0.7843,
+        "malignant_precision": 0.3008,
+        "malignant_f1": 0.4348,
+        "malignant_fn": 11,
+        "malignant_fp": 93,
+        "malignant_to_normal": 8,
+        "normal_to_malignant": 43,
+        "brier_score": 0.5035,
+        "log_loss": 0.8584,
+        "ece": 0.0438,
+        "confusion_matrix": [
+          [
+            211,
+            27,
+            43
+          ],
+          [
+            88,
+            91,
+            50
+          ],
+          [
+            8,
+            3,
+            40
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.3868,
+          "balanced_accuracy": 0.5389,
+          "macro_f1": 0.3614,
+          "malignant_sensitivity": 1.0,
+          "malignant_precision": 0.1478,
+          "malignant_f1": 0.2576,
+          "malignant_fn": 0,
+          "malignant_fp": 294,
+          "malignant_to_normal": 0,
+          "normal_to_malignant": 134
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.4581,
+          "balanced_accuracy": 0.585,
+          "macro_f1": 0.4224,
+          "malignant_sensitivity": 0.9804,
+          "malignant_precision": 0.1754,
+          "malignant_f1": 0.2976,
+          "malignant_fn": 1,
+          "malignant_fp": 235,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 105
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.5098,
+          "balanced_accuracy": 0.6066,
+          "macro_f1": 0.4644,
+          "malignant_sensitivity": 0.9216,
+          "malignant_precision": 0.2026,
+          "malignant_f1": 0.3322,
+          "malignant_fn": 4,
+          "malignant_fp": 185,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 82
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.549,
+          "balanced_accuracy": 0.6252,
+          "macro_f1": 0.5002,
+          "malignant_sensitivity": 0.8824,
+          "malignant_precision": 0.2332,
+          "malignant_f1": 0.3689,
+          "malignant_fn": 6,
+          "malignant_fp": 148,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 67
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.574,
+          "balanced_accuracy": 0.6376,
+          "macro_f1": 0.521,
+          "malignant_sensitivity": 0.8627,
+          "malignant_precision": 0.2558,
+          "malignant_f1": 0.3946,
+          "malignant_fn": 7,
+          "malignant_fp": 128,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 55
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.5793,
+          "balanced_accuracy": 0.6363,
+          "macro_f1": 0.5255,
+          "malignant_sensitivity": 0.8431,
+          "malignant_precision": 0.2606,
+          "malignant_f1": 0.3981,
+          "malignant_fn": 8,
+          "malignant_fp": 122,
+          "malignant_to_normal": 7,
+          "normal_to_malignant": 53
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.5989,
+          "balanced_accuracy": 0.6408,
+          "macro_f1": 0.5468,
+          "malignant_sensitivity": 0.8039,
+          "malignant_precision": 0.295,
+          "malignant_f1": 0.4316,
+          "malignant_fn": 10,
+          "malignant_fp": 98,
+          "malignant_to_normal": 8,
+          "normal_to_malignant": 45
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6275,
+          "balanced_accuracy": 0.636,
+          "macro_f1": 0.574,
+          "malignant_sensitivity": 0.7059,
+          "malignant_precision": 0.3462,
+          "malignant_f1": 0.4645,
+          "malignant_fn": 15,
+          "malignant_fp": 68,
+          "malignant_to_normal": 10,
+          "normal_to_malignant": 28
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6292,
+          "balanced_accuracy": 0.6064,
+          "macro_f1": 0.5688,
+          "malignant_sensitivity": 0.5882,
+          "malignant_precision": 0.3529,
+          "malignant_f1": 0.4412,
+          "malignant_fn": 21,
+          "malignant_fp": 55,
+          "malignant_to_normal": 12,
+          "normal_to_malignant": 22
+        }
+      ]
+    },
+    {
+      "model_id": "F5_img_region",
+      "group": "Phase2_Candidate",
+      "checkpoint_dir": "outputs\\phase2\\checkpoints\\F5_img_region",
+      "fitted_temperature": 1.108356,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": true,
+        "ece_improved": true,
+        "selected_probability_source": "temperature_scaled"
+      },
+      "raw_argmax": {
+        "accuracy": 0.6168,
+        "balanced_accuracy": 0.6452,
+        "macro_f1": 0.5672,
+        "auroc_macro_ovr": 0.8131,
+        "pr_auc_macro": 0.6531,
+        "malignant_sensitivity": 0.7647,
+        "malignant_precision": 0.3171,
+        "malignant_f1": 0.4483,
+        "malignant_fn": 12,
+        "malignant_fp": 84,
+        "malignant_to_normal": 9,
+        "normal_to_malignant": 40,
+        "brier_score": 0.4951,
+        "log_loss": 0.8482,
+        "ece": 0.052,
+        "confusion_matrix": [
+          [
+            210,
+            31,
+            40
+          ],
+          [
+            88,
+            97,
+            44
+          ],
+          [
+            9,
+            3,
+            39
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.6168,
+        "balanced_accuracy": 0.6452,
+        "macro_f1": 0.5672,
+        "auroc_macro_ovr": 0.8128,
+        "pr_auc_macro": 0.653,
+        "malignant_sensitivity": 0.7647,
+        "malignant_precision": 0.3171,
+        "malignant_f1": 0.4483,
+        "malignant_fn": 12,
+        "malignant_fp": 84,
+        "malignant_to_normal": 9,
+        "normal_to_malignant": 40,
+        "brier_score": 0.4945,
+        "log_loss": 0.846,
+        "ece": 0.0348,
+        "confusion_matrix": [
+          [
+            210,
+            31,
+            40
+          ],
+          [
+            88,
+            97,
+            44
+          ],
+          [
+            9,
+            3,
+            39
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.4064,
+          "balanced_accuracy": 0.5468,
+          "macro_f1": 0.3749,
+          "malignant_sensitivity": 0.9804,
+          "malignant_precision": 0.152,
+          "malignant_f1": 0.2632,
+          "malignant_fn": 1,
+          "malignant_fp": 279,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 122
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.4706,
+          "balanced_accuracy": 0.5944,
+          "macro_f1": 0.4348,
+          "malignant_sensitivity": 0.9804,
+          "malignant_precision": 0.1799,
+          "malignant_f1": 0.304,
+          "malignant_fn": 1,
+          "malignant_fp": 228,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 102
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.5276,
+          "balanced_accuracy": 0.6145,
+          "macro_f1": 0.48,
+          "malignant_sensitivity": 0.902,
+          "malignant_precision": 0.21,
+          "malignant_f1": 0.3407,
+          "malignant_fn": 5,
+          "malignant_fp": 173,
+          "malignant_to_normal": 5,
+          "normal_to_malignant": 75
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.5579,
+          "balanced_accuracy": 0.6263,
+          "macro_f1": 0.5068,
+          "malignant_sensitivity": 0.8627,
+          "malignant_precision": 0.2353,
+          "malignant_f1": 0.3697,
+          "malignant_fn": 7,
+          "malignant_fp": 143,
+          "malignant_to_normal": 7,
+          "normal_to_malignant": 63
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.5758,
+          "balanced_accuracy": 0.6297,
+          "macro_f1": 0.5241,
+          "malignant_sensitivity": 0.8235,
+          "malignant_precision": 0.253,
+          "malignant_f1": 0.3871,
+          "malignant_fn": 9,
+          "malignant_fp": 124,
+          "malignant_to_normal": 8,
+          "normal_to_malignant": 57
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.5865,
+          "balanced_accuracy": 0.6322,
+          "macro_f1": 0.5337,
+          "malignant_sensitivity": 0.8039,
+          "malignant_precision": 0.2662,
+          "malignant_f1": 0.4,
+          "malignant_fn": 10,
+          "malignant_fp": 113,
+          "malignant_to_normal": 8,
+          "normal_to_malignant": 52
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6078,
+          "balanced_accuracy": 0.6323,
+          "macro_f1": 0.5536,
+          "malignant_sensitivity": 0.7451,
+          "malignant_precision": 0.3016,
+          "malignant_f1": 0.4294,
+          "malignant_fn": 13,
+          "malignant_fp": 88,
+          "malignant_to_normal": 9,
+          "normal_to_malignant": 39
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.631,
+          "balanced_accuracy": 0.6346,
+          "macro_f1": 0.5787,
+          "malignant_sensitivity": 0.6863,
+          "malignant_precision": 0.35,
+          "malignant_f1": 0.4636,
+          "malignant_fn": 16,
+          "malignant_fp": 65,
+          "malignant_to_normal": 10,
+          "normal_to_malignant": 28
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "temperature_scaled",
+          "accuracy": 0.6364,
+          "balanced_accuracy": 0.6182,
+          "macro_f1": 0.5802,
+          "malignant_sensitivity": 0.6078,
+          "malignant_precision": 0.3647,
+          "malignant_f1": 0.4559,
+          "malignant_fn": 20,
+          "malignant_fp": 54,
+          "malignant_to_normal": 11,
+          "normal_to_malignant": 23
+        }
+      ]
+    },
+    {
+      "model_id": "F6_img_clinical11d",
+      "group": "Phase2_Candidate",
+      "checkpoint_dir": "outputs\\phase2\\checkpoints\\F6_img_clinical11d",
+      "fitted_temperature": 1.149949,
+      "calibration_beneficial": {
+        "nll_improved": true,
+        "brier_improved": false,
+        "ece_improved": false,
+        "selected_probability_source": "raw"
+      },
+      "raw_argmax": {
+        "accuracy": 0.6898,
+        "balanced_accuracy": 0.6795,
+        "macro_f1": 0.636,
+        "auroc_macro_ovr": 0.8432,
+        "pr_auc_macro": 0.6907,
+        "malignant_sensitivity": 0.6667,
+        "malignant_precision": 0.3736,
+        "malignant_f1": 0.4789,
+        "malignant_fn": 17,
+        "malignant_fp": 57,
+        "malignant_to_normal": 6,
+        "normal_to_malignant": 26,
+        "brier_score": 0.4364,
+        "log_loss": 0.7867,
+        "ece": 0.0538,
+        "confusion_matrix": [
+          [
+            210,
+            45,
+            26
+          ],
+          [
+            55,
+            143,
+            31
+          ],
+          [
+            6,
+            11,
+            34
+          ]
+        ]
+      },
+      "temp_scaled_argmax": {
+        "accuracy": 0.6898,
+        "balanced_accuracy": 0.6795,
+        "macro_f1": 0.636,
+        "auroc_macro_ovr": 0.8426,
+        "pr_auc_macro": 0.6894,
+        "malignant_sensitivity": 0.6667,
+        "malignant_precision": 0.3736,
+        "malignant_f1": 0.4789,
+        "malignant_fn": 17,
+        "malignant_fp": 57,
+        "malignant_to_normal": 6,
+        "normal_to_malignant": 26,
+        "brier_score": 0.439,
+        "log_loss": 0.7826,
+        "ece": 0.0571,
+        "confusion_matrix": [
+          [
+            210,
+            45,
+            26
+          ],
+          [
+            55,
+            143,
+            31
+          ],
+          [
+            6,
+            11,
+            34
+          ]
+        ]
+      },
+      "ovr_threshold_sweep": [
+        {
+          "threshold": 0.15,
+          "probability_source": "raw",
+          "accuracy": 0.5437,
+          "balanced_accuracy": 0.6476,
+          "macro_f1": 0.5136,
+          "malignant_sensitivity": 0.9608,
+          "malignant_precision": 0.1984,
+          "malignant_f1": 0.3289,
+          "malignant_fn": 2,
+          "malignant_fp": 198,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 91
+        },
+        {
+          "threshold": 0.2,
+          "probability_source": "raw",
+          "accuracy": 0.6043,
+          "balanced_accuracy": 0.6915,
+          "macro_f1": 0.564,
+          "malignant_sensitivity": 0.9608,
+          "malignant_precision": 0.25,
+          "malignant_f1": 0.3968,
+          "malignant_fn": 2,
+          "malignant_fp": 147,
+          "malignant_to_normal": 1,
+          "normal_to_malignant": 65
+        },
+        {
+          "threshold": 0.25,
+          "probability_source": "raw",
+          "accuracy": 0.6399,
+          "balanced_accuracy": 0.712,
+          "macro_f1": 0.5957,
+          "malignant_sensitivity": 0.9412,
+          "malignant_precision": 0.2909,
+          "malignant_f1": 0.4444,
+          "malignant_fn": 3,
+          "malignant_fp": 117,
+          "malignant_to_normal": 2,
+          "normal_to_malignant": 47
+        },
+        {
+          "threshold": 0.3,
+          "probability_source": "raw",
+          "accuracy": 0.656,
+          "balanced_accuracy": 0.6984,
+          "macro_f1": 0.6076,
+          "malignant_sensitivity": 0.8431,
+          "malignant_precision": 0.3116,
+          "malignant_f1": 0.455,
+          "malignant_fn": 8,
+          "malignant_fp": 95,
+          "malignant_to_normal": 4,
+          "normal_to_malignant": 36
+        },
+        {
+          "threshold": 0.33,
+          "probability_source": "raw",
+          "accuracy": 0.6595,
+          "balanced_accuracy": 0.6756,
+          "macro_f1": 0.605,
+          "malignant_sensitivity": 0.7451,
+          "malignant_precision": 0.3065,
+          "malignant_f1": 0.4343,
+          "malignant_fn": 13,
+          "malignant_fp": 86,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 34
+        },
+        {
+          "threshold": 0.35,
+          "probability_source": "raw",
+          "accuracy": 0.6756,
+          "balanced_accuracy": 0.6884,
+          "macro_f1": 0.623,
+          "malignant_sensitivity": 0.7451,
+          "malignant_precision": 0.3333,
+          "malignant_f1": 0.4606,
+          "malignant_fn": 13,
+          "malignant_fp": 76,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 32
+        },
+        {
+          "threshold": 0.4,
+          "probability_source": "raw",
+          "accuracy": 0.6916,
+          "balanced_accuracy": 0.7007,
+          "macro_f1": 0.6429,
+          "malignant_sensitivity": 0.7451,
+          "malignant_precision": 0.3762,
+          "malignant_f1": 0.5,
+          "malignant_fn": 13,
+          "malignant_fp": 63,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 26
+        },
+        {
+          "threshold": 0.45,
+          "probability_source": "raw",
+          "accuracy": 0.6934,
+          "balanced_accuracy": 0.6816,
+          "macro_f1": 0.6415,
+          "malignant_sensitivity": 0.6667,
+          "malignant_precision": 0.3953,
+          "malignant_f1": 0.4964,
+          "malignant_fn": 17,
+          "malignant_fp": 52,
+          "malignant_to_normal": 6,
+          "normal_to_malignant": 21
+        },
+        {
+          "threshold": 0.5,
+          "probability_source": "raw",
+          "accuracy": 0.7023,
+          "balanced_accuracy": 0.6838,
+          "macro_f1": 0.6526,
+          "malignant_sensitivity": 0.6471,
+          "malignant_precision": 0.4286,
+          "malignant_f1": 0.5156,
+          "malignant_fn": 18,
+          "malignant_fp": 44,
+          "malignant_to_normal": 7,
+          "normal_to_malignant": 19
+        }
+      ]
+    }
+  ],
+  "ensemble_candidate": {
+    "model_id": "Phase2_LossEnsemble_160",
+    "members": [
+      "B4a_ce_160",
+      "B4b_wce_sqrt_160",
+      "B4c_wce_eff_160"
+    ],
+    "member_temperatures": {
+      "B4a_ce_160": 1.063858,
+      "B4b_wce_sqrt_160": 1.066801,
+      "B4c_wce_eff_160": 1.099962
+    },
+    "post_ensemble_temperature": 0.952537,
+    "raw_argmax": {
+      "accuracy": 0.6988,
+      "balanced_accuracy": 0.6643,
+      "macro_f1": 0.637,
+      "auroc_macro_ovr": 0.8438,
+      "pr_auc_macro": 0.6949,
+      "malignant_sensitivity": 0.5882,
+      "malignant_precision": 0.3896,
+      "malignant_f1": 0.4688,
+      "malignant_fn": 21,
+      "malignant_fp": 47,
+      "malignant_to_normal": 4,
+      "normal_to_malignant": 20,
+      "brier_score": 0.4149,
+      "log_loss": 0.7213,
+      "ece": 0.0495,
+      "confusion_matrix": [
+        [
+          218,
+          43,
+          20
+        ],
+        [
+          58,
+          144,
+          27
+        ],
+        [
+          4,
+          17,
+          30
+        ]
+      ]
+    },
+    "temp_scaled_argmax": {
+      "accuracy": 0.6988,
+      "balanced_accuracy": 0.6643,
+      "macro_f1": 0.637,
+      "auroc_macro_ovr": 0.844,
+      "pr_auc_macro": 0.6943,
+      "malignant_sensitivity": 0.5882,
+      "malignant_precision": 0.3896,
+      "malignant_f1": 0.4688,
+      "malignant_fn": 21,
+      "malignant_fp": 47,
+      "malignant_to_normal": 4,
+      "normal_to_malignant": 20,
+      "brier_score": 0.4145,
+      "log_loss": 0.7208,
+      "ece": 0.052,
+      "confusion_matrix": [
+        [
+          218,
+          43,
+          20
+        ],
+        [
+          58,
+          144,
+          27
+        ],
+        [
+          4,
+          17,
+          30
+        ]
+      ]
+    },
+    "ovr_threshold_sweep": [
+      {
+        "threshold": 0.15,
+        "accuracy": 0.6043,
+        "balanced_accuracy": 0.6802,
+        "macro_f1": 0.5601,
+        "malignant_sensitivity": 0.9216,
+        "malignant_precision": 0.2374,
+        "malignant_f1": 0.3775,
+        "malignant_fn": 4,
+        "malignant_fp": 151,
+        "malignant_to_normal": 1,
+        "normal_to_malignant": 63
+      },
+      {
+        "threshold": 0.2,
+        "accuracy": 0.6542,
+        "balanced_accuracy": 0.702,
+        "macro_f1": 0.6047,
+        "malignant_sensitivity": 0.8627,
+        "malignant_precision": 0.2953,
+        "malignant_f1": 0.44,
+        "malignant_fn": 7,
+        "malignant_fp": 105,
+        "malignant_to_normal": 1,
+        "normal_to_malignant": 44
+      },
+      {
+        "threshold": 0.25,
+        "accuracy": 0.672,
+        "balanced_accuracy": 0.6903,
+        "macro_f1": 0.6184,
+        "malignant_sensitivity": 0.7647,
+        "malignant_precision": 0.3171,
+        "malignant_f1": 0.4483,
+        "malignant_fn": 12,
+        "malignant_fp": 84,
+        "malignant_to_normal": 2,
+        "normal_to_malignant": 40
+      },
+      {
+        "threshold": 0.3,
+        "accuracy": 0.6845,
+        "balanced_accuracy": 0.6944,
+        "macro_f1": 0.632,
+        "malignant_sensitivity": 0.7451,
+        "malignant_precision": 0.3519,
+        "malignant_f1": 0.478,
+        "malignant_fn": 13,
+        "malignant_fp": 70,
+        "malignant_to_normal": 2,
+        "normal_to_malignant": 30
+      },
+      {
+        "threshold": 0.33,
+        "accuracy": 0.6916,
+        "balanced_accuracy": 0.6895,
+        "macro_f1": 0.6382,
+        "malignant_sensitivity": 0.7059,
+        "malignant_precision": 0.3711,
+        "malignant_f1": 0.4865,
+        "malignant_fn": 15,
+        "malignant_fp": 61,
+        "malignant_to_normal": 3,
+        "normal_to_malignant": 26
+      },
+      {
+        "threshold": 0.35,
+        "accuracy": 0.6898,
+        "balanced_accuracy": 0.6779,
+        "macro_f1": 0.6335,
+        "malignant_sensitivity": 0.6667,
+        "malignant_precision": 0.3696,
+        "malignant_f1": 0.4755,
+        "malignant_fn": 17,
+        "malignant_fp": 58,
+        "malignant_to_normal": 3,
+        "normal_to_malignant": 24
+      },
+      {
+        "threshold": 0.4,
+        "accuracy": 0.6988,
+        "balanced_accuracy": 0.664,
+        "macro_f1": 0.6375,
+        "malignant_sensitivity": 0.5882,
+        "malignant_precision": 0.3947,
+        "malignant_f1": 0.4724,
+        "malignant_fn": 21,
+        "malignant_fp": 46,
+        "malignant_to_normal": 4,
+        "normal_to_malignant": 20
+      },
+      {
+        "threshold": 0.45,
+        "accuracy": 0.7059,
+        "balanced_accuracy": 0.6586,
+        "macro_f1": 0.6434,
+        "malignant_sensitivity": 0.549,
+        "malignant_precision": 0.4308,
+        "malignant_f1": 0.4828,
+        "malignant_fn": 23,
+        "malignant_fp": 37,
+        "malignant_to_normal": 4,
+        "normal_to_malignant": 13
+      },
+      {
+        "threshold": 0.5,
+        "accuracy": 0.7059,
+        "balanced_accuracy": 0.6434,
+        "macro_f1": 0.6383,
+        "malignant_sensitivity": 0.4902,
+        "malignant_precision": 0.4464,
+        "malignant_f1": 0.4673,
+        "malignant_fn": 26,
+        "malignant_fp": 31,
+        "malignant_to_normal": 5,
+        "normal_to_malignant": 11
+      }
+    ]
+  },
+  "recommended_operating_points_val": {
+    "balanced_primary_ovr": {
+      "model_id": "F3_img_demographics",
+      "threshold": 0.5,
+      "probability_source": "raw",
+      "accuracy": 0.7112,
+      "balanced_accuracy": 0.7044,
+      "macro_f1": 0.6631,
+      "malignant_sensitivity": 0.7059,
+      "malignant_precision": 0.4286,
+      "malignant_f1": 0.5333,
+      "malignant_fn": 15,
+      "malignant_fp": 48,
+      "malignant_to_normal": 5,
+      "normal_to_malignant": 18
+    },
+    "experimental_review_mode_ovr": {
+      "policy_label": "EXPERIMENTAL_REVIEW_ORIENTED_MODE",
+      "model_id": "F2_img_age",
+      "threshold": 0.4,
+      "probability_source": "raw",
+      "accuracy": 0.6988,
+      "balanced_accuracy": 0.7207,
+      "macro_f1": 0.6513,
+      "malignant_sensitivity": 0.8039,
+      "malignant_precision": 0.3761,
+      "malignant_f1": 0.5125,
+      "malignant_fn": 10,
+      "malignant_fp": 68,
+      "malignant_to_normal": 2,
+      "normal_to_malignant": 29
+    },
+    "experimental_review_with_normal_guard": {
+      "policy_label": "EXPERIMENTAL_REVIEW_ORIENTED_MODE_NOT_DIAGNOSIS",
+      "model_id": "F2_img_age",
+      "probability_source": "raw",
+      "t_mal_review": 0.4,
+      "t_norm_guard": 0.5,
+      "metrics": {
+        "accuracy": 0.6952,
+        "balanced_accuracy": 0.721,
+        "macro_f1": 0.6491,
+        "auroc_macro_ovr": 0.8467,
+        "pr_auc_macro": 0.6863,
+        "malignant_sensitivity": 0.8039,
+        "malignant_precision": 0.3628,
+        "malignant_f1": 0.5,
+        "malignant_fn": 10,
+        "malignant_fp": 72,
+        "malignant_to_normal": 1,
+        "normal_to_malignant": 31,
+        "brier_score": 0.4322,
+        "log_loss": 0.7784,
+        "ece": 0.0637,
+        "confusion_matrix": [
+          [
+            204,
+            46,
+            31
+          ],
+          [
+            43,
+            145,
+            41
+          ],
+          [
+            1,
+            9,
+            41
+          ]
+        ]
+      }
+    }
+  },
+  "figure_path": "outputs\\phase2\\figures\\phase_c_operating_points.png"
+}

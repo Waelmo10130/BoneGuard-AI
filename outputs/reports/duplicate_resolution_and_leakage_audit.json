@@ -1,0 +1,212 @@
+{
+  "section_1_conflicting_exact_duplicates": {
+    "origin_conclusion": "Confirmed raw dataset discrepancy in data/raw/dataset.xlsx and data/raw/images/ (NOT internal mapping code). Both pairs have byte-identical JPEG payloads yet carry contradictory Tumor/Normal flags, ages, and LabelMe JSON annotations in data/raw/.",
+    "conflicting_pairs": [
+      {
+        "image_a": "IMG000591.jpeg",
+        "image_b": "IMG003456.jpeg",
+        "pre_quarantine_group_id": "GRP0318",
+        "pre_quarantine_split": "train",
+        "samples": {
+          "IMG000591.jpeg": {
+            "byte_size": 236873,
+            "sha256": "9922a655a63d9916199ff7e4c2abf2362881598f196ed07621b5168f59bc3f55",
+            "raw_xlsx_demographics": {
+              "center": 1,
+              "age": 80,
+              "gender": "M"
+            },
+            "raw_xlsx_nonzero_flags": {
+              "tibia": 1,
+              "tumor": 1,
+              "benign": 1,
+              "osteochondroma": 1,
+              "lower limb": 1,
+              "frontal": 1
+            },
+            "annotation_exists": true,
+            "annotation_shapes": [
+              {
+                "label": "osteochondroma",
+                "shape_type": "rectangle",
+                "n_points": 2
+              },
+              {
+                "label": "osteochondroma",
+                "shape_type": "polygon",
+                "n_points": 13
+              }
+            ],
+            "post_quarantine_split": "quarantined",
+            "quarantined": true
+          },
+          "IMG003456.jpeg": {
+            "byte_size": 236873,
+            "sha256": "9922a655a63d9916199ff7e4c2abf2362881598f196ed07621b5168f59bc3f55",
+            "raw_xlsx_demographics": {
+              "center": 1,
+              "age": 84,
+              "gender": "M"
+            },
+            "raw_xlsx_nonzero_flags": {
+              "lower limb": 1,
+              "oblique": 1
+            },
+            "annotation_exists": false,
+            "annotation_shapes": [],
+            "post_quarantine_split": "quarantined",
+            "quarantined": true
+          }
+        }
+      },
+      {
+        "image_a": "IMG000707.jpeg",
+        "image_b": "IMG003346.jpeg",
+        "pre_quarantine_group_id": "GRP0385",
+        "pre_quarantine_split": "test",
+        "samples": {
+          "IMG000707.jpeg": {
+            "byte_size": 179794,
+            "sha256": "2a821efbeb008dad957bef906147eb31c8cdbad2c5aa09eba722de14e1820d22",
+            "raw_xlsx_demographics": {
+              "center": 1,
+              "age": 66,
+              "gender": "F"
+            },
+            "raw_xlsx_nonzero_flags": {
+              "ulna": 1,
+              "tumor": 1,
+              "benign": 1,
+              "osteochondroma": 1,
+              "upper limb": 1,
+              "lateral": 1
+            },
+            "annotation_exists": true,
+            "annotation_shapes": [
+              {
+                "label": "osteochondroma",
+                "shape_type": "rectangle",
+                "n_points": 2
+              },
+              {
+                "label": "osteochondroma",
+                "shape_type": "polygon",
+                "n_points": 18
+              }
+            ],
+            "post_quarantine_split": "quarantined",
+            "quarantined": true
+          },
+          "IMG003346.jpeg": {
+            "byte_size": 179794,
+            "sha256": "2a821efbeb008dad957bef906147eb31c8cdbad2c5aa09eba722de14e1820d22",
+            "raw_xlsx_demographics": {
+              "center": 1,
+              "age": 50,
+              "gender": "F"
+            },
+            "raw_xlsx_nonzero_flags": {
+              "upper limb": 1,
+              "lateral": 1
+            },
+            "annotation_exists": false,
+            "annotation_shapes": [],
+            "post_quarantine_split": "quarantined",
+            "quarantined": true
+          }
+        }
+      }
+    ],
+    "near_phash_subtype_difference_note": {
+      "pair": [
+        "IMG000766.jpeg",
+        "IMG000995.jpeg"
+      ],
+      "match_type": "near_dhash",
+      "hamming_distance": 4,
+      "labels": [
+        "Benign / osteochondroma",
+        "Benign / multiple osteochondromas"
+      ],
+      "action": "Kept together in same split group (not exact byte duplicates; both Benign)."
+    },
+    "quarantine_policy": {
+      "raw_files_modified": false,
+      "relabeling_performed": false,
+      "quarantined_count": 4,
+      "quarantined_image_ids": [
+        "IMG000591.jpeg",
+        "IMG000707.jpeg",
+        "IMG003346.jpeg",
+        "IMG003456.jpeg"
+      ],
+      "quarantined_samples_csv": "data/splits/quarantined_samples.csv",
+      "active_splits_total": 3742,
+      "updated_split_counts": {
+        "train": 2620,
+        "val": 561,
+        "test": 561
+      },
+      "downstream_detection_cache_stale_files": {
+        "IMG000591.jpeg": [
+          "labels\\train\\IMG000591.txt",
+          "images\\train\\IMG000591.jpeg"
+        ],
+        "IMG000707.jpeg": [
+          "labels\\test\\IMG000707.txt",
+          "images\\test\\IMG000707.jpeg"
+        ],
+        "IMG003346.jpeg": [
+          "labels\\test\\IMG003346.txt",
+          "images\\test\\IMG003346.jpeg"
+        ],
+        "IMG003456.jpeg": [
+          "labels\\train\\IMG003456.txt",
+          "images\\train\\IMG003456.jpeg"
+        ]
+      },
+      "downstream_action_required": "Re-run python -m src.detection.prepare_data so data/processed/detection/ excludes the 4 quarantined samples and matches updated data/splits/."
+    }
+  },
+  "section_2_grouping_and_patient_leakage_audit": {
+    "group_strategy": "duplicate_and_series",
+    "construction_rules": [
+      "1. Exact byte duplicates (SHA-256 identical).",
+      "2. Perceptual near-duplicates (64-bit 2D DCT pHash Hamming distance <= 4).",
+      "3. Consecutive image_id runs sharing (center, age, gender, target_3class, anatomical_region)."
+    ],
+    "active_images": 3742,
+    "grouping_funnel_active": {
+      "no_merging": 3742,
+      "after_exact_sha256": 3723,
+      "after_sha256_plus_phash": 3709,
+      "after_duplicate_and_series": 1801,
+      "merges_from_duplicates": 33,
+      "merges_from_consecutive_series": 1908
+    },
+    "total_groups_including_quarantined": 1801,
+    "leakage_verification": {
+      "group_overlap_count": 0,
+      "sha256_cross_split_count": 0,
+      "near_dhash_cross_split_count": 0,
+      "verified_zero_leakage": true
+    },
+    "patient_independence_analysis": {
+      "explicit_patient_id_present": false,
+      "non_consecutive_shared_coarse_signatures": 387,
+      "non_consecutive_shared_coarse_cross_split": 236,
+      "non_consecutive_shared_fine_site_signatures": 323,
+      "non_consecutive_shared_fine_site_cross_split": 196,
+      "verified_guarantees": [
+        "Zero exact-SHA-256 duplicate leakage across train/val/test.",
+        "Zero 64-bit DCT pHash (Hamming <= 4) near-duplicate leakage across train/val/test.",
+        "Zero consecutive multi-view study series leakage across train/val/test.",
+        "Zero conflicting-label exact duplicate contamination in train/val/test (4 quarantined)."
+      ],
+      "unverified_limitations": [
+        "Because BTXRD dataset.xlsx omits patient_id and study_date, non-consecutive rows sharing (center, age, gender, target_3class, anatomical_site) cannot be proven to be distinct patients vs repeat visits.",
+        "Global merging on (center, age, gender) alone would collapse 3,746 images into ~295 coarse demographic buckets, breaking center/age stratification."
+      ]
+    }
+  }
+}

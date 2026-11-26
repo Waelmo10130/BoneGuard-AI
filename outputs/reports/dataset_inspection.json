@@ -1,0 +1,157 @@
+{
+  "total_metadata_rows": 3746,
+  "total_images_on_disk": 3746,
+  "total_annotations_on_disk": 1867,
+  "missing_images": [],
+  "orphan_images": [],
+  "invalid_images_count": 0,
+  "invalid_images": [],
+  "class_3_distribution": {
+    "Normal": 1879,
+    "Benign": 1525,
+    "Malignant": 342
+  },
+  "subtype_flag_counts": {
+    "osteochondroma": 754,
+    "multiple osteochondromas": 263,
+    "simple bone cyst": 206,
+    "giant cell tumor": 93,
+    "osteofibroma": 44,
+    "synovial osteochondroma": 51,
+    "other bt": 115,
+    "osteosarcoma": 297,
+    "other mt": 45
+  },
+  "anatomical_region_counts": {
+    "upper limb": 1124,
+    "lower limb": 2406,
+    "pelvis": 216
+  },
+  "anatomical_site_counts": {
+    "hand": 97,
+    "ulna": 62,
+    "radius": 73,
+    "humerus": 235,
+    "foot": 93,
+    "tibia": 630,
+    "fibula": 259,
+    "femur": 592,
+    "hip bone": 69,
+    "ankle-joint": 4,
+    "knee-joint": 37,
+    "hip-joint": 3,
+    "wrist-joint": 0,
+    "elbow-joint": 5,
+    "shoulder-joint": 12
+  },
+  "view_counts": {
+    "frontal": 2181,
+    "lateral": 1269,
+    "oblique": 296
+  },
+  "center_counts": {
+    "1": 2938,
+    "2": 549,
+    "3": 259
+  },
+  "gender_counts": {
+    "M": 2098,
+    "F": 1648
+  },
+  "age_summary": {
+    "min": 1.0,
+    "p05": 7.0,
+    "median": 34.0,
+    "mean": 35.29,
+    "p95": 71.0,
+    "max": 88.0
+  },
+  "image_modes": {
+    "L": 2895,
+    "RGB": 851
+  },
+  "image_channels": {
+    "1": 2895,
+    "3": 851
+  },
+  "exif_orientations": {
+    "None": 3501,
+    "1": 245
+  },
+  "width_summary": {
+    "min": 153.0,
+    "p05": 533.0,
+    "median": 1612.0,
+    "mean": 1629.41,
+    "p95": 2800.0,
+    "max": 3594.0
+  },
+  "height_summary": {
+    "min": 311.0,
+    "p05": 769.0,
+    "median": 2256.0,
+    "mean": 2128.57,
+    "p95": 3408.0,
+    "max": 4881.0
+  },
+  "aspect_ratio_summary": {
+    "min": 0.22,
+    "p05": 0.46,
+    "median": 0.76,
+    "mean": 0.8,
+    "p95": 1.28,
+    "max": 2.86
+  },
+  "annotation_statistics": {
+    "annotated_images": 1867,
+    "unannotated_images": 1879,
+    "shape_type_counts": {
+      "rectangle": 2324,
+      "polygon": 2318
+    },
+    "annotation_label_counts": {
+      "other mt": 92,
+      "osteosarcoma": 596,
+      "synovial osteochondroma": 110,
+      "giant cell tumor": 188,
+      "simple bone cyst": 412,
+      "other bt": 252,
+      "osteochondroma": 1612,
+      "multiple osteochondromas": 1288,
+      "osteofibroma": 92
+    },
+    "rectangles_per_annotated_image": {
+      "min": 1.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "mean": 1.24,
+      "p95": 3.0,
+      "max": 10.0
+    },
+    "polygons_per_annotated_image": {
+      "min": 1.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "mean": 1.24,
+      "p95": 3.0,
+      "max": 9.0
+    },
+    "relative_bbox_area_summary": {
+      "min": 0.0,
+      "p05": 0.0,
+      "median": 0.01,
+      "mean": 0.03,
+      "p95": 0.11,
+      "max": 0.3
+    },
+    "annotation_validation_warnings_count": 0,
+    "annotation_validation_warnings_sample": []
+  },
+  "duplicate_summary": {
+    "dhash_threshold": 4,
+    "exact_sha256_pairs": 21,
+    "near_dhash_pairs": 16,
+    "total_duplicate_or_near_pairs": 37
+  },
+  "patient_id_note": "No patient_id column exists in dataset.xlsx; multi-view consecutive studies share (center, age, gender, target_3class, anatomical_region)."
+}

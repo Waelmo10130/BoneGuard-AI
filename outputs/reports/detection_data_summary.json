@@ -1,0 +1,79 @@
+{
+  "class_mode": "superclass_2",
+  "class_names": {
+    "0": "Benign",
+    "1": "Malignant"
+  },
+  "include_normal_negatives": true,
+  "prefer_rectangles": true,
+  "fallback_to_polygon_bbox": true,
+  "splits": {
+    "train": {
+      "input_rows": 2620,
+      "exported_images": 2620,
+      "tumor_images_with_boxes": 1305,
+      "empty_normal_labels": 1315,
+      "skipped_invalid_images": 0,
+      "skipped_tumor_without_boxes": 0,
+      "skipped_invalid_boxes": 0,
+      "polygon_fallback_images": 0,
+      "total_boxes": 1627,
+      "boxes_per_class": {
+        "Benign": 1386,
+        "Malignant": 241
+      }
+    },
+    "val": {
+      "input_rows": 561,
+      "exported_images": 561,
+      "tumor_images_with_boxes": 280,
+      "empty_normal_labels": 281,
+      "skipped_invalid_images": 0,
+      "skipped_tumor_without_boxes": 0,
+      "skipped_invalid_boxes": 0,
+      "polygon_fallback_images": 0,
+      "total_boxes": 340,
+      "boxes_per_class": {
+        "Benign": 288,
+        "Malignant": 52
+      }
+    },
+    "test": {
+      "input_rows": 561,
+      "exported_images": 561,
+      "tumor_images_with_boxes": 280,
+      "empty_normal_labels": 281,
+      "skipped_invalid_images": 0,
+      "skipped_tumor_without_boxes": 0,
+      "skipped_invalid_boxes": 0,
+      "polygon_fallback_images": 0,
+      "total_boxes": 355,
+      "boxes_per_class": {
+        "Benign": 304,
+        "Malignant": 51
+      }
+    }
+  },
+  "totals": {
+    "exported_images": 3742,
+    "tumor_images_with_boxes": 1865,
+    "empty_normal_labels": 1877,
+    "skipped_invalid_images": 0,
+    "skipped_tumor_without_boxes": 0,
+    "skipped_invalid_boxes": 0,
+    "dimension_mismatch_images": 0,
+    "polygon_fallback_images": 0,
+    "polygon_fallback_boxes": 0,
+    "total_boxes": 2322,
+    "boxes_per_class": {
+      "Benign": 1978,
+      "Malignant": 344
+    }
+  },
+  "copy_methods": {
+    "hardlink": 3742
+  },
+  "warnings_sample": [],
+  "data_yaml": "data\\processed\\detection\\data.yaml",
+  "gt_verification_fig": "outputs\\figures\\detection_gt_verification.png"
+}

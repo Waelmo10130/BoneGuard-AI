@@ -1,0 +1,951 @@
+{
+  "report_version": "1.0.0",
+  "generated_at_utc": "2026-11-26T11:31:03.242330+00:00",
+  "project": "BoneGuard AI",
+  "supported_modality": "xray",
+  "clinical_disclaimer": "Grad-CAM visualizes model sensitivity to image regions and is NOT proof of a medically correct diagnosis or tumor boundary. Clinical decisions must be made by qualified medical professionals.",
+  "metadata": {},
+  "actual_measured_metrics": {
+    "classification": {
+      "status": "measured",
+      "reason": null,
+      "task": "3class",
+      "split": "test",
+      "checkpoint_path": "models\\best_classifier.pth",
+      "backbone": "efficientnet_b0",
+      "model_version": "efficientnet_b0-cpu-E6-calibrated",
+      "image_size": [
+        160,
+        160
+      ],
+      "keep_aspect_ratio": false,
+      "roi_mode": "none",
+      "evaluation_mode_label": "REAL_FULL_IMAGE",
+      "use_metadata_fusion": true,
+      "temperature": 1.0999618768692017,
+      "tta": false,
+      "device": "cpu",
+      "num_samples": 561,
+      "evaluation_time_sec": 55.642,
+      "avg_ms_per_image": 99.184,
+      "num_classes": 3,
+      "class_names": [
+        "Normal",
+        "Benign",
+        "Malignant"
+      ],
+      "accuracy": 0.6702317290552585,
+      "balanced_accuracy": 0.6452682405798366,
+      "macro_precision": 0.6003312598069152,
+      "macro_recall": 0.6452682405798366,
+      "macro_f1": 0.607141470449566,
+      "weighted_precision": 0.6936206384687227,
+      "weighted_recall": 0.6702317290552585,
+      "weighted_f1": 0.6738722364574569,
+      "auroc_macro_ovr": 0.8419859679876659,
+      "auroc_weighted_ovr": 0.830802738809159,
+      "pr_auc_macro": 0.6971572664136244,
+      "brier_score": 0.42643778428414536,
+      "log_loss": 0.739633028771565,
+      "expected_calibration_error": 0.056550361466050074,
+      "confusion_matrix": [
+        [
+          221,
+          37,
+          23
+        ],
+        [
+          70,
+          124,
+          35
+        ],
+        [
+          6,
+          14,
+          31
+        ]
+      ],
+      "per_class": {
+        "Normal": {
+          "class_index": 0,
+          "support": 281,
+          "tp": 221,
+          "fp": 76,
+          "tn": 204,
+          "fn": 60,
+          "true_positives": 221,
+          "false_positives": 76,
+          "true_negatives": 204,
+          "false_negatives": 60,
+          "precision": 0.7441077441077442,
+          "recall": 0.7864768683274022,
+          "sensitivity": 0.7864768683274022,
+          "specificity": 0.7285714285714285,
+          "false_negative_rate": 0.21352313167259787,
+          "f1": 0.7647058823529411,
+          "auroc": 0.8451703101169293,
+          "pr_auc": 0.8280601331814239
+        },
+        "Benign": {
+          "class_index": 1,
+          "support": 229,
+          "tp": 124,
+          "fp": 51,
+          "tn": 281,
+          "fn": 105,
+          "true_positives": 124,
+          "false_positives": 51,
+          "true_negatives": 281,
+          "false_negatives": 105,
+          "precision": 0.7085714285714285,
+          "recall": 0.5414847161572053,
+          "sensitivity": 0.5414847161572053,
+          "specificity": 0.8463855421686747,
+          "false_negative_rate": 0.4585152838427948,
+          "f1": 0.6138613861386139,
+          "auroc": 0.8026253485557953,
+          "pr_auc": 0.765839930629715
+        },
+        "Malignant": {
+          "class_index": 2,
+          "support": 51,
+          "tp": 31,
+          "fp": 58,
+          "tn": 452,
+          "fn": 20,
+          "true_positives": 31,
+          "false_positives": 58,
+          "true_negatives": 452,
+          "false_negatives": 20,
+          "precision": 0.34831460674157305,
+          "recall": 0.6078431372549019,
+          "sensitivity": 0.6078431372549019,
+          "specificity": 0.8862745098039215,
+          "false_negative_rate": 0.39215686274509803,
+          "f1": 0.44285714285714284,
+          "auroc": 0.878162245290273,
+          "pr_auc": 0.4975717354297346
+        }
+      },
+      "malignant_metrics": {
+        "class_name": "Malignant",
+        "class_index": 2,
+        "support": 51,
+        "true_positives": 31,
+        "false_negatives": 20,
+        "false_positives": 58,
+        "true_negatives": 452,
+        "sensitivity": 0.6078431372549019,
+        "specificity": 0.8862745098039215,
+        "false_negative_rate": 0.39215686274509803,
+        "malignant_to_normal_errors": 6,
+        "precision": 0.34831460674157305,
+        "f1": 0.44285714285714284,
+        "auroc": 0.878162245290273,
+        "pr_auc": 0.4975717354297346
+      },
+      "malignant_sensitivity": 0.6078431372549019,
+      "malignant_false_positives": 58,
+      "malignant_false_negatives": 20,
+      "malignant_false_negative_rate": 0.39215686274509803,
+      "malignant_to_normal_errors": 6,
+      "per_class_fp_fn": {
+        "Normal": {
+          "false_positives": 76,
+          "false_negatives": 60
+        },
+        "Benign": {
+          "false_positives": 51,
+          "false_negatives": 105
+        },
+        "Malignant": {
+          "false_positives": 58,
+          "false_negatives": 20
+        }
+      },
+      "threshold_calibration": null,
+      "metrics": {
+        "num_samples": 561,
+        "num_classes": 3,
+        "class_names": [
+          "Normal",
+          "Benign",
+          "Malignant"
+        ],
+        "accuracy": 0.6702317290552585,
+        "balanced_accuracy": 0.6452682405798366,
+        "macro_precision": 0.6003312598069152,
+        "macro_recall": 0.6452682405798366,
+        "macro_f1": 0.607141470449566,
+        "weighted_precision": 0.6936206384687227,
+        "weighted_recall": 0.6702317290552585,
+        "weighted_f1": 0.6738722364574569,
+        "auroc_macro_ovr": 0.8419859679876659,
+        "auroc_weighted_ovr": 0.830802738809159,
+        "pr_auc_macro": 0.6971572664136244,
+        "brier_score": 0.42643778428414536,
+        "log_loss": 0.739633028771565,
+        "expected_calibration_error": 0.056550361466050074,
+        "confusion_matrix": [
+          [
+            221,
+            37,
+            23
+          ],
+          [
+            70,
+            124,
+            35
+          ],
+          [
+            6,
+            14,
+            31
+          ]
+        ],
+        "per_class": {
+          "Normal": {
+            "class_index": 0,
+            "support": 281,
+            "tp": 221,
+            "fp": 76,
+            "tn": 204,
+            "fn": 60,
+            "true_positives": 221,
+            "false_positives": 76,
+            "true_negatives": 204,
+            "false_negatives": 60,
+            "precision": 0.7441077441077442,
+            "recall": 0.7864768683274022,
+            "sensitivity": 0.7864768683274022,
+            "specificity": 0.7285714285714285,
+            "false_negative_rate": 0.21352313167259787,
+            "f1": 0.7647058823529411,
+            "auroc": 0.8451703101169293,
+            "pr_auc": 0.8280601331814239
+          },
+          "Benign": {
+            "class_index": 1,
+            "support": 229,
+            "tp": 124,
+            "fp": 51,
+            "tn": 281,
+            "fn": 105,
+            "true_positives": 124,
+            "false_positives": 51,
+            "true_negatives": 281,
+            "false_negatives": 105,
+            "precision": 0.7085714285714285,
+            "recall": 0.5414847161572053,
+            "sensitivity": 0.5414847161572053,
+            "specificity": 0.8463855421686747,
+            "false_negative_rate": 0.4585152838427948,
+            "f1": 0.6138613861386139,
+            "auroc": 0.8026253485557953,
+            "pr_auc": 0.765839930629715
+          },
+          "Malignant": {
+            "class_index": 2,
+            "support": 51,
+            "tp": 31,
+            "fp": 58,
+            "tn": 452,
+            "fn": 20,
+            "true_positives": 31,
+            "false_positives": 58,
+            "true_negatives": 452,
+            "false_negatives": 20,
+            "precision": 0.34831460674157305,
+            "recall": 0.6078431372549019,
+            "sensitivity": 0.6078431372549019,
+            "specificity": 0.8862745098039215,
+            "false_negative_rate": 0.39215686274509803,
+            "f1": 0.44285714285714284,
+            "auroc": 0.878162245290273,
+            "pr_auc": 0.4975717354297346
+          }
+        },
+        "malignant_metrics": {
+          "class_name": "Malignant",
+          "class_index": 2,
+          "support": 51,
+          "true_positives": 31,
+          "false_negatives": 20,
+          "false_positives": 58,
+          "true_negatives": 452,
+          "sensitivity": 0.6078431372549019,
+          "specificity": 0.8862745098039215,
+          "false_negative_rate": 0.39215686274509803,
+          "malignant_to_normal_errors": 6,
+          "precision": 0.34831460674157305,
+          "f1": 0.44285714285714284,
+          "auroc": 0.878162245290273,
+          "pr_auc": 0.4975717354297346
+        },
+        "malignant_sensitivity": 0.6078431372549019,
+        "malignant_false_positives": 58,
+        "malignant_false_negatives": 20,
+        "malignant_false_negative_rate": 0.39215686274509803,
+        "malignant_to_normal_errors": 6
+      },
+      "logits_stats": {
+        "overall_per_channel": {
+          "Normal": {
+            "mean": -0.045635,
+            "std": 1.091015,
+            "min": -3.174245,
+            "max": 2.18033
+          },
+          "Benign": {
+            "mean": -0.177632,
+            "std": 0.9303,
+            "min": -2.483412,
+            "max": 2.789021
+          },
+          "Malignant": {
+            "mean": -0.825113,
+            "std": 1.134537,
+            "min": -3.503038,
+            "max": 4.103352
+          }
+        },
+        "by_true_class": {
+          "Normal": {
+            "count": 281,
+            "channel_means": {
+              "Normal": 0.577629,
+              "Benign": -0.632856,
+              "Malignant": -1.266116
+            },
+            "channel_stds": {
+              "Normal": 0.754757,
+              "Benign": 0.745423,
+              "Malignant": 0.961166
+            }
+          },
+          "Benign": {
+            "count": 229,
+            "channel_means": {
+              "Normal": -0.568539,
+              "Benign": 0.375175,
+              "Malignant": -0.628511
+            },
+            "channel_stds": {
+              "Normal": 1.01274,
+              "Benign": 0.874904,
+              "Malignant": 0.942224
+            }
+          },
+          "Malignant": {
+            "count": 51,
+            "channel_means": {
+              "Normal": -1.131757,
+              "Benign": -0.15165,
+              "Malignant": 0.721949
+            },
+            "channel_stds": {
+              "Normal": 0.895369,
+              "Benign": 0.711884,
+              "Malignant": 1.201621
+            }
+          }
+        },
+        "collapsed_logits_warning": false
+      },
+      "true_class_distribution": {
+        "Normal": {
+          "count": 281,
+          "proportion": 0.500891
+        },
+        "Benign": {
+          "count": 229,
+          "proportion": 0.4082
+        },
+        "Malignant": {
+          "count": 51,
+          "proportion": 0.090909
+        }
+      },
+      "prediction_distribution": {
+        "Normal": {
+          "count": 297,
+          "proportion": 0.529412
+        },
+        "Benign": {
+          "count": 175,
+          "proportion": 0.311943
+        },
+        "Malignant": {
+          "count": 89,
+          "proportion": 0.158645
+        }
+      },
+      "collapsed_to_single_class": false,
+      "figures": {
+        "confusion_matrix": "outputs\\figures\\test_real\\classification_test_confusion_matrix.png",
+        "confusion_matrix_normalized": "outputs\\figures\\test_real\\classification_test_confusion_matrix_normalized.png",
+        "roc_curves": "outputs\\figures\\test_real\\classification_test_roc_curves.png",
+        "pr_curves": "outputs\\figures\\test_real\\classification_test_pr_curves.png",
+        "sample_predictions_grid": "outputs\\reports\\diagnostics_test_real\\sample_predictions_grid.png",
+        "diagnostics_json": "outputs\\reports\\diagnostics_test_real\\diagnostics.json"
+      },
+      "meta_sample_count": 561
+    },
+    "detection": {
+      "status": "not_measured",
+      "reason": "Not trained locally due to CPU/dependency constraints."
+    },
+    "segmentation": {
+      "status": "measured",
+      "reason": null,
+      "split": "test",
+      "checkpoint_path": "models\\best_segmenter.pth",
+      "image_size": [
+        128,
+        128
+      ],
+      "num_samples": 561,
+      "dice_mean": 0.16228808828401076,
+      "iou_mean": 0.144698995413556,
+      "pixel_precision_mean": 0.16341801562547814,
+      "pixel_recall_mean": 0.21040422321975957,
+      "hd95_mean": 31.58412539299376,
+      "positive_gt_count": 277,
+      "positive_gt_metrics": {
+        "num_samples": 277,
+        "dice_mean": 0.10485060479180515,
+        "iou_mean": 0.06922792933936786,
+        "pixel_precision_mean": 0.10713901359528247,
+        "pixel_recall_mean": 0.2022988058710654,
+        "hd95_mean": 41.730321115095386
+      },
+      "normal_empty_metrics": {
+        "count": 284,
+        "dice": 0.21830985915492956,
+        "iou": 0.21830985915492956,
+        "precision": 0.21830985915492956,
+        "recall": 0.21830985915492956,
+        "hd95": 0.0,
+        "hd95_undefined_count": 222
+      }
+    },
+    "dataset_inspection": {
+      "status": "measured",
+      "reason": null,
+      "total_metadata_rows": 3746,
+      "total_images_on_disk": 3746,
+      "total_annotations_on_disk": 1867,
+      "missing_images": [],
+      "orphan_images": [],
+      "invalid_images_count": 0,
+      "invalid_images": [],
+      "class_3_distribution": {
+        "Normal": 1879,
+        "Benign": 1525,
+        "Malignant": 342
+      },
+      "subtype_flag_counts": {
+        "osteochondroma": 754,
+        "multiple osteochondromas": 263,
+        "simple bone cyst": 206,
+        "giant cell tumor": 93,
+        "osteofibroma": 44,
+        "synovial osteochondroma": 51,
+        "other bt": 115,
+        "osteosarcoma": 297,
+        "other mt": 45
+      },
+      "anatomical_region_counts": {
+        "upper limb": 1124,
+        "lower limb": 2406,
+        "pelvis": 216
+      },
+      "anatomical_site_counts": {
+        "hand": 97,
+        "ulna": 62,
+        "radius": 73,
+        "humerus": 235,
+        "foot": 93,
+        "tibia": 630,
+        "fibula": 259,
+        "femur": 592,
+        "hip bone": 69,
+        "ankle-joint": 4,
+        "knee-joint": 37,
+        "hip-joint": 3,
+        "wrist-joint": 0,
+        "elbow-joint": 5,
+        "shoulder-joint": 12
+      },
+      "view_counts": {
+        "frontal": 2181,
+        "lateral": 1269,
+        "oblique": 296
+      },
+      "center_counts": {
+        "1": 2938,
+        "2": 549,
+        "3": 259
+      },
+      "gender_counts": {
+        "M": 2098,
+        "F": 1648
+      },
+      "age_summary": {
+        "min": 1.0,
+        "p05": 7.0,
+        "median": 34.0,
+        "mean": 35.29,
+        "p95": 71.0,
+        "max": 88.0
+      },
+      "image_modes": {
+        "L": 2895,
+        "RGB": 851
+      },
+      "image_channels": {
+        "1": 2895,
+        "3": 851
+      },
+      "exif_orientations": {
+        "None": 3501,
+        "1": 245
+      },
+      "width_summary": {
+        "min": 153.0,
+        "p05": 533.0,
+        "median": 1612.0,
+        "mean": 1629.41,
+        "p95": 2800.0,
+        "max": 3594.0
+      },
+      "height_summary": {
+        "min": 311.0,
+        "p05": 769.0,
+        "median": 2256.0,
+        "mean": 2128.57,
+        "p95": 3408.0,
+        "max": 4881.0
+      },
+      "aspect_ratio_summary": {
+        "min": 0.22,
+        "p05": 0.46,
+        "median": 0.76,
+        "mean": 0.8,
+        "p95": 1.28,
+        "max": 2.86
+      },
+      "annotation_statistics": {
+        "annotated_images": 1867,
+        "unannotated_images": 1879,
+        "shape_type_counts": {
+          "rectangle": 2324,
+          "polygon": 2318
+        },
+        "annotation_label_counts": {
+          "other mt": 92,
+          "osteosarcoma": 596,
+          "synovial osteochondroma": 110,
+          "giant cell tumor": 188,
+          "simple bone cyst": 412,
+          "other bt": 252,
+          "osteochondroma": 1612,
+          "multiple osteochondromas": 1288,
+          "osteofibroma": 92
+        },
+        "rectangles_per_annotated_image": {
+          "min": 1.0,
+          "p05": 1.0,
+          "median": 1.0,
+          "mean": 1.24,
+          "p95": 3.0,
+          "max": 10.0
+        },
+        "polygons_per_annotated_image": {
+          "min": 1.0,
+          "p05": 1.0,
+          "median": 1.0,
+          "mean": 1.24,
+          "p95": 3.0,
+          "max": 9.0
+        },
+        "relative_bbox_area_summary": {
+          "min": 0.0,
+          "p05": 0.0,
+          "median": 0.01,
+          "mean": 0.03,
+          "p95": 0.11,
+          "max": 0.3
+        },
+        "annotation_validation_warnings_count": 0,
+        "annotation_validation_warnings_sample": []
+      },
+      "duplicate_summary": {
+        "dhash_threshold": 4,
+        "exact_sha256_pairs": 21,
+        "near_dhash_pairs": 16,
+        "total_duplicate_or_near_pairs": 37
+      },
+      "patient_id_note": "No patient_id column exists in dataset.xlsx; multi-view consecutive studies share (center, age, gender, target_3class, anatomical_region)."
+    },
+    "leak_free_splitting": {
+      "status": "measured",
+      "reason": null,
+      "seed": 42,
+      "ratios_requested": {
+        "train": 0.7,
+        "val": 0.15,
+        "test": 0.15
+      },
+      "dhash_threshold": 4,
+      "group_strategy": "duplicate_and_series",
+      "quarantine_conflicting_duplicates": true,
+      "quarantine_policy": "Raw files in data/raw/ are never modified or relabeled. Exact-SHA-256 duplicate images with conflicting target_3class or primary_subtype labels are quarantined into data/splits/quarantined_samples.csv and excluded from train.csv, val.csv, and test.csv.",
+      "quarantined_count": 4,
+      "quarantined_image_ids": [
+        "IMG000591.jpeg",
+        "IMG000707.jpeg",
+        "IMG003346.jpeg",
+        "IMG003456.jpeg"
+      ],
+      "quarantined_samples_path": "data\\splits\\quarantined_samples.csv",
+      "patient_id_limitation": "BTXRD dataset.xlsx contains no explicit patient_id column. To mitigate multi-view leakage, grouping combines exact SHA-256 hashes, perceptual dHash clusters (Hamming <= 4), and consecutive image_id clinical series sharing (center, age, gender, target_3class, anatomical_region).",
+      "total_images": 3746,
+      "active_images": 3742,
+      "unique_groups": 1801,
+      "exact_sha256_duplicate_pairs": 21,
+      "near_dhash_duplicate_pairs": 16,
+      "leakage_verification": {
+        "group_overlap_count": 0,
+        "sha256_cross_split_count": 0,
+        "near_dhash_cross_split_count": 0,
+        "verified_zero_leakage": true
+      },
+      "splits": {
+        "train": {
+          "count": 2620,
+          "fraction": 0.7002,
+          "unique_groups": 1260,
+          "annotated_count": 1305,
+          "class_3_counts": {
+            "Normal": 1315,
+            "Benign": 1065,
+            "Malignant": 240
+          },
+          "subtype_counts": {
+            "normal": 1315,
+            "osteochondroma": 527,
+            "osteosarcoma": 209,
+            "multiple osteochondromas": 184,
+            "simple bone cyst": 144,
+            "other bt": 80,
+            "giant cell tumor": 65,
+            "synovial osteochondroma": 35,
+            "other mt": 31,
+            "osteofibroma": 30
+          },
+          "center_counts": {
+            "1": 2055,
+            "2": 384,
+            "3": 181
+          }
+        },
+        "val": {
+          "count": 561,
+          "fraction": 0.1499,
+          "unique_groups": 271,
+          "annotated_count": 280,
+          "class_3_counts": {
+            "Normal": 281,
+            "Benign": 229,
+            "Malignant": 51
+          },
+          "subtype_counts": {
+            "normal": 281,
+            "osteochondroma": 112,
+            "osteosarcoma": 44,
+            "multiple osteochondromas": 39,
+            "simple bone cyst": 31,
+            "other bt": 18,
+            "giant cell tumor": 14,
+            "synovial osteochondroma": 8,
+            "other mt": 7,
+            "osteofibroma": 7
+          },
+          "center_counts": {
+            "1": 440,
+            "2": 82,
+            "3": 39
+          }
+        },
+        "test": {
+          "count": 561,
+          "fraction": 0.1499,
+          "unique_groups": 270,
+          "annotated_count": 280,
+          "class_3_counts": {
+            "Normal": 281,
+            "Benign": 229,
+            "Malignant": 51
+          },
+          "subtype_counts": {
+            "normal": 281,
+            "osteochondroma": 113,
+            "osteosarcoma": 44,
+            "multiple osteochondromas": 40,
+            "simple bone cyst": 31,
+            "other bt": 17,
+            "giant cell tumor": 14,
+            "other mt": 7,
+            "osteofibroma": 7,
+            "synovial osteochondroma": 7
+          },
+          "center_counts": {
+            "1": 439,
+            "2": 83,
+            "3": 39
+          }
+        }
+      }
+    },
+    "detection_data_preparation": {
+      "status": "measured",
+      "reason": null,
+      "class_mode": "superclass_2",
+      "class_names": {
+        "0": "Benign",
+        "1": "Malignant"
+      },
+      "include_normal_negatives": true,
+      "prefer_rectangles": true,
+      "fallback_to_polygon_bbox": true,
+      "splits": {
+        "train": {
+          "input_rows": 2620,
+          "exported_images": 2620,
+          "tumor_images_with_boxes": 1305,
+          "empty_normal_labels": 1315,
+          "skipped_invalid_images": 0,
+          "skipped_tumor_without_boxes": 0,
+          "skipped_invalid_boxes": 0,
+          "polygon_fallback_images": 0,
+          "total_boxes": 1627,
+          "boxes_per_class": {
+            "Benign": 1386,
+            "Malignant": 241
+          }
+        },
+        "val": {
+          "input_rows": 561,
+          "exported_images": 561,
+          "tumor_images_with_boxes": 280,
+          "empty_normal_labels": 281,
+          "skipped_invalid_images": 0,
+          "skipped_tumor_without_boxes": 0,
+          "skipped_invalid_boxes": 0,
+          "polygon_fallback_images": 0,
+          "total_boxes": 340,
+          "boxes_per_class": {
+            "Benign": 288,
+            "Malignant": 52
+          }
+        },
+        "test": {
+          "input_rows": 561,
+          "exported_images": 561,
+          "tumor_images_with_boxes": 280,
+          "empty_normal_labels": 281,
+          "skipped_invalid_images": 0,
+          "skipped_tumor_without_boxes": 0,
+          "skipped_invalid_boxes": 0,
+          "polygon_fallback_images": 0,
+          "total_boxes": 355,
+          "boxes_per_class": {
+            "Benign": 304,
+            "Malignant": 51
+          }
+        }
+      },
+      "totals": {
+        "exported_images": 3742,
+        "tumor_images_with_boxes": 1865,
+        "empty_normal_labels": 1877,
+        "skipped_invalid_images": 0,
+        "skipped_tumor_without_boxes": 0,
+        "skipped_invalid_boxes": 0,
+        "dimension_mismatch_images": 0,
+        "polygon_fallback_images": 0,
+        "polygon_fallback_boxes": 0,
+        "total_boxes": 2322,
+        "boxes_per_class": {
+          "Benign": 1978,
+          "Malignant": 344
+        }
+      },
+      "copy_methods": {
+        "hardlink": 3742
+      },
+      "warnings_sample": [],
+      "data_yaml": "data\\processed\\detection\\data.yaml",
+      "gt_verification_fig": "outputs\\figures\\detection_gt_verification.png"
+    },
+    "hardware_and_timing_benchmarks": {
+      "status": "measured",
+      "reason": null,
+      "generated_at_utc": "2026-11-26T10:38:00.612748+00:00",
+      "hardware": {
+        "device_type": "cpu",
+        "device_name": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+        "cuda_available": false,
+        "mps_available": false,
+        "device_count": 0,
+        "cuda_version": null,
+        "total_vram_gb": null,
+        "free_vram_gb": null,
+        "system_ram_total_gb": 7.89,
+        "system_ram_available_gb": 2.05,
+        "cpu_count": 4
+      },
+      "cpu_env": {
+        "device": "cpu",
+        "torch_num_threads": 2,
+        "torch_num_interop_threads": 1,
+        "interop_applied": true,
+        "OMP_NUM_THREADS": "2",
+        "MKL_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "memory_start": {
+        "ram_total_gb": 7.886,
+        "ram_available_gb": 2.049,
+        "ram_used_percent": 74.0,
+        "process_rss_mb": 366.98
+      },
+      "memory_end": {
+        "ram_total_gb": 7.886,
+        "ram_available_gb": 2.208,
+        "ram_used_percent": 72.0,
+        "process_rss_mb": 434.95
+      },
+      "resource_monitor": {
+        "warn_ram_percent": 80.0,
+        "stop_ram_percent": 85.0,
+        "min_available_ram_mb": 350.0,
+        "peak_ram_percent": 72.0,
+        "peak_rss_mb": 434.95,
+        "warnings_emitted": 0,
+        "final_snapshot": {
+          "ram_total_gb": 7.886,
+          "ram_available_gb": 2.208,
+          "ram_used_percent": 72.0,
+          "process_rss_mb": 434.95
+        }
+      },
+      "dataset_counts": {
+        "train_active": 2620,
+        "val_active": 561,
+        "train_plus_val": 3181,
+        "seg_train_tumor_only": 1305
+      },
+      "benchmarks": {
+        "decode_and_resize_160x160": {
+          "samples": 32,
+          "elapsed_sec": 2.605,
+          "ms_per_image": 81.4,
+          "est_one_time_cache_min": 4.32
+        },
+        "mobilenet_v3_small_frozen_160x160_bs2": {
+          "samples": 32,
+          "elapsed_sec": 0.692,
+          "ms_per_image": 21.63,
+          "est_feature_extract_min": 1.15,
+          "feasible_locally": true
+        },
+        "mobilenet_v3_small_partial_finetune_160x160_bs2": {
+          "samples": 8,
+          "elapsed_sec": 0.388,
+          "ms_per_image": 48.45,
+          "est_epoch_min_cached": 2.12,
+          "feasible_locally": true
+        },
+        "efficientnet_b0_frozen_160x160_bs2": {
+          "samples": 32,
+          "elapsed_sec": 1.686,
+          "ms_per_image": 52.67,
+          "est_feature_extract_min": 2.79,
+          "feasible_locally": true
+        },
+        "segmentation_pure_unet_bc8_128x128_bs1": {
+          "samples": 16,
+          "elapsed_sec": 3.806,
+          "ms_per_image": 237.88,
+          "est_epoch_min_tumor_only": 5.17,
+          "feasible_locally": true
+        },
+        "detection_yolov8_cpu": {
+          "installed": false,
+          "reason": "No module named 'ultralytics'",
+          "training_feasible": false,
+          "note": "ultralytics is not installed in .venv and CPU YOLOv8 training is prohibitive on 2-core i5-6300U; detection remains NOT TRAINED."
+        }
+      }
+    }
+  },
+  "illustrative_examples": {
+    "disclaimer": "Visualizations and Grad-CAM overlays are illustrative only and are NOT proof of a medically correct diagnosis.",
+    "items": [
+      {
+        "name": "class_distribution",
+        "path": "outputs\\figures\\class_distribution.png",
+        "note": "Illustrative visual artifact generated from pipeline outputs."
+      },
+      {
+        "name": "detection_gt_verification",
+        "path": "outputs\\figures\\detection_gt_verification.png",
+        "note": "Illustrative visual artifact generated from pipeline outputs."
+      },
+      {
+        "name": "image_dimensions_distribution",
+        "path": "outputs\\figures\\image_dimensions_distribution.png",
+        "note": "Illustrative visual artifact generated from pipeline outputs."
+      },
+      {
+        "name": "sample_grid",
+        "path": "outputs\\figures\\sample_grid.png",
+        "note": "Illustrative visual artifact generated from pipeline outputs."
+      },
+      {
+        "name": "segmentation_comparison",
+        "path": "outputs\\figures\\segmentation_comparison.png",
+        "note": "Illustrative visual artifact generated from pipeline outputs."
+      }
+    ]
+  },
+  "missing_or_unvalidated_capabilities": [
+    {
+      "capability": "MRI Bone Tumor Analysis",
+      "status": "not_implemented / unvalidated",
+      "details": "No MRI dataset, preprocessing, or trained model exists in this pipeline. X-ray models must never be run on MRI inputs."
+    },
+    {
+      "capability": "CT Bone Tumor Analysis",
+      "status": "not_implemented / unvalidated",
+      "details": "No CT dataset, volumetric preprocessing, or trained model exists in this pipeline. X-ray models must never be run on CT inputs."
+    },
+    {
+      "capability": "Patient-Level Identity Guarantee (BTXRD)",
+      "status": "dataset_limitation",
+      "details": "BTXRD metadata does not provide true patient IDs; splitting relies on exact/perceptual image hashing plus heuristic contiguous demographic/site grouping."
+    },
+    {
+      "capability": "Prospective Clinical & External Multi-Center Validation",
+      "status": "unvalidated",
+      "details": "Pipeline is a research/engineering decision-support prototype and has not undergone prospective clinical trials or regulatory clearance."
+    },
+    {
+      "capability": "Radiograph Tumor Detection Evaluation",
+      "status": "not_measured",
+      "details": "Not trained locally due to CPU/dependency constraints."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables & secrets
+.env
+.env.local
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Raw, processed, and cached datasets (never commit raw medical images)
+data/raw/
+data/processed/
+data/cache/
+data/quarantine/
+*.zip
+*.tar.gz
+
+# Model checkpoints & binary artifacts
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.npz
+*.npy
+models/*.pt
+models/*.pth
+models/*.onnx
+
+# Generated runtime logs, predictions, backups, and heavy binary outputs
+logs/*.log
+!logs/.gitkeep
+outputs/logs/
+outputs/predictions/
+outputs/checkpoints/
+outputs/models/
+outputs/phase1_backup/
+outputs/smoke_runs/
+outputs/phase2/cache/
+outputs/phase2/checkpoints/
+outputs/phase2/detection/
+outputs/phase2/segmentation/
+outputs/phase2/gradcam/
+outputs/figures/*.png
+outputs/figures/**/*.png
+outputs/phase2/figures/
+outputs/reports/**/*.png
+outputs/reports/diagnostics_*/
+*.pdf
+!outputs/logs/.gitkeep
+!outputs/predictions/.gitkeep
+!outputs/figures/.gitkeep
+!outputs/reports/.gitkeep

@@ -1,0 +1,84 @@
+# BoneGuard AI — Low-RAM CPU Hardware Profile
+# Designed for Windows Intel Core i5-6300U (2 cores / 4 threads), 8 GB RAM, CPU-only
+
+profile: "low_ram_cpu"
+
+hardware:
+  device: "cpu"
+  torch_num_threads: 2
+  torch_num_interop_threads: 1
+  env:
+    OMP_NUM_THREADS: "2"
+    MKL_NUM_THREADS: "2"
+    OPENBLAS_NUM_THREADS: "1"
+
+resource_monitor:
+  warn_ram_percent: 80.0
+  stop_ram_percent: 85.0
+  min_available_ram_mb: 350.0
+  check_every_n_steps: 10
+
+data:
+  raw_dir: "data/raw"
+  splits_dir: "data/splits"
+  cache_dir: "data/cache"
+  num_workers: 0
+  pin_memory: false
+
+classification:
+  task: "3class"
+  image_size: [160, 160]
+  keep_aspect_ratio: false
+  batch_size: 2
+  head_batch_size: 64
+  primary_backbone: "mobilenet_v3_small"
+  comparison_backbone: "efficientnet_b0"
+  pretrained: true
+  dropout: 0.3
+  head_hidden_dim: 128
+  metadata_mode: "clinical_11d"
+  oracle_roi_padding: 0.25
+  oracle_roi_jitter: 0.10
+  normal_center_crop_fraction: 0.80
+  head_epochs: 40
+  head_lr: 0.001
+  weight_decay: 0.0001
+  patience: 10
+  finetune_epochs: 3
+  finetune_batch_size: 4
+  finetune_lr: 0.0001
+  finetune_unfreeze_last_blocks: 2
+  seed: 42
+
+segmentation:
+  encoder_name: "pure_pytorch_unet"
+  base_channels: 8
+  image_size: [128, 128]
+  batch_size: 1
+  grad_accum_steps: 4
+  include_normals: false
+  epochs: 4
+  learning_rate: 0.001
+  patience: 3
+  dice_weight: 0.5
+  bce_weight: 0.5
+  seed: 42
+
+detection:
+  variant: "yolov8n.pt"
+  imgsz: 320
+  batch: 1
+  cache: false
+  workers: 0
+  device: "cpu"
+  epochs: 5
+  save_period: 1
+  seed: 42
+
+outputs:
+  checkpoints_dir: "outputs/checkpoints"
+  models_dir: "models"
+  reports_dir: "outputs/reports"
+  experiments_dir: "outputs/experiments"
+  figures_dir: "outputs/figures"
+  log_file: "logs/local_training.log"
